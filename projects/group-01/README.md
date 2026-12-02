@@ -1,3 +1,5 @@
-# group-01
+# group-01 · AI 课程地图平台
 
-本组文件夹（组号由教练分配）。每天把做好的东西和想分享的内容传到这里；结课交付也提交到这里。
+AI Curriculum Mapping Platform
+
+本组文件夹。每天把做好的东西和想分享的内容传到这里；结课交付（MVP＋交接说明）也提交到这里。提交指引见 [projects/README](../README.md)。
