@@ -1,0 +1,34 @@
+.prototype-slide .content{justify-content:center;min-height:0}
+.focus-demo-layout{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.5fr);gap:clamp(20px,5vmin,70px);min-height:0;max-height:100%;align-items:center;width:min(100%,1180px);margin-inline:auto}
+.phone-wrap{display:flex;justify-content:center;min-height:0}
+.focus-phone{width:290px;max-width:100%;background:#fafbf5;border:5px solid #252a22;border-radius:32px;box-shadow:0 14px 32px #29321c15;padding:16px 17px 9px;color:#28301f;font-size:12px}
+.phone-top{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.13em;color:#6b775d;font-weight:700;margin-bottom:10px}
+.focus-phone h2{font-size:24px;line-height:1.2}.phone-sub{font-size:11px;color:#66715a;margin-top:4px}.phone-sub span{display:block;font-size:10px;margin-top:1px}
+.task-field{display:grid;gap:4px;font-size:10px;color:#58634b;margin-top:12px}
+.task-field input{width:100%;font:600 13px var(--cn);background:white;border:1px solid #d5ddc9;color:#28301f;border-radius:8px;padding:7px 9px}
+.task-field input:disabled{opacity:1;color:#58634b;background:#f0f3e9}
+.task-error{color:#a33c24;font-size:10px;min-height:14px;margin-top:2px}
+.timer-orbit{margin:2px auto 7px;border:5px solid #d2e5a3;border-top-color:#758e33;border-radius:50%;width:136px;height:136px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#f3f7e9}
+.focus-time{font:600 38px/1.2 var(--en);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#focus-state{font-size:10px;color:#66715a;margin-top:3px}
+.rounds{text-align:center;font-size:10px;color:#66715a}.rounds strong{font-size:17px;color:#3d4e28;padding-inline:3px}
+.phone-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.phone-actions button{font:600 11px var(--cn);border:0;border-radius:9px;padding:9px 4px;background:#d2f857;color:#28301f;cursor:pointer}
+.phone-actions .secondary{grid-column:1/-1;background:#e9eddf;color:#556047;padding:7px}
+.phone-actions button:disabled{opacity:.4;cursor:default}
+.home-indicator{width:68px;height:3px;background:#29321e;border-radius:8px;margin:12px auto 0}
+.focus-demo-tools{min-height:0;max-height:100%;display:flex;flex-direction:column;gap:14px;font-size:clamp(13px,1.85vmin,23px)}
+.demo-description{font-size:.92em;line-height:1.4;color:var(--gray)}
+.demo-clock{padding:12px 16px;border-left:3px solid var(--olive);background:#eef1e4;border-radius:4px}
+.focus-demo-tools h3{font-size:1.05em;margin-bottom:5px}.demo-clock p{font-size:.92em;line-height:1.4}
+.clock-step{display:flex;flex-direction:column;gap:3px;font-size:.8em}.clock-step select{font:inherit;padding:4px;border:1px solid #9aa77c;border-radius:4px;background:white;color:#415322}
+.focus-tool-buttons{display:flex;align-items:end;gap:7px;flex-wrap:wrap;margin-top:10px}
+.focus-demo-tools button{font:600 .85em var(--cn);padding:7px 10px;border:1px solid #9aa77c;border-radius:5px;background:white;color:#415322;cursor:pointer}
+.focus-log{background:var(--card-white);border:1px solid var(--bar3);border-radius:6px;padding:13px 16px;min-height:0}
+.log-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.log-heading h3{margin:0}
+#focus-log-status{font-size:.85em;line-height:1.35;margin-top:9px;color:var(--gray)}
+#focus-log-rows{list-style:none;max-height:190px;overflow:auto;font-size:.84em;line-height:1.35;margin-top:7px;padding:0}
+#focus-log-rows li{padding:7px 0;border-top:1px solid var(--bar1)}
+#focus-log-rows li span{display:block;margin-top:3px}.test-pass{color:#526d15}.test-fail{color:#a33c24}
+@media(min-height:850px) and (min-width:1000px){.focus-phone{zoom:1.15}#focus-log-rows{max-height:280px}}
+@media(max-width:760px){.focus-lesson .four-cards{grid-template-columns:1fr 1fr}.focus-demo-layout{grid-template-columns:1fr;max-height:none}.spec-lines{grid-template-columns:80px 1fr}.document-header{flex-direction:column}.document-header span{align-self:start}.check-flow{gap:8px;padding-inline:3px}.focus-lesson .content{flex:1 0 auto}.prototype-slide .content{padding-bottom:20px}.focus-demo-tools{max-height:none}.focus-case-table :is(th,td){padding:8px}.focus-case-table{overflow-x:auto}.focus-case-table table{min-width:550px}}
