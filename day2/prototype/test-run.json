@@ -1,0 +1,47 @@
+{
+  "prototype": "AI+X 专注伙伴 / Focus Companion",
+  "specificationVersion": "1.0",
+  "executedAt": "2026-12-04T08:42:51.384Z",
+  "clock": "Controlled clock. Each case starts from a new session with zero completed rounds.",
+  "sourceSha256": {
+    "rules.js": "41cc37dfe57db7873ecd8d478e8f95717fcdc5e5bca7ea977ca14340f5572382",
+    "cases.js": "d6621af62e00ae7e2912c3d0fac7da6aabcb4ce92a9f33f37ca2c0852c025d2c",
+    "app.js": "66522be8b8eb55b9851367d99afcbce87aff45c8d548110932234407491e5467",
+    "styles.css": "f411393b9fb185a99d05cb04397d3565cf7ca042481f5cf4782d67826905b10f",
+    "index.html": "baf7568eb5a354aff57c04003448308b43f08af529c3c44c3922170b20b64755",
+    "规格.md": "d1e183150a1ca4caa264befc16b5db452949946a9abd03e71774482e8fae0c95",
+    "测试用例.md": "9bce80cffc38ade1e94b2cbc8b132dae7d1438a93b7034a50b1f26bd822d4480"
+  },
+  "passed": 4,
+  "total": 4,
+  "cases": [
+    {
+      "id": "A · R1",
+      "name": "空任务 / Empty task",
+      "expected": "填写提示 / Task prompt · 25:00 · 0 轮 / rounds",
+      "passed": true,
+      "actual": "请先填写学习任务 / Enter a learning task · 25:00 · 0 轮 / rounds"
+    },
+    {
+      "id": "B · R2",
+      "name": "暂停与继续 / Pause and resume",
+      "expected": "20:00 → 20:00 → 19:00",
+      "passed": true,
+      "actual": "20:00 → 20:00 → 19:00"
+    },
+    {
+      "id": "C · R3",
+      "name": "到点完成 / Completion",
+      "expected": "00:00 · 本轮完成 / Completed · 1 → 1 轮 / rounds",
+      "passed": true,
+      "actual": "00:00 · 本轮完成 / Completed · 1 → 1 轮 / rounds"
+    },
+    {
+      "id": "D · R4",
+      "name": "提前结束 / Early end",
+      "expected": "25:00 · 本轮已结束 / Ended early · 0 轮 / rounds",
+      "passed": true,
+      "actual": "25:00 · 本轮已结束 / Ended early · 0 轮 / rounds"
+    }
+  ]
+}
