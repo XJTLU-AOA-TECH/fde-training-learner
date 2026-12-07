@@ -270,7 +270,7 @@ h1 .hl{color:var(--olive)}
   <div class="kicker">短片 · Watch</div>
   <h1>项目的约定，<span class="hl">怎样用到每个功能？</span></h1>
   <div class="sub-en">Project-wide decisions and individual feature specs</div>
-  <div class="content"><div class="card white"><h3>课中观看 · Watch in class</h3><p>由讲师打开下方原片链接，观看项目约定与功能流程相关片段。<span class="translation" lang="en">The instructor opens the source below to watch the project decisions and feature workflow.</span></p></div><p class="projection-question">Mission、Tech stack、Roadmap，各自管什么？<span class="translation" lang="en">What does each cover: Mission, Tech stack and Roadmap?</span></p><small>DeepLearning.AI × JetBrains · <a href="https://www.bilibili.com/video/BV1K9hs6wEru/" target="_blank" rel="noopener">原片 / Source</a></small></div>
+  <div class="content"><div class="media-slot" data-view="video"></div><p class="projection-question">Mission、Tech stack、Roadmap，各自管什么？<span class="translation" lang="en">What does each cover: Mission, Tech stack and Roadmap?</span></p><small>DeepLearning.AI × JetBrains · <a href="https://www.bilibili.com/video/BV1K9hs6wEru/" target="_blank" rel="noopener">原片 / Source</a></small></div>
 </section>
 
 <section class="slide focus-lesson " data-kicker="规格 · Specification"><div class="kicker">规格 · Specification</div><h1>一份规格，<span class="hl">写清四件事</span></h1><div class="sub-en">Four questions a specification answers</div><div class="content"><p class="lesson-bridge">Mission≈目标；Tech stack 是一类约束；Roadmap 用来切范围。<span class="translation" lang="en">Mission ≈ goal. Tech stack is one kind of constraint. Roadmap sets the scope for each stage.</span></p><div class="formula"><div class="cn">规格 ＝ 目标 ＋ 范围 ＋ 约束 ＋ 验收条件</div><div class="en">Specification = Goal + Scope + Constraints + Acceptance criteria</div></div><div class="four-cards"><article class="card white"><h3>目标 · Goal</h3><p>谁遇到什么问题？做完能帮他完成什么？<span class="translation" lang="en">Who needs it? What outcome should it enable?</span></p></article><article class="card white"><h3>范围 · Scope</h3><p>这一次交付哪些功能？做到哪一步？<span class="translation" lang="en">Which features and steps are included in this delivery?</span></p></article><article class="card white"><h3>约束 · Constraints</h3><p>运行时必须守住什么规则？哪些情况要提前约定？<span class="translation" lang="en">Which rules must hold? Which edge conditions need a decision?</span></p></article><article class="card hl"><h3>验收条件 · Acceptance</h3><p>在约定的情况下，看到什么结果才算做好？<span class="translation" lang="en">Under agreed conditions, what observable result counts as success?</span></p></article></div><p class="lesson-bridge">例如，把通知改得亲切一些，日期和数字保持原样。验收时，与原文逐字核对日期和数字。<span class="translation" lang="en">For example, make a notice friendlier while preserving its dates and numbers. Check them character by character against the original.</span></p></div></section>
@@ -333,10 +333,24 @@ function readPage() {
   return match ? Number(match[1]) - 1 : 0;
 }
 
+function mountMedia(slide) {
+  const slot = slide.querySelector('.media-slot');
+  if (!slot || slot.firstChild) return;
+  const video = document.createElement('video');
+  video.controls = true;
+  video.playsInline = true;
+  video.preload = 'metadata';
+  video.defaultPlaybackRate = 1;
+  video.playbackRate = 1;
+  video.setAttribute('aria-label', '项目约定与功能规格，中英字幕 / Project and feature specifications');
+  video.src = './sdd-project-feature.mp4';
+  slot.append(video);
+}
 function show(index) {
   current = Math.max(0, Math.min(slides.length - 1, index));
   slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
   for (const slot of document.querySelectorAll('#stage .slide:not(.active) [data-view="video"]')) slot.replaceChildren();
+  mountMedia(slides[current]);
   slides[current].scrollTop = 0;
   badge.textContent = pageNumber(current);
   byId('bar').style.width = ((current + 1) / slides.length * 100) + '%';
@@ -358,6 +372,7 @@ function toggleOverview() {
   overview.hidden = !overview.hidden;
   const player = slides[current].querySelector('[data-view="video"]');
   if (player && !overview.hidden) player.replaceChildren();
+  if (overview.hidden) mountMedia(slides[current]);
   byId('viewport').inert = !overview.hidden;
   if (overview.hidden) {
     byId('overview-grid').replaceChildren();
