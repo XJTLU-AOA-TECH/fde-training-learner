@@ -1,0 +1,10 @@
+--- SKILL.md.before
++++ SKILL.md.after
+@@ -14,3 +14,7 @@
+ ## Classroom background and evidence
+ 
+ When asked to run a classroom fixture, read the specified input from [materials](materials/README.md), along with [the background card](materials/background.md). Use only confirmed details. Keep the natural reply separate from the classroom trace. When the caller asks to archive a run, save its transcript to `outputs/` and run `python3 scripts/archive.py <output-file> --note "<test description>"` from the Skill directory.
++
++### Dated correction
++
++- 2026-12-08. For classroom traces, provide a checkable citation for each background rule used: workspace-relative file path, recorded version or date, and entry ID. State briefly which confirmed input detail it helped interpret. If a source or detail cannot be verified, identify it as pending confirmation. Keep citations out of the natural user reply.
