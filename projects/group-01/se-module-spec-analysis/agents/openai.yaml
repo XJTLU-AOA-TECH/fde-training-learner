@@ -1,0 +1,4 @@
+interface:
+  display_name: "SE Module Specs 分析"
+  short_description: "依据 XJTLU SE 指南分析模块规格、学习证据和课程改进机会"
+  default_prompt: "使用 $se-module-spec-analysis 分析我提供的 module specs，给出有出处的 SE 分析、暂定等级及可落实的改进建议。"
