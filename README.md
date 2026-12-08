@@ -41,39 +41,44 @@ Day 2 学员材料已于课前发布，包含准备包、中英双语课件、�
 
 ## 各组进展（projects/）
 
-四个组的作品实时展示在这里：已提交的写明简介与具体工作内容，尚未提交的如实留空，随提交更新。
+四个组，一行四格。已提交的点进去看作品，尚未提交的如实留空，随提交更新。
 
-### 第 1 组 · AI 课程地图平台 — 尚未提交
-
-文件夹已建（[`projects/group-01/`](projects/group-01/)），等待第一次提交。
-
-### 第 2 组 · 技术转移 AI 智能体 — 已提交（首版 12/8）
-
-**简介：**「中译中」Skill——把一篇论文、技术报告、标准或白皮书读完全文，用业界能看懂的中文做一份结构化解读，帮「不在该细分方向、但需要判断其价值」的人快速看懂。不是逐段翻译，是一份可独立阅读的中文报告。
-
-**具体工作内容：**
-- 触发词「中译中」（兼容语音变体），给出或指向文件即启动；目标文件不明确时先确认、不猜。
-- 固定五主题输出：**文件内容 / 技术主题 / 研究领域 / 业界新鲜度 / 适用产品与产业范围**，外加报告头（实际标题、出处、DOI、发表与接收时间、作者单位）。
-- 自带纯标准库 PDF 全文提取脚本 [`scripts/extract_pdf.py`](projects/group-02/zhong-yi-zhong/scripts/extract_pdf.py)（无第三方依赖，自行解压 FlateDecode、还原文本）；中文或扫描件提取差时回退逐页渲染读图。
-- 写作纪律：严格区分「原文所述」与「推断」、关键数字在摘要/结果/结论间交叉核对、输出前过一遍质量自检。
-
-→ [`projects/group-02/zhong-yi-zhong/`](projects/group-02/zhong-yi-zhong/)（SKILL.md＋提取脚本）
-
-### 第 3 组 · AI 心理陪伴智能体 — 已提交（首版 12/8）
-
-**简介：** 面向大学生的情绪陪伴 Agent，覆盖学业压力、人际受伤、反刍、拖延四类场景。安全优先、按用户同意回应——用户没开口就不主动塞建议、重构或练习，只想倾诉就留空间。
-
-**具体工作内容：**
-- **4 场景 × 8 功能**的模块化结构：场景＝考试焦虑 / 人际受伤 / 拖延 / 反刍；功能＝主动跟进、认知重构、上下文记忆、情绪澄清、情绪推理、可选建议、安全表达、三分钟书写。
-- 安全策略（[`SAFETY_POLICY.md`](projects/group-03/psychological-companion/docs/SAFETY_POLICY.md)）＋调用协议前置；用 [`skill_registry.json`](projects/group-03/psychological-companion/config/skill_registry.json) 解析主场景，输入含糊只问一个澄清问题。
-- 同意边界写进主流程：首次回应学业压力先反映一个具体细节，至多一个开放问题，不预设对话路径。
-- 配套文档齐全：架构、调用协议、安全策略、理论映射、来源可追溯、Agent 配置（`agents/openai.yaml`）。
-
-→ [`projects/group-03/psychological-companion/`](projects/group-03/psychological-companion/)（SKILL.md＋docs／skills／config／agents）
-
-### 第 4 组 · 血管健康研究 AI 辅助科研 — 尚未提交
-
-文件夹已建（[`projects/group-04/`](projects/group-04/)），等待第一次提交。
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <br>
+      🗺️<br>
+      <b>课程地图</b><br>
+      <sub>第 1 组 · AI 课程地图平台</sub><br>
+      <sub>尚未提交</sub>
+      <br><br>
+    </td>
+    <td align="center" width="25%">
+      <br>
+      📄<br>
+      <b>中译中</b><br>
+      <sub>第 2 组 · 把论文读成业界判断</sub><br>
+      <a href="projects/group-02/zhong-yi-zhong/">看作品 →</a>
+      <br><br>
+    </td>
+    <td align="center" width="25%">
+      <br>
+      🧠<br>
+      <b>心理陪伴</b><br>
+      <sub>第 3 组 · 先听你说，再给一步</sub><br>
+      <a href="projects/group-03/psychological-companion/">看作品 →</a>
+      <br><br>
+    </td>
+    <td align="center" width="25%">
+      <br>
+      🩺<br>
+      <b>血管健康</b><br>
+      <sub>第 4 组 · AI 辅助科研</sub><br>
+      <sub>尚未提交</sub>
+      <br><br>
+    </td>
+  </tr>
+</table>
 
 ## 公开口径
 
