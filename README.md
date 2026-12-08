@@ -60,7 +60,7 @@ Day 2 学员材料已于课前发布，包含准备包、中英双语课件、�
       🗺️<br>
       <b>课程地图</b><br>
       <sub>第 1 组 · AI 课程地图平台</sub><br>
-      <sub>尚未提交</sub>
+      <a href="projects/group-01/se-module-spec-analysis/">看作品 →</a>
       <br><br>
     </td>
     <td align="center" width="25%">
@@ -92,9 +92,10 @@ Day 2 学员材料已于课前发布，包含准备包、中英双语课件、�
 
 **这一天各组做了什么**
 
+- **第 1 组 · 课程地图**（AI 课程地图）：模块负责人要判断一门课在融合式教育（SE）上做到了哪一层、还能怎么改，但规格文本和指南准则之间隔着大量逐条比对。他们做了一个「SE 模块规格分析」Skill：读入任意模块规格，对照 SE 实践指南（Part 1 V2.0）的六特征、四维度、五级描述逐项找证据，严格区分「规格里写的要求」和「学生实际做到的证据」，给模块负责人产出带页码定位、可核查的简短反馈与改进建议，证据不足就不硬定级。文件夹里有 [`SKILL.md`](projects/group-01/se-module-spec-analysis/SKILL.md)、带页码依据的 [`se-framework.md`](projects/group-01/se-module-spec-analysis/references/se-framework.md)、指南原文 PDF 和反馈模板。接着用真实模块规格跑通、打磨反馈质量。
 - **第 2 组 · 中译中**（科技成果转化）：技转要快速判断一篇研究值不值得转、能落到什么产品，但论文满是细分方向的黑话。他们做了一个「中译中」Skill——读完全文，按文件内容／技术主题／研究领域／业界新鲜度／适用产品与产业范围五个主题，写成业界看得懂的中文判断；严格区分原文与推断，关键数字交叉核对。文件夹里有 [`SKILL.md`](projects/group-02/zhong-yi-zhong/SKILL.md) 和自带的纯标准库 PDF 全文提取脚本 [`extract_pdf.py`](projects/group-02/zhong-yi-zhong/scripts/extract_pdf.py)。接着用真实论文跑通、打磨解读质量。
 - **第 3 组 · 心理陪伴**：大学生面对学业压力、人际受伤、反刍和拖延，需要一个安全、不越界的情绪陪伴。他们搭了一个 4 场景 × 8 功能的模块化 Agent：安全策略和调用协议前置，按用户同意回应，不主动塞建议或练习。文件夹里有 [`SKILL.md`](projects/group-03/psychological-companion/SKILL.md)、架构／安全／理论映射等全套 docs、场景与功能规则、config 与 agents 配置。接着做真实对话测试和安全边界验证。
-- **第 1 组**（AI 课程地图）与**第 4 组**（血管健康科研）：尚未提交。
+- **第 4 组**（血管健康科研）：尚未提交。
 
 ### Day 2 · 用规格做出一个能验收的原型（12/9）
 
