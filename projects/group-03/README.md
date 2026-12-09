@@ -52,3 +52,26 @@ F01 是连续上下文规则。上表记录注册表中的场景调用范围，�
 [完整验收记录](psychological-companion/outputs/workspace-acceptance.md) · [纠正记录](psychological-companion/outputs/workspace-correction.md) · [证据索引与 SHA256](psychological-companion/archive/index.md)
 
 Day1 实跑范围是 Codex Work 显式调用的合成样例。自动触发和真实用户使用仍待验证。
+
+## exam-anxiety-chatbot（S01 场景的可运行落地）
+
+把 [S01 学业压力](psychological-companion/skills/scenario-exam-anxiety/RULES.md) 场景与
+F01–F05 五个功能技能做成一个**可运行的命令行 chatbot**：确定性规则引擎、纯 Python
+标准库、离线运行、无持久化。不是心理治疗，课程项目原型。
+
+- [项目说明与技能映射表](exam-anxiety-chatbot/README.md)
+- [规格说明 spec](exam-anxiety-chatbot/specs/001-exam-anxiety-chatbot/spec.md) ·
+  [实施计划 plan](exam-anxiety-chatbot/specs/001-exam-anxiety-chatbot/plan.md) ·
+  [任务清单 tasks](exam-anxiety-chatbot/specs/001-exam-anxiety-chatbot/tasks.md)
+- [验证指南（7 个场景）](exam-anxiety-chatbot/specs/001-exam-anxiety-chatbot/quickstart.md) ·
+  [项目宪法](exam-anxiety-chatbot/.specify/memory/constitution.md)
+
+```bash
+cd projects/group-03/exam-anxiety-chatbot
+uv venv .venv && uv pip install -e ".[dev]"
+.venv/bin/exam-chatbot chat          # 交互式
+.venv/bin/pytest -q                  # 87 个行为测试
+```
+
+覆盖范围：S01 + F01/F02/F03/F04/F05；F06/F07/F08 未实现，按规格降级为开放式追问。
+危机信号（自伤/自杀）为管线第一级，优先于一切技能流程。
