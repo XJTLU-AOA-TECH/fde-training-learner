@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>两表合并 · 直接出数据</title><link rel="stylesheet" href="simple.css"></head>
+<body>
+<header>
+  <button id="sideToggle" class="ghost" title="展开 / 收起目录">☰ 目录</button>
+  <b>两表合并</b><span>把两张表合成一张数据表 · 全合成课堂样例</span>
+</header>
+
+<section class="bar">
+  <button id="sample" class="primary">用课堂样例试一下</button>
+  <span class="sep">或</span>
+  <label class="file">表 A（手抄登记表）<input id="upA" type="file" accept=".xlsx"></label>
+  <label class="file">表 B（设备/科研表）<input id="upB" type="file" accept=".xlsx"></label>
+  <button id="mergeBtn" disabled>合并这两张表</button>
+  <label class="search">找病人 <input id="q" type="search" placeholder="居民编号 / 就诊号 / 采集号，如 S001 或 V2"></label>
+  <label class="search">看指标 <select id="ind"></select></label>
+</section>
+<div id="msg" role="status"></div>
+
+<div class="layout">
+  <nav id="side">
+    <button class="side-item active" data-view="data">合并数据 <b id="cntData">0</b></button>
+    <button class="side-item" data-view="review">待审核 <b id="cntReview">0</b></button>
+    <button class="side-item" data-view="log">修改记录 <b id="cntLog">0</b></button>
+    <button class="side-item" data-view="export">导出</button>
+  </nav>
+
+  <main>
+    <section id="view-data" class="view">
+      <div id="stats"></div>
+      <details id="mapPanel" hidden><summary>列对应（自动识别，一般不用动）</summary><div id="maps"></div></details>
+      <div class="panel">
+        <h2>合并后的数据 <small id="count"></small></h2>
+        <p class="hint">表头会显示指标名和单位（如「心率（次/分）」）；点「合并值」可直接改，改过的行标黄。</p>
+        <div class="scroll">
+          <table id="out"><thead><tr><th>居民</th><th>就诊</th><th>日期</th><th>年龄/性别</th><th>采集号</th><th id="thA">手抄读数</th><th id="thB">设备读数</th><th id="thM">合并值</th><th>状态</th><th>来源</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-review" class="view" hidden>
+      <div class="panel">
+        <h2>待审核数据 <small id="reviewCount"></small></h2>
+        <p class="hint">A 侧、B 侧读数都能直接改；改完自动重算。也可采用一侧、标记已核、忽略此行，或给缺采集号的行补上采集号。</p>
+        <div class="scroll">
+          <table id="review"><thead><tr><th>情况</th><th>居民</th><th>就诊</th><th>日期</th><th>采集号</th><th>手抄</th><th>设备</th><th>来源</th><th>处理</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-log" class="view" hidden>
+      <div class="panel">
+        <h2>修改记录 <small id="logCount"></small></h2>
+        <p class="hint">页面上的每次修改和决定都记在这里；导出时自动带上这张表。</p>
+        <div class="scroll">
+          <table id="log"><thead><tr><th>时间</th><th>类型</th><th>居民 / 就诊</th><th>采集号</th><th>原值</th><th>新值</th><th>操作</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-export" class="view" hidden>
+      <div class="panel">
+        <h2>导出</h2>
+        <p>导出「两表合并结果.xlsx」，包含：</p>
+        <ul>
+          <li><b>合并数据</b>：一次测量一行，带病人信息（日期/年龄/性别）；每个指标三列（手抄 / 设备 / 合并值）；改过的行填黄底，并列出「是否修改」</li>
+          <li><b>修改记录</b>：什么时候、把哪个指标从多少改成了多少</li>
+          <li><b>待审核与排除</b>：还没处理完的行（不丢数据）</li>
+          <li><b>原表 A / 原表 B</b>：两张源表原样保留</li>
+        </ul>
+        <button id="export" class="primary">导出新表格 .xlsx</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>说明：数据只在当前浏览器里处理，不上传、不联网。合并表只放可用行（一侧或两侧有值）；冲突/格式/缺值等需要人工确认的行在侧边「待审核」处理。需要逐条审核留痕的老版本：双表核对台.html。</footer>
+
+<script src="vendor/exceljs.min.js"></script>
+<script src="samples.js"></script>
+<script src="merge.js"></script>
+<script src="simple-app.js"></script>
+</body></html>
