@@ -32,7 +32,7 @@ cd fde-training-learner
 
 后续课次材料在每次开课前发布。`day1/` 含：课前准备包（课前上下文）、讲义 deck、Skill、操作单、`materials/`、`class-record/`（讲课部分课堂记录：整理版＋腾讯会议识别原件）。
 
-Day 2 学员材料已于课前发布，包含准备包、中英双语课件、专注伙伴原型、操作单、规格模板和用例。先打开 [Day 2 课前准备包](day2/课前准备包.md)。
+第 2 课从[课前准备包](day2/课前准备包.md)开始，课后可用[课堂记录](day2/class-record/README.md)复盘，按[操作单](day2/操作单.md)重跑[专注伙伴原型](day2/prototype/index.html)的验收用例。写自己的规格时，可以用[一页规格模板](day2/规格模板.md)或 [GitHub Spec Kit 规格模板](day2/spec-template.md)。
 
 第 3 课请先读[课前准备包](day3/课前准备包.md)，带上本组原型和一条真实任务。原型还没跑通的组，可以带现有页面、流程或报错来。课件、操作单和可选任务卡留到课堂使用。
 
@@ -125,7 +125,7 @@ Day 2 学员材料已于课前发布，包含准备包、中英双语课件、�
       🧠<br>
       <b>心理陪伴</b><br>
       <sub>第 3 组</sub><br>
-      <sub>待提交</sub>
+      <a href="projects/group-03/exam-anxiety-chatbot/README.md">看作品 →</a>
       <br><br>
     </td>
     <td align="center" width="25%">
@@ -133,11 +133,14 @@ Day 2 学员材料已于课前发布，包含准备包、中英双语课件、�
       🩺<br>
       <b>血管健康</b><br>
       <sub>第 4 组</sub><br>
-      <sub>待提交</sub>
+      <a href="projects/group-04/day2-merge/README.md">看作品 →</a>
       <br><br>
     </td>
   </tr>
 </table>
+
+- **第 3 组 · 学业压力陪伴原型**将学业压力场景做成可离线运行的 Python 命令行原型。提交包含场景规格、行为规则和自动化测试，可从[运行与验证说明](projects/group-03/exam-anxiety-chatbot/specs/001-exam-anxiety-chatbot/quickstart.md)开始。
+- **第 4 组 · 社区检查双表合并**用合成样例演示两张检查表的合并、差异核对、修改留痕和 Excel 导出。[自测记录](projects/group-04/day2-merge/04-验收与记录/自测记录.md)列出了旧版的逐项结果和当前版的抽查范围。
 
 ### Day 3 · 第 3 课（12/16）／ Day 4 · 第 4 课（12/23）
 
