@@ -1,0 +1,4 @@
+
+# Course Bash entry must remain LF on Windows.
+day4/**/*.sh text eol=lf
+day4/connection.env.example text eol=lf

@@ -6,3 +6,6 @@ tokens.json
 private/
 _local/
 tmp/
+
+# Local course connection values/credentials
+day4/*.local.env

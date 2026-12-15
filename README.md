@@ -29,12 +29,15 @@ cd fde-training-learner
 | 第 1 课 | 2026-12-2 | 做出你的第一个 Skill | [day1/](day1/README.md) |
 | 第 2 课 | 2026-12-9 | 用规格做出一个能验收的原型 | [day2/](day2/README.md) |
 | 第 3 课 | 2026-12-16 | 产品设计：从能运行到他人能用 | [day3/](day3/README.md) |
+| 第 4 课 | 2026-12-23 | 部署自己的作品，做一张能扫码的海报 | [day4/](day4/README.md) |
 
 后续课次材料在每次开课前发布。`day1/` 含：课前准备包（课前上下文）、讲义 deck、Skill、操作单、`materials/`、`class-record/`（讲课部分课堂记录：整理版＋腾讯会议识别原件）。
 
 第 2 课从[课前准备包](day2/课前准备包.md)开始，课后可用[课堂记录](day2/class-record/README.md)复盘，按[操作单](day2/操作单.md)重跑[专注伙伴原型](day2/prototype/index.html)的验收用例。写自己的规格时，可以用[一页规格模板](day2/规格模板.md)或 [GitHub Spec Kit 规格模板](day2/spec-template.md)。
 
 第 3 课请先读[课前准备包](day3/课前准备包.md)，带上本组原型和一条真实任务。原型还没跑通的组，可以带现有页面、流程或报错来。课件、操作单和可选任务卡留到课堂使用；课后可用[课堂记录](day3/class-record/README.md)复盘，没有现成原型时可跟练[数字分身 UI 练习](day3/example/README.md)。
+
+Day4 的课前准备从 [准备包](day4/课前准备包.md) 开始：周一检查环境与demo构建，周二报实际卡点，周三带原项目来发布和做海报。真实连接值及组令牌由教练通过课程渠道提供，不在公开库提交。
 
 ## 怎么用课前准备包
 
