@@ -107,7 +107,7 @@ cd fde-training-learner
     <td align="center" width="25%">
       <br>
       🗺️<br>
-      <b>课程地图</b><br>
+      <b><sub>课程地图</sub></b><br>
       <sub>第 1 组</sub><br>
       <sub>待提交</sub>
       <br><br>
@@ -115,7 +115,7 @@ cd fde-training-learner
     <td align="center" width="25%">
       <br>
       📄<br>
-      <b>中译中</b><br>
+      <b><sub>中译中</sub></b><br>
       <sub>第 2 组</sub><br>
       <sub>待提交</sub>
       <br><br>
@@ -123,17 +123,17 @@ cd fde-training-learner
     <td align="center" width="25%">
       <br>
       🧠<br>
-      <b>心理陪伴</b><br>
+      <b><sub>心理陪伴</sub></b><br>
       <sub>第 3 组</sub><br>
-      <a href="projects/group-03/exam-anxiety-chatbot/README.md">看作品 →</a>
+      <sub><a href="projects/group-03/exam-anxiety-chatbot/README.md">看作品</a></sub>
       <br><br>
     </td>
     <td align="center" width="25%">
       <br>
       🩺<br>
-      <b>血管健康</b><br>
+      <b><sub>血管健康</sub></b><br>
       <sub>第 4 组</sub><br>
-      <a href="projects/group-04/day2-merge/README.md">看作品 →</a>
+      <sub><a href="projects/group-04/day2-merge/README.md">看作品</a></sub>
       <br><br>
     </td>
   </tr>
