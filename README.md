@@ -56,38 +56,38 @@ cd fde-training-learner
 
 ### Day 1 · 做出你的第一个 Skill（12/2）
 
-<table>
+<table width="709">
   <tr>
-    <td align="center" width="25%">
+    <td align="center" width="177" height="181" nowrap>
       <br>
       🗺️<br>
       <b>课程地图</b><br>
-      <sub>第 1 组 · AI 课程地图平台</sub><br>
-      <a href="projects/group-01/se-module-spec-analysis/">看作品 →</a>
+      <sub>第 1 组<br>AI 课程地图平台</sub><br>
+      <a href="projects/group-01/se-module-spec-analysis/">看作品&nbsp;→</a>
       <br><br>
     </td>
-    <td align="center" width="25%">
+    <td align="center" width="177" height="181" nowrap>
       <br>
       📄<br>
       <b>中译中</b><br>
-      <sub>第 2 组 · 把论文读成业界判断</sub><br>
-      <a href="projects/group-02/zhong-yi-zhong/">看作品 →</a>
+      <sub>第 2 组<br>把论文读成业界判断</sub><br>
+      <a href="projects/group-02/zhong-yi-zhong/">看作品&nbsp;→</a>
       <br><br>
     </td>
-    <td align="center" width="25%">
+    <td align="center" width="177" height="181" nowrap>
       <br>
       🧠<br>
       <b>心理陪伴</b><br>
-      <sub>第 3 组 · 先听你说，再给一步</sub><br>
-      <a href="projects/group-03/psychological-companion/">看作品 →</a>
+      <sub>第 3 组<br>先听你说，再给一步</sub><br>
+      <a href="projects/group-03/psychological-companion/">看作品&nbsp;→</a>
       <br><br>
     </td>
-    <td align="center" width="25%">
+    <td align="center" width="177" height="181" nowrap>
       <br>
       🩺<br>
       <b>社区随访卡</b><br>
-      <sub>第 4 组 · 血管健康 AI 辅助科研</sub><br>
-      <a href="projects/group-04/vascular-visit-views/">看作品 →</a>
+      <sub>第 4 组<br>血管健康 AI 辅助科研</sub><br>
+      <a href="projects/group-04/vascular-visit-views/">看作品&nbsp;→</a>
       <br><br>
     </td>
   </tr>
@@ -102,38 +102,38 @@ cd fde-training-learner
 
 ### Day 2 · 用规格做出一个能验收的原型（12/9）
 
-<table>
+<table width="709">
   <tr>
-    <td align="center" width="25%">
+    <td align="center" width="177" height="181" nowrap>
       <br>
       🗺️<br>
-      <b><sub>课程地图</sub></b><br>
-      <sub>第 1 组</sub><br>
-      <sub>待提交</sub>
+      <b>课程地图</b><br>
+      <sub>第 1 组<br>AI 课程地图平台</sub><br>
+      <span>待提交</span>
       <br><br>
     </td>
-    <td align="center" width="25%">
+    <td align="center" width="177" height="181" nowrap>
       <br>
       📄<br>
-      <b><sub>中译中</sub></b><br>
-      <sub>第 2 组</sub><br>
-      <sub>待提交</sub>
+      <b>中译中</b><br>
+      <sub>第 2 组<br>把论文读成业界判断</sub><br>
+      <span>待提交</span>
       <br><br>
     </td>
-    <td align="center" width="25%">
+    <td align="center" width="177" height="181" nowrap>
       <br>
       🧠<br>
-      <b><sub>心理陪伴</sub></b><br>
-      <sub>第 3 组</sub><br>
-      <sub><a href="projects/group-03/exam-anxiety-chatbot/README.md">看作品</a></sub>
+      <b>心理陪伴</b><br>
+      <sub>第 3 组<br>先听你说，再给一步</sub><br>
+      <a href="projects/group-03/exam-anxiety-chatbot/README.md">看作品&nbsp;→</a>
       <br><br>
     </td>
-    <td align="center" width="25%">
+    <td align="center" width="177" height="181" nowrap>
       <br>
       🩺<br>
-      <b><sub>血管健康</sub></b><br>
-      <sub>第 4 组</sub><br>
-      <sub><a href="projects/group-04/day2-merge/README.md">看作品</a></sub>
+      <b>血管健康</b><br>
+      <sub>第 4 组<br>血管健康 AI 辅助科研</sub><br>
+      <a href="projects/group-04/day2-merge/README.md">看作品&nbsp;→</a>
       <br><br>
     </td>
   </tr>
