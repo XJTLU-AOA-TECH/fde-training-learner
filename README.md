@@ -123,7 +123,7 @@ cd fde-training-learner
     <td align="center" width="177" height="181" nowrap>
       <br>
       🧠<br>
-      <b>心理陪伴</b><br>
+      <b>学业压力</b><br>
       <sub>第 3 组<br>先听你说，再给一步</sub><br>
       <a href="projects/group-03/exam-anxiety-chatbot/README.md">看作品&nbsp;→</a>
       <br><br>
@@ -131,7 +131,7 @@ cd fde-training-learner
     <td align="center" width="177" height="181" nowrap>
       <br>
       🩺<br>
-      <b>血管健康</b><br>
+      <b>双表合并</b><br>
       <sub>第 4 组<br>血管健康 AI 辅助科研</sub><br>
       <a href="projects/group-04/day2-merge/README.md">看作品&nbsp;→</a>
       <br><br>
@@ -139,8 +139,12 @@ cd fde-training-learner
   </tr>
 </table>
 
-- **第 3 组 · 学业压力陪伴原型**将学业压力场景做成可离线运行的 Python 命令行原型。提交包含场景规格、行为规则和自动化测试，可从[运行与验证说明](projects/group-03/exam-anxiety-chatbot/specs/001-exam-anxiety-chatbot/quickstart.md)开始。
-- **第 4 组 · 社区检查双表合并**用合成样例演示两张检查表的合并、差异核对、修改留痕和 Excel 导出。[自测记录](projects/group-04/day2-merge/04-验收与记录/自测记录.md)列出了旧版的逐项结果和当前版的抽查范围。
+**这一天各组做了什么**
+
+- **第 1 组 · 课程地图**（AI 课程地图平台）在第 1 课交了 [SE 模块规格分析 Skill](projects/group-01/se-module-spec-analysis/SKILL.md)，帮助模块负责人对照实践指南找证据、定位可改进的地方。第 2 课的功能规格、原型和自测记录待提交。
+- **第 2 组 · 中译中**（科技成果转化）在第 1 课交了[论文解读 Skill](projects/group-02/zhong-yi-zhong/SKILL.md)，把研究内容整理成技转人员可核查的产业判断。第 2 课的功能规格、原型和自测记录待提交。
+- **第 3 组 · 学业压力陪伴**从第 1 课的心理陪伴方案里选了考试、论文和汇报前的压力场景，做成可离线运行的 Python 命令行原型。例如，学员说「明天要做汇报，我觉得自己肯定会讲砸」，原型先回应紧张和担心，再最多问一个开放式问题。换成客观的学科问题时，原型不启动陪伴流程。[场景规格](projects/group-03/exam-anxiety-chatbot/specs/001-exam-anxiety-chatbot/spec.md)写明了这些边界，[运行与验证说明](projects/group-03/exam-anxiety-chatbot/specs/001-exam-anxiety-chatbot/quickstart.md)提供 7 个可复验场景，仓库里的 87 项自动化测试已通过复验。
+- **第 4 组 · 社区检查双表合并**处理手抄登记表和设备检查表对不上的问题。两侧读数不一致时，[离线网页](projects/group-04/day2-merge/01-成品页面/两表合并.html)会同时保留两边原值，把这条记录送去人工核对，再把选择和修改记录随原表一起导出 Excel。[当前规格](projects/group-04/day2-merge/02-规格/规格-当前版.md)写明了同号重复、缺采集号等情况的处理规则。用内置合成样例复验时，页面显示 38 条合并记录、10 条待审核记录，并成功导出工作簿。[自测记录](projects/group-04/day2-merge/04-验收与记录/自测记录.md)保留了旧版的逐项结果和当前版的抽查范围。
 
 ### Day 3 · 第 3 课（12/16）／ Day 4 · 第 4 课（12/23）
 
