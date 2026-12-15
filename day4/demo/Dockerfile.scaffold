@@ -1,0 +1,9 @@
+# AI 按实际技术栈改写；不要把项目凭据 COPY 进镜像。
+# 运行时基础镜像（可按项目改成 node 等）。
+FROM python:3.12-slim
+WORKDIR /app
+COPY . .
+# 容器内端口必须与服务监听和发布参数一致。
+EXPOSE 8000
+# app.py 必须监听 0.0.0.0。
+CMD ["python", "app.py"]
