@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>师研画像 · 教师科研全景画像原型</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>师研画像</h1>
+    <p class="sub">教师科研全景画像原型 v0.3 · 真实 · 中立 · 完整 · 演示数据均为虚构</p>
+  </header>
+
+  <main>
+    <section class="card controls">
+      <label for="teacherSelect">选择教师</label>
+      <select id="teacherSelect"></select>
+      <button id="generateBtn">生成全景</button>
+      <button id="runCasesBtn" class="secondary">运行自动用例 A–K</button>
+      <span id="selectMsg" class="msg"></span>
+    </section>
+
+    <section id="panoramaCard" class="card" hidden>
+      <div class="profile-head">
+        <div>
+          <h2 id="pName"></h2>
+          <p id="pMeta" class="meta"></p>
+        </div>
+      </div>
+      <p id="pHint" class="hint" hidden></p>
+
+      <h3>事实概览</h3>
+      <div id="overviewCards" class="overview"></div>
+      <p id="pSummary" class="summary-box"></p>
+      <p id="pCompleteness" class="note-box"></p>
+
+      <div class="charts">
+        <section class="chart-block">
+          <h3>类型分布</h3>
+          <svg id="typeChart" role="img" aria-label="类型分布条形图"></svg>
+          <p class="legend"><span class="swatch swatch-reg"></span>登记 <span class="swatch swatch-ver"></span>已认定</p>
+        </section>
+        <section class="chart-block">
+          <h3>年度轨迹</h3>
+          <svg id="yearChart" role="img" aria-label="年度轨迹条形图"></svg>
+        </section>
+        <section class="chart-block">
+          <h3>级别分布</h3>
+          <svg id="levelChart" role="img" aria-label="级别分布条形图"></svg>
+        </section>
+      </div>
+
+      <h3>成果明细（全量）</h3>
+      <table id="detailTable">
+        <thead><tr><th>成果名称</th><th>类型</th><th>级别</th><th>年份</th><th>认定状态</th><th>被引</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>导入数据（JSON）</h2>
+      <p class="meta">格式：{"teachers":[…],"records":[…]}，字段见规格 4.1。上限：100 名教师、2000 条记录、1MB。导入失败时当前数据与画像保持不变。</p>
+      <textarea id="importInput" rows="6" spellcheck="false" placeholder='{"teachers":[…],"records":[…]}'></textarea>
+      <div class="import-row">
+        <button id="importBtn">导入</button>
+        <span id="importMsg" class="msg"></span>
+      </div>
+    </section>
+
+    <section id="caseLog" class="card" hidden>
+      <h2>自动用例运行结果</h2>
+      <p class="meta">用例基于预置样例数据运行，与导入数据无关；与 Node run-checks.js 共用同一份 rules.js 与 cases.js。</p>
+      <table id="caseTable">
+        <thead><tr><th>用例 · 条款</th><th>预期</th><th>实际</th><th>判定</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>演示数据均为虚构，画像不构成学术评价。仅供科研处内部盘点参考，不用于绩效考核。</footer>
+
+  <script src="data/sample.js"></script>
+  <script src="rules.js"></script>
+  <script src="cases.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

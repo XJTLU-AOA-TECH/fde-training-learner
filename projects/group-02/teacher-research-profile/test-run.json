@@ -1,0 +1,740 @@
+{
+  "work": "师研画像 · 教师科研全景画像（Teacher Research Panorama）",
+  "specVersion": "v0.4",
+  "recordedBy": "FDE 学员（AI 代跑自动用例，浏览器手动复核见测试用例.md 备注）",
+  "dateUtc": "2026-12-09T08:17:08.788Z",
+  "runner": "run-checks.js · Node v24.21.0",
+  "howToOpen": "双击 index.html（file://，现代 Chrome/Edge，无需联网）",
+  "logLocation": "projects/group-02/teacher-research-profile/test-run.json",
+  "archive": "v0.2 评分版记录已废止存档于 test-run-v0.2.json",
+  "summary": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "staticScanPass": true
+  },
+  "staticChecks": {
+    "indexHtmlForbiddenHits": []
+  },
+  "cases": [
+    {
+      "id": "A",
+      "title": "正常 · T001 全景统计与确定性",
+      "clause": "R4/R8/R10",
+      "expected": {
+        "n": 6,
+        "k": 5,
+        "u": 1,
+        "types": {
+          "paper": [
+            2,
+            2
+          ],
+          "project": [
+            1,
+            1
+          ],
+          "award": [
+            1,
+            1
+          ],
+          "patent": [
+            1,
+            0
+          ],
+          "service": [
+            1,
+            1
+          ]
+        },
+        "years": {
+          "2025": 2,
+          "2026": 4
+        },
+        "levels": {
+          "national": 1,
+          "provincial": 3,
+          "municipal": 1,
+          "school": 1,
+          "unregistered": 0
+        },
+        "coverage": "5/5",
+        "citations": 25,
+        "detailRows": 6,
+        "summary": "台账登记成果 6 项：已认定 5 项，未认定 1 项；覆盖 5/5 类（论文、项目、获奖、专利、学术服务）；年份跨度 2025–2026；论文被引合计 25 次。",
+        "hint": null,
+        "note": "台账字段登记完整。"
+      },
+      "actual": {
+        "n": 6,
+        "k": 5,
+        "u": 1,
+        "types": {
+          "paper": [
+            2,
+            2
+          ],
+          "project": [
+            1,
+            1
+          ],
+          "award": [
+            1,
+            1
+          ],
+          "patent": [
+            1,
+            0
+          ],
+          "service": [
+            1,
+            1
+          ]
+        },
+        "years": {
+          "2025": 2,
+          "2026": 4
+        },
+        "levels": {
+          "national": 1,
+          "provincial": 3,
+          "municipal": 1,
+          "school": 1,
+          "unregistered": 0
+        },
+        "coverage": "5/5",
+        "citations": 25,
+        "detailRows": 6,
+        "summary": "台账登记成果 6 项：已认定 5 项，未认定 1 项；覆盖 5/5 类（论文、项目、获奖、专利、学术服务）；年份跨度 2025–2026；论文被引合计 25 次。",
+        "hint": null,
+        "note": "台账字段登记完整。"
+      },
+      "pass": true,
+      "verdict": "通过",
+      "note": "两次计算深度相等（R4）；明细 6 行与概览可对账（R10）"
+    },
+    {
+      "id": "B",
+      "title": "边界 · T002 无记录空态",
+      "clause": "R2",
+      "expected": {
+        "n": 0,
+        "k": 0,
+        "u": 0,
+        "types": {
+          "paper": [
+            0,
+            0
+          ],
+          "project": [
+            0,
+            0
+          ],
+          "award": [
+            0,
+            0
+          ],
+          "patent": [
+            0,
+            0
+          ],
+          "service": [
+            0,
+            0
+          ]
+        },
+        "years": {},
+        "levels": {
+          "national": 0,
+          "provincial": 0,
+          "municipal": 0,
+          "school": 0,
+          "unregistered": 0
+        },
+        "coverage": "0/5",
+        "citations": null,
+        "detailRows": 0,
+        "summary": "暂无科研记录。",
+        "hint": "暂无科研记录",
+        "note": "台账字段登记完整。"
+      },
+      "actual": {
+        "n": 0,
+        "k": 0,
+        "u": 0,
+        "types": {
+          "paper": [
+            0,
+            0
+          ],
+          "project": [
+            0,
+            0
+          ],
+          "award": [
+            0,
+            0
+          ],
+          "patent": [
+            0,
+            0
+          ],
+          "service": [
+            0,
+            0
+          ]
+        },
+        "years": {},
+        "levels": {
+          "national": 0,
+          "provincial": 0,
+          "municipal": 0,
+          "school": 0,
+          "unregistered": 0
+        },
+        "coverage": "0/5",
+        "citations": null,
+        "detailRows": 0,
+        "summary": "暂无科研记录。",
+        "hint": "暂无科研记录",
+        "note": "台账字段登记完整。"
+      },
+      "pass": true,
+      "verdict": "通过",
+      "note": "空态不报错；被引为 null（暂无登记数据）而非 0"
+    },
+    {
+      "id": "C",
+      "title": "边界 · T003 高产出只有事实计数",
+      "clause": "R3/R10",
+      "expected": {
+        "n": 5,
+        "k": 5,
+        "u": 0,
+        "types": {
+          "paper": [
+            1,
+            1
+          ],
+          "project": [
+            1,
+            1
+          ],
+          "award": [
+            1,
+            1
+          ],
+          "patent": [
+            1,
+            1
+          ],
+          "service": [
+            1,
+            1
+          ]
+        },
+        "years": {
+          "2026": 5
+        },
+        "levels": {
+          "national": 4,
+          "provincial": 1,
+          "municipal": 0,
+          "school": 0,
+          "unregistered": 0
+        },
+        "coverage": "5/5",
+        "citations": 55,
+        "detailRows": 5,
+        "summary": "台账登记成果 5 项：已认定 5 项，未认定 0 项；覆盖 5/5 类（论文、项目、获奖、专利、学术服务）；年份跨度 2026；论文被引合计 55 次。",
+        "hint": null,
+        "note": "台账字段登记完整。",
+        "scoreFieldsAbsent": true
+      },
+      "actual": {
+        "n": 5,
+        "k": 5,
+        "u": 0,
+        "types": {
+          "paper": [
+            1,
+            1
+          ],
+          "project": [
+            1,
+            1
+          ],
+          "award": [
+            1,
+            1
+          ],
+          "patent": [
+            1,
+            1
+          ],
+          "service": [
+            1,
+            1
+          ]
+        },
+        "years": {
+          "2026": 5
+        },
+        "levels": {
+          "national": 4,
+          "provincial": 1,
+          "municipal": 0,
+          "school": 0,
+          "unregistered": 0
+        },
+        "coverage": "5/5",
+        "citations": 55,
+        "detailRows": 5,
+        "summary": "台账登记成果 5 项：已认定 5 项，未认定 0 项；覆盖 5/5 类（论文、项目、获奖、专利、学术服务）；年份跨度 2026；论文被引合计 55 次。",
+        "hint": null,
+        "note": "台账字段登记完整。",
+        "scoreFieldsAbsent": true
+      },
+      "pass": true,
+      "verdict": "通过",
+      "note": "高产出教师只有事实计数，无 score/total/tier/recommendation 字段"
+    },
+    {
+      "id": "D",
+      "title": "异常 · 重复/非法记录剔除",
+      "clause": "R1",
+      "expected": {
+        "n": 6,
+        "k": 5,
+        "u": 1,
+        "types": {
+          "paper": [
+            2,
+            2
+          ],
+          "project": [
+            1,
+            1
+          ],
+          "award": [
+            1,
+            1
+          ],
+          "patent": [
+            1,
+            0
+          ],
+          "service": [
+            1,
+            1
+          ]
+        },
+        "years": {
+          "2025": 2,
+          "2026": 4
+        },
+        "levels": {
+          "national": 1,
+          "provincial": 3,
+          "municipal": 1,
+          "school": 1,
+          "unregistered": 0
+        },
+        "coverage": "5/5",
+        "citations": 25,
+        "detailRows": 6,
+        "summary": "台账登记成果 6 项：已认定 5 项，未认定 1 项；覆盖 5/5 类（论文、项目、获奖、专利、学术服务）；年份跨度 2025–2026；论文被引合计 25 次。",
+        "hint": null,
+        "note": "台账字段登记完整。"
+      },
+      "actual": {
+        "n": 6,
+        "k": 5,
+        "u": 1,
+        "types": {
+          "paper": [
+            2,
+            2
+          ],
+          "project": [
+            1,
+            1
+          ],
+          "award": [
+            1,
+            1
+          ],
+          "patent": [
+            1,
+            0
+          ],
+          "service": [
+            1,
+            1
+          ]
+        },
+        "years": {
+          "2025": 2,
+          "2026": 4
+        },
+        "levels": {
+          "national": 1,
+          "provincial": 3,
+          "municipal": 1,
+          "school": 1,
+          "unregistered": 0
+        },
+        "coverage": "5/5",
+        "citations": 25,
+        "detailRows": 6,
+        "summary": "台账登记成果 6 项：已认定 5 项，未认定 1 项；覆盖 5/5 类（论文、项目、获奖、专利、学术服务）；年份跨度 2025–2026；论文被引合计 25 次。",
+        "hint": null,
+        "note": "台账字段登记完整。"
+      },
+      "pass": true,
+      "verdict": "通过",
+      "note": "重复 r01、type 非法、teacherId 不存在均被剔除，明细仍 6 行"
+    },
+    {
+      "id": "E",
+      "title": "异常 · 非法导入保持原数据",
+      "clause": "R6",
+      "expected": {
+        "error1": "导入失败：JSON 无法解析",
+        "error2": "导入失败：缺少 records 数组",
+        "dataKept": true
+      },
+      "actual": {
+        "error1": "导入失败：JSON 无法解析",
+        "error2": "导入失败：缺少 records 数组",
+        "dataKept": true
+      },
+      "pass": true,
+      "verdict": "通过",
+      "note": "失败时返回原数据引用，界面画像不变"
+    },
+    {
+      "id": "F",
+      "title": "边界 · T004 未登记不推断",
+      "clause": "R5/R8",
+      "expected": {
+        "n": 1,
+        "k": 0,
+        "u": 1,
+        "types": {
+          "paper": [
+            1,
+            0
+          ],
+          "project": [
+            0,
+            0
+          ],
+          "award": [
+            0,
+            0
+          ],
+          "patent": [
+            0,
+            0
+          ],
+          "service": [
+            0,
+            0
+          ]
+        },
+        "years": {
+          "未登记": 1
+        },
+        "levels": {
+          "national": 0,
+          "provincial": 0,
+          "municipal": 0,
+          "school": 0,
+          "unregistered": 1
+        },
+        "coverage": "1/5",
+        "citations": null,
+        "detailRows": 1,
+        "summary": "台账登记成果 1 项：已认定 0 项，未认定 1 项；覆盖 1/5 类（论文）；年份均未登记；论文被引合计暂无登记数据。",
+        "hint": null,
+        "note": "数据完整性提示：1 条记录存在未登记或非法字段（r12：级别、年份、认定状态、被引）。画像按台账原样展示，不做推断补全。"
+      },
+      "actual": {
+        "n": 1,
+        "k": 0,
+        "u": 1,
+        "types": {
+          "paper": [
+            1,
+            0
+          ],
+          "project": [
+            0,
+            0
+          ],
+          "award": [
+            0,
+            0
+          ],
+          "patent": [
+            0,
+            0
+          ],
+          "service": [
+            0,
+            0
+          ]
+        },
+        "years": {
+          "未登记": 1
+        },
+        "levels": {
+          "national": 0,
+          "provincial": 0,
+          "municipal": 0,
+          "school": 0,
+          "unregistered": 1
+        },
+        "coverage": "1/5",
+        "citations": null,
+        "detailRows": 1,
+        "summary": "台账登记成果 1 项：已认定 0 项，未认定 1 项；覆盖 1/5 类（论文）；年份均未登记；论文被引合计暂无登记数据。",
+        "hint": null,
+        "note": "数据完整性提示：1 条记录存在未登记或非法字段（r12：级别、年份、认定状态、被引）。画像按台账原样展示，不做推断补全。"
+      },
+      "pass": true,
+      "verdict": "通过",
+      "note": "级别/年份进「未登记」桶，不默认校级/当年；被引 null 与 0 区分；完整性提示逐字一致"
+    },
+    {
+      "id": "G",
+      "title": "异常 · 超过教师数上限",
+      "clause": "R6",
+      "expected": {
+        "error": "导入失败：教师数超过上限 100",
+        "dataKept": true
+      },
+      "actual": {
+        "error": "导入失败：教师数超过上限 100",
+        "dataKept": true
+      },
+      "pass": true,
+      "verdict": "通过",
+      "note": "101 名教师触发规模上限，原数据引用不变"
+    },
+    {
+      "id": "H",
+      "title": "边界 · 非法被引忽略且如实提示",
+      "clause": "R5",
+      "expected": {
+        "n": 6,
+        "k": 5,
+        "u": 1,
+        "types": {
+          "paper": [
+            2,
+            2
+          ],
+          "project": [
+            1,
+            1
+          ],
+          "award": [
+            1,
+            1
+          ],
+          "patent": [
+            1,
+            0
+          ],
+          "service": [
+            1,
+            1
+          ]
+        },
+        "years": {
+          "2025": 2,
+          "2026": 4
+        },
+        "levels": {
+          "national": 1,
+          "provincial": 3,
+          "municipal": 1,
+          "school": 1,
+          "unregistered": 0
+        },
+        "coverage": "5/5",
+        "citations": 7,
+        "detailRows": 6,
+        "summary": "台账登记成果 6 项：已认定 5 项，未认定 1 项；覆盖 5/5 类（论文、项目、获奖、专利、学术服务）；年份跨度 2025–2026；论文被引合计 7 次。",
+        "hint": null,
+        "note": "数据完整性提示：1 条记录存在未登记或非法字段（r01：被引）。画像按台账原样展示，不做推断补全。",
+        "r01Citations": "—"
+      },
+      "actual": {
+        "n": 6,
+        "k": 5,
+        "u": 1,
+        "types": {
+          "paper": [
+            2,
+            2
+          ],
+          "project": [
+            1,
+            1
+          ],
+          "award": [
+            1,
+            1
+          ],
+          "patent": [
+            1,
+            0
+          ],
+          "service": [
+            1,
+            1
+          ]
+        },
+        "years": {
+          "2025": 2,
+          "2026": 4
+        },
+        "levels": {
+          "national": 1,
+          "provincial": 3,
+          "municipal": 1,
+          "school": 1,
+          "unregistered": 0
+        },
+        "coverage": "5/5",
+        "citations": 7,
+        "detailRows": 6,
+        "summary": "台账登记成果 6 项：已认定 5 项，未认定 1 项；覆盖 5/5 类（论文、项目、获奖、专利、学术服务）；年份跨度 2025–2026；论文被引合计 7 次。",
+        "hint": null,
+        "note": "数据完整性提示：1 条记录存在未登记或非法字段（r01：被引）。画像按台账原样展示，不做推断补全。",
+        "r01Citations": "—"
+      },
+      "pass": true,
+      "verdict": "通过",
+      "note": "−5 非法忽略：合计只计 r02 的 7 次；明细显示「—」；完整性提示含 r01 被引"
+    },
+    {
+      "id": "I",
+      "title": "中立 · 禁用词零命中扫描",
+      "clause": "R3",
+      "expected": {
+        "hits": [],
+        "scoreFieldsAbsent": true
+      },
+      "actual": {
+        "hits": [],
+        "scoreFieldsAbsent": true
+      },
+      "pass": true,
+      "verdict": "通过",
+      "note": "扫描四位教师输出＋文案常量；index.html 静态扫描由 run-checks.js 另行执行并记录"
+    },
+    {
+      "id": "J",
+      "title": "异常 · R6 全分支矩阵与优先级",
+      "clause": "R6",
+      "expected": {
+        "空内容": "导入失败：导入内容为空",
+        "超过1MB": "导入失败：JSON 超过 1MB 上限",
+        "解析失败": "导入失败：JSON 无法解析",
+        "顶层非对象": "导入失败：顶层必须是对象",
+        "缺teachers": "导入失败：缺少 teachers 数组",
+        "缺records": "导入失败：缺少 records 数组",
+        "教师超限": "导入失败：教师数超过上限 100",
+        "记录超限": "导入失败：记录数超过上限 2000",
+        "教师缺必填": "导入失败：第 1 条教师缺少必填字段 id/name",
+        "教师id重复": "导入失败：教师 id 重复（T1）",
+        "记录缺必填": "导入失败：第 1 条记录缺少必填字段 id/teacherId/type",
+        "allDataKept": true
+      },
+      "actual": {
+        "空内容": "导入失败：导入内容为空",
+        "超过1MB": "导入失败：JSON 超过 1MB 上限",
+        "解析失败": "导入失败：JSON 无法解析",
+        "顶层非对象": "导入失败：顶层必须是对象",
+        "缺teachers": "导入失败：缺少 teachers 数组",
+        "缺records": "导入失败：缺少 records 数组",
+        "教师超限": "导入失败：教师数超过上限 100",
+        "记录超限": "导入失败：记录数超过上限 2000",
+        "教师缺必填": "导入失败：第 1 条教师缺少必填字段 id/name",
+        "教师id重复": "导入失败：教师 id 重复（T1）",
+        "记录缺必填": "导入失败：第 1 条记录缺少必填字段 id/teacherId/type",
+        "allDataKept": true
+      },
+      "pass": true,
+      "verdict": "通过",
+      "note": "11 分支逐字一致；优先级：空内容→体积→解析→结构→规模→必填→重复；每次失败原数据引用不变"
+    },
+    {
+      "id": "K",
+      "title": "边界 · 特殊 id（原型链键名）回归",
+      "clause": "R1/R6",
+      "expected": {
+        "toStringCount": 1,
+        "protoCount": 1,
+        "constructorImportOk": true
+      },
+      "actual": {
+        "toStringCount": 1,
+        "protoCount": 1,
+        "constructorImportOk": true
+      },
+      "pass": true,
+      "verdict": "通过",
+      "note": "id 映射为 null 原型对象，toString/__proto__/constructor 不误判（一致性检查缺陷 1/2 的固化回归）"
+    }
+  ],
+  "revisionHistory": [
+    {
+      "round": 1,
+      "result": "7/9 通过",
+      "failures": [
+        "F：实现摘要模板 null 分支多一个空格，违反规格 5.5 逐字基准 → 修正 rules.js",
+        "H：用例预期构造漏改摘要（25 次应为 7 次）→ 修正 cases.js 预期，实现未动"
+      ]
+    },
+    {
+      "round": 2,
+      "result": "9/9 通过，静态扫描 0 命中"
+    },
+    {
+      "round": 3,
+      "trigger": "SDD 第 2 步一致性检查（analyze-checks.js，28 项独立审计）",
+      "result": "首轮 20/28 符合；修正后 28/28 符合，A–I 复验 9/9 通过",
+      "fixes": [
+        "真实缺陷：id 映射用普通对象，特殊 id（toString/constructor）误判 → 改 Object.create(null)",
+        "计划漂移：app.js 五处显示文案裸字面量 → 收编进 LABELS 纳入禁用词扫描",
+        "审计探针缺陷：全空白超长串探针改用非空白内容隔离 1MB 分支"
+      ]
+    },
+    {
+      "round": 4,
+      "trigger": "Converge 增量：规格升 v0.4（采纳一致性检查缺口①③）",
+      "result": "A–K 11/11 通过，静态扫描 0 命中，审计 28/28 符合",
+      "changes": [
+        "R6 报错优先级成文",
+        "新增用例 J（R6 全分支矩阵 11 条）",
+        "新增用例 K（特殊 id 回归，固化缺陷 1/2 修正）"
+      ]
+    },
+    {
+      "round": 5,
+      "trigger": "DOM 仿真测试（dom-sim.js，模拟手动复核）",
+      "result": "首轮 5/6：S6 加严扫描命中用例标题禁用词「评分」（C/I 标题）→ 改中性措辞并把动态界面文本纳入 R3 验收；复验仿真 6/6、A–K 11/11、审计 28/28",
+      "note": "仿真为模拟证据，真实浏览器手动复核（缺口②）仍待执行"
+    },
+    {
+      "round": 6,
+      "trigger": "学员浏览器手动复核报告",
+      "result": "观察符合模拟与预期，无差异；缺口②关闭，宣告完全收敛（Converged）"
+    }
+  ]
+}

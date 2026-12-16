@@ -1,0 +1,251 @@
+{
+  "work": "师研画像（Teacher Research Profile）",
+  "specVersion": "v0.2",
+  "recordedBy": "FDE 学员（AI 代跑自动用例，浏览器手动复核见测试用例.md 备注）",
+  "dateUtc": "2026-12-09T07:10:04.732Z",
+  "runner": "run-checks.js · Node v24.21.0",
+  "howToOpen": "双击 index.html（file://，现代 Chrome/Edge，无需联网）",
+  "logLocation": "teacher-research-profile/test-run.json",
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0
+  },
+  "cases": [
+    {
+      "id": "A",
+      "title": "正常 · T001 完整画像与确定性",
+      "clause": "R3/R4/R8",
+      "expected": {
+        "dims": [
+          80,
+          100,
+          83.3,
+          50,
+          100
+        ],
+        "total": 82.7,
+        "tier": "领军型",
+        "recommendation": "提升学术影响：论文总被引 25 次，推荐发表高水平论文并参与学术会议交流。"
+      },
+      "actual": {
+        "dims": [
+          80,
+          100,
+          83.3,
+          50,
+          100
+        ],
+        "total": 82.7,
+        "tier": "领军型",
+        "recommendation": "提升学术影响：论文总被引 25 次，推荐发表高水平论文并参与学术会议交流。"
+      },
+      "pass": true,
+      "verdict": "通过",
+      "note": "两次计算结果深度相等（R4）"
+    },
+    {
+      "id": "B",
+      "title": "边界 · T002 无记录空画像",
+      "clause": "R2",
+      "expected": {
+        "dims": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "tier": "暂无画像",
+        "hint": "暂无科研记录",
+        "recommendation": null
+      },
+      "actual": {
+        "dims": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "tier": "暂无画像",
+        "hint": "暂无科研记录",
+        "recommendation": null
+      },
+      "pass": true,
+      "verdict": "通过",
+      "note": "N=0 走「暂无画像」，不报错"
+    },
+    {
+      "id": "C",
+      "title": "边界 · T003 产出分与被引双封顶",
+      "clause": "R3/R8",
+      "expected": {
+        "dims": [
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "total": 100,
+        "tier": "领军型",
+        "recommendation": "全面领先：建议牵头申报国家级重点项目，带动团队梯队建设。",
+        "points": 95,
+        "citations": 55
+      },
+      "actual": {
+        "dims": [
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "total": 100,
+        "tier": "领军型",
+        "recommendation": "全面领先：建议牵头申报国家级重点项目，带动团队梯队建设。",
+        "points": 95,
+        "citations": 55
+      },
+      "pass": true,
+      "verdict": "通过",
+      "note": "95 分>60、被引 55>50 均封顶 100；五维全满走固定文案"
+    },
+    {
+      "id": "D",
+      "title": "异常 · 重复/非法记录剔除",
+      "clause": "R1",
+      "expected": {
+        "dims": [
+          80,
+          100,
+          83.3,
+          50,
+          100
+        ],
+        "total": 82.7,
+        "tier": "领军型",
+        "recommendation": "提升学术影响：论文总被引 25 次，推荐发表高水平论文并参与学术会议交流。",
+        "recordCount": 6
+      },
+      "actual": {
+        "dims": [
+          80,
+          100,
+          83.3,
+          50,
+          100
+        ],
+        "total": 82.7,
+        "tier": "领军型",
+        "recommendation": "提升学术影响：论文总被引 25 次，推荐发表高水平论文并参与学术会议交流。",
+        "recordCount": 6
+      },
+      "pass": true,
+      "verdict": "通过",
+      "note": "重复 r01、type 非法、teacherId 不存在均被剔除"
+    },
+    {
+      "id": "E",
+      "title": "异常 · 非法导入保持原数据",
+      "clause": "R6",
+      "expected": {
+        "error1": "导入失败：JSON 无法解析",
+        "error2": "导入失败：缺少 records 数组",
+        "dataKept": true
+      },
+      "actual": {
+        "error1": "导入失败：JSON 无法解析",
+        "error2": "导入失败：缺少 records 数组",
+        "dataKept": true
+      },
+      "pass": true,
+      "verdict": "通过",
+      "note": "失败时返回原数据引用，界面画像不变"
+    },
+    {
+      "id": "F",
+      "title": "边界 · T004 缺失字段默认值与并列优先级",
+      "clause": "R5/R8",
+      "expected": {
+        "dims": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "tier": "待激活",
+        "recommendation": "增加科研产出：当前 0 分，距 60 分目标差 60 分，推荐投稿 1 篇省部级论文（12 分）。"
+      },
+      "actual": {
+        "dims": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "tier": "待激活",
+        "recommendation": "增加科研产出：当前 0 分，距 60 分目标差 60 分，推荐投稿 1 篇省部级论文（12 分）。"
+      },
+      "pass": true,
+      "verdict": "通过",
+      "note": "N=1>0 判「待激活」而非「暂无画像」；五维并列 0 按 D2>D3>D4>D1>D5 取 D2"
+    },
+    {
+      "id": "G",
+      "title": "异常 · 超过教师数上限",
+      "clause": "R6",
+      "expected": {
+        "error": "导入失败：教师数超过上限 100",
+        "dataKept": true
+      },
+      "actual": {
+        "error": "导入失败：教师数超过上限 100",
+        "dataKept": true
+      },
+      "pass": true,
+      "verdict": "通过",
+      "note": "101 名教师触发规模上限，原数据引用不变"
+    },
+    {
+      "id": "H",
+      "title": "边界 · 非法被引按 null 处理",
+      "clause": "R5",
+      "expected": {
+        "dims": [
+          80,
+          100,
+          83.3,
+          14,
+          100
+        ],
+        "total": 75.5,
+        "tier": "骨干型",
+        "recommendation": "提升学术影响：论文总被引 7 次，推荐发表高水平论文并参与学术会议交流。"
+      },
+      "actual": {
+        "dims": [
+          80,
+          100,
+          83.3,
+          14,
+          100
+        ],
+        "total": 75.5,
+        "tier": "骨干型",
+        "recommendation": "提升学术影响：论文总被引 7 次，推荐发表高水平论文并参与学术会议交流。"
+      },
+      "pass": true,
+      "verdict": "通过",
+      "note": "r01 被引 −5 非法按 null，只计 r02 的 7 次 → D4=14.0"
+    }
+  ],
+  "archiveNote": "v0.2 评分版自测记录，已废止：违反管委会 2026-12-09 去评分决议（R3/R9），仅作历史存档，不代表当前验收状态。"
+}
