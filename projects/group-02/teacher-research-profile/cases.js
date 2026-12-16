@@ -1,4 +1,4 @@
-/* 师研画像 TRP · 自动用例 A–K（v0.4 全景版，预期先于实现写定，见规格第 9 节）
+/* 科研画像 TRP · 自动用例 A–K（v0.4 全景版，预期先于实现写定，见规格第 9 节）
  * 每条 run(R, sample) 返回 { expected, actual, pass, note }。
  * 浏览器页内按钮与 Node run-checks.js 共用本文件。
  */

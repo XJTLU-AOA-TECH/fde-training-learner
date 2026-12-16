@@ -1,9 +1,9 @@
 {
-  "work": "师研画像 · 教师科研全景画像（Teacher Research Panorama）",
+  "work": "科研画像 · 教师科研全景画像（Teacher Research Panorama）",
   "specVersion": "v0.4",
   "recordedBy": "FDE 学员（AI 代跑自动用例，浏览器手动复核见测试用例.md 备注）",
-  "dateUtc": "2026-12-09T08:17:08.788Z",
-  "runner": "run-checks.js · Node v24.21.0",
+  "dateUtc": "2026-12-16T02:17:04.684Z",
+  "runner": "run-checks.js · Node v24.22.3",
   "howToOpen": "双击 index.html（file://，现代 Chrome/Edge，无需联网）",
   "logLocation": "projects/group-02/teacher-research-profile/test-run.json",
   "archive": "v0.2 评分版记录已废止存档于 test-run-v0.2.json",

@@ -1,4 +1,4 @@
-/* 师研画像 TRP · 一致性检查脚本（Analyze，SDD 第 2 步）
+/* 科研画像 TRP · 一致性检查脚本（Analyze，SDD 第 2 步）
  * 用法：node analyze-checks.js
  * 独立于 rules.js 的逻辑重算统计、逐分支探测 R6、核对规格逐字基准与禁用词清单。
  * 只读审计＋探针，不修改任何交付文件。

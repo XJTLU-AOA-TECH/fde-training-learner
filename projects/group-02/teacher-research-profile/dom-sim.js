@@ -1,4 +1,4 @@
-/* 师研画像 TRP · DOM 仿真测试（模拟手动复核 5 步）
+/* 科研画像 TRP · DOM 仿真测试（模拟手动复核 5 步）
  * 用法：node dom-sim.js
  * 用最小 DOM 垫片在 Node 中真实加载 app.js，程序化驱动界面操作并断言观察值。
  * 明确边界：这是仿真环境（非真实浏览器），不覆盖网络面板/渲染布局/控制台；
@@ -162,7 +162,7 @@ step('S6', 'R3 加严扫描：全部界面文本（含用例日志）禁用词�
 
 const passed = steps.filter(s => s.pass).length;
 const log = {
-  work: '师研画像 · DOM 仿真测试（模拟手动复核）',
+  work: '科研画像 · DOM 仿真测试（模拟手动复核）',
   specVersion: 'v0.4',
   dateUtc: new Date().toISOString(),
   environment: 'Node ' + process.version + ' ＋ 最小 DOM 垫片（仿真，非真实浏览器）',

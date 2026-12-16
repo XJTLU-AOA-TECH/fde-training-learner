@@ -1,4 +1,4 @@
-/* 师研画像 TRP · 自动用例运行器（Node，v0.3 全景版）
+/* 科研画像 TRP · 自动用例运行器（Node，v0.3 全景版）
  * 用法：node run-checks.js
  * 运行 A–K ＋ index.html 静态禁用词扫描，写 test-run.json；全部通过退出码 0。
  */
@@ -32,7 +32,7 @@ const staticPass = staticHits.length === 0;
 const passed = results.filter(function (r) { return r.pass; }).length;
 const allPass = passed === results.length && staticPass;
 const log = {
-  work: '师研画像 · 教师科研全景画像（Teacher Research Panorama）',
+  work: '科研画像 · 教师科研全景画像（Teacher Research Panorama）',
   specVersion: 'v0.4',
   recordedBy: 'FDE 学员（AI 代跑自动用例，浏览器手动复核见测试用例.md 备注）',
   dateUtc: new Date().toISOString(),
@@ -55,7 +55,7 @@ log.revisionHistory = history;
 
 fs.writeFileSync(path.join(__dirname, 'test-run.json'), JSON.stringify(log, null, 2) + '\n', 'utf8');
 
-console.log('师研画像 · 自动用例 A–K（规格 v0.4 全景版）');
+console.log('科研画像 · 自动用例 A–K（规格 v0.4 全景版）');
 console.log('----------------------------------------');
 results.forEach(function (r) {
   console.log('[' + r.verdict + '] ' + r.id + ' · ' + r.clause + ' · ' + r.title);
