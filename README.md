@@ -70,7 +70,7 @@ cd fde-training-learner
       <br>
       📄<br>
       <b>中译中</b><br>
-      <sub>第 2 组<br>把论文读成业界判断</sub><br>
+      <sub>第 2 组<br>从科研台账看全貌</sub><br>
       <a href="projects/group-02/zhong-yi-zhong/">看作品&nbsp;→</a>
       <br><br>
     </td>
@@ -109,14 +109,14 @@ cd fde-training-learner
       🗺️<br>
       <b>课程地图</b><br>
       <sub>第 1 组<br>AI 课程地图平台</sub><br>
-      <span>待提交</span>
+      <a href="projects/group-01/se-module-analysis-sdd/README.md">看规格&nbsp;→</a>
       <br><br>
     </td>
     <td align="center" width="177" height="181" nowrap>
       <br>
       📄<br>
       <b>科研画像</b><br>
-      <sub>第 2 组<br>把论文读成业界判断</sub><br>
+      <sub>第 2 组<br>从科研台账看全貌</sub><br>
       <a href="projects/group-02/teacher-research-profile/">看作品&nbsp;→</a>
       <br><br>
     </td>
@@ -125,7 +125,7 @@ cd fde-training-learner
       🧠<br>
       <b>学业压力</b><br>
       <sub>第 3 组<br>先听你说，再给一步</sub><br>
-      <a href="projects/group-03/exam-anxiety-chatbot/README.md">看作品&nbsp;→</a>
+      <a href="https://github.com/XJTLU-AOA-TECH/fde-training-learner/blob/a32595eebffb657f4cc7d2bf9170bb624a45ba86/projects/group-03/exam-anxiety-chatbot/README.md">看作品&nbsp;→</a>
       <br><br>
     </td>
     <td align="center" width="177" height="181" nowrap>
@@ -141,9 +141,9 @@ cd fde-training-learner
 
 **这一天各组做了什么**
 
-- **第 1 组 · 课程地图**（AI 课程地图平台）在第 1 课交了 [SE 模块规格分析 Skill](projects/group-01/se-module-spec-analysis/SKILL.md)，帮助模块负责人对照实践指南找证据、定位可改进的地方。第 2 课的功能规格、原型和自测记录待提交。
+- **第 1 组 · 课程地图** 把模块负责人的一次课程审阅拆成[四份功能规格](projects/group-01/se-module-analysis-sdd/README.md)。上传课程说明后，负责人可以从分析结论回到原文，补交考核材料重新评估，再打开保存的记录。组内已写好[验收场景](projects/group-01/se-module-analysis-sdd/slices/01-upload-and-analyse.md)，原型实现和验收尚未完成。
 - **第 2 组 · 科研画像**（科技成果转化）第 2 课交了教师科研台账全景画像：按管委会决议**不评分、不评价、不排名**，只呈现事实概览、类型/年度/级别分布、全量明细对账、中性摘要与数据完整性提示，缺失显示「未登记」、与 0 严格区分。[规格 v0.4](projects/group-02/teacher-research-profile/教师科研画像-SDD规格.md)写明 R1–R10 硬约束（含 18 词禁用词扫描），原型纯前端、零依赖、双击即开，规则与界面分离。验收：正式用例 A–K 11/11、禁用词扫描 0 命中、独立一致性审计 28/28、DOM 仿真 6/6、学员浏览器手动复核通过，六轮修正历史完整留痕，见[交付与交接说明](projects/group-02/teacher-research-profile/交付与交接说明.md)。
-- **第 3 组 · 学业压力陪伴**从第 1 课的心理陪伴方案里选了考试、论文和汇报前的压力场景，做成可离线运行的 Python 命令行原型。例如，学员说「明天要做汇报，我觉得自己肯定会讲砸」，原型先回应紧张和担心，再最多问一个开放式问题。换成客观的学科问题时，原型不启动陪伴流程。[场景规格](projects/group-03/exam-anxiety-chatbot/specs/001-exam-anxiety-chatbot/spec.md)写明了这些边界，[运行与验证说明](projects/group-03/exam-anxiety-chatbot/specs/001-exam-anxiety-chatbot/quickstart.md)提供 7 个可复验场景，仓库里的 87 项自动化测试已通过复验。
+- **第 3 组 · 学业压力陪伴**从第 1 课的心理陪伴方案里选了考试、论文和汇报前的压力场景，做成可离线运行的 Python 命令行原型。例如，学员说「明天要做汇报，我觉得自己肯定会讲砸」，原型先回应紧张和担心，再最多问一个开放式问题。换成客观的学科问题时，原型不启动陪伴流程。[场景规格](https://github.com/XJTLU-AOA-TECH/fde-training-learner/blob/a32595eebffb657f4cc7d2bf9170bb624a45ba86/projects/group-03/exam-anxiety-chatbot/specs/001-exam-anxiety-chatbot/spec.md)写明了这些边界，[运行与验证说明](https://github.com/XJTLU-AOA-TECH/fde-training-learner/blob/a32595eebffb657f4cc7d2bf9170bb624a45ba86/projects/group-03/exam-anxiety-chatbot/specs/001-exam-anxiety-chatbot/quickstart.md)提供 7 个可复验场景，仓库里的 87 项自动化测试已通过复验。
 - **第 4 组 · 社区检查双表合并**处理手抄登记表和设备检查表对不上的问题。两侧读数不一致时，[离线网页](projects/group-04/day2-merge/01-成品页面/两表合并.html)会同时保留两边原值，把这条记录送去人工核对，再把选择和修改记录随原表一起导出 Excel。[当前规格](projects/group-04/day2-merge/02-规格/规格-当前版.md)写明了同号重复、缺采集号等情况的处理规则。用内置合成样例复验时，页面显示 38 条合并记录、10 条待审核记录，并成功导出工作簿。[自测记录](projects/group-04/day2-merge/04-验收与记录/自测记录.md)保留了旧版的逐项结果和当前版的抽查范围。
 
 ### Day 3 · 第 3 课（12/16）／ Day 4 · 第 4 课（12/23）
