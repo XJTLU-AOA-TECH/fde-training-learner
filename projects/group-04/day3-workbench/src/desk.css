@@ -1,0 +1,111 @@
+[hidden]{display:none!important}
+:root{--ink:#172e46;--muted:#62778c;--teal:#007d75;--line:#e0e7ed}
+body{background:#f4f7fa;color:var(--ink);font:14px/1.6 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+.layout{max-width:none;margin:0;padding:0;grid-template-columns:204px minmax(0,1fr);gap:0}
+main{min-width:0;padding:0 3vw 24px}
+#side{height:100vh;top:0;background:#122c44;border:0;border-radius:0;padding:0 15px;gap:5px;overflow:auto}
+.brand,.security,header,.tools,.patient,.notice,.pager,#pair,#finish,.find,.metric div{display:flex;align-items:center;gap:12px}
+.brand{padding:26px 10px;color:white;font-size:19px;letter-spacing:2px;line-height:1.4}
+.brand small{display:block;letter-spacing:3px;color:#b4ccda;font-size:11px}
+i{width:36px;height:36px;border-radius:10px;background:#dbf5ef;color:var(--teal);display:inline-grid;place-items:center}
+.brand i{background:#13ab9b;color:white}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex-shrink:0}
+#side>small,.security{color:#9ab4c7;margin:18px 14px 6px}
+.security{margin-top:auto;padding:20px 0;font-size:12px;border-top:1px solid #315069}
+.side-item{justify-content:flex-start;color:#dbe6f1;gap:13px;padding:11px 14px}
+.side-item.active,.side-item.active:hover{background:#087f7a;border-color:transparent}
+.side-item:hover{background:#243f55}
+.side-item b{margin-left:auto;background:#35516b}
+header{padding:20px 0;background:transparent;color:var(--ink);gap:12px;flex-wrap:wrap}
+header strong{font-size:24px}header span{color:var(--muted);font-size:13px}
+header button:first-child{padding:5px;background:transparent;border:0}
+.push,.find,.metric div>svg{margin-left:auto}
+button,input,select{border:1px solid #d6e0e8;border-radius:7px;color:var(--ink);font:inherit;background:white;padding:8px 13px}
+button svg{margin-right:6px}button:hover{background:#f0f8f9;border-color:#8bbfbf}
+button.primary,.act.primary{background:var(--teal);border-color:var(--teal)}button.primary:hover{background:#066960}
+small,.hint,.panel h2 small,footer{color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.metric,.progress,.panel,.bar{background:white;border:1px solid var(--line);border-radius:13px;padding:20px 22px;box-shadow:0 2px 4px #19344e04;margin:0;text-align:left}
+.metric div,.progress div{height:36px;font-weight:bold}
+.metric strong,.progress strong{font:600 32px/1.5 Arial;display:block;margin:6px 0 1px}
+.metric small,.progress small{display:block;font-size:13px}
+.metric div>svg{color:#8397aa;width:16px}
+.metric.wide i{background:#e9f0ff;color:#4269b1}
+.metric.queue i{background:#fff2db;color:#b8650c}
+.progress{background:#183b54;color:white;position:relative}
+.progress small{color:#d5e7ed}.progress div{padding-top:7px}
+progress{width:41%;height:8px;position:absolute;top:52%;right:9%;border:0;border-radius:10px;overflow:hidden}
+progress::-webkit-progress-bar{background:#43657c}progress::-webkit-progress-value{background:#45d2b9}
+.panel,.bar{margin-top:18px}
+#listing{padding:0;overflow:hidden;margin-top:0}
+.metrics,.notice{margin-bottom:20px}
+.tools,.pager{padding:17px 22px;flex-wrap:wrap}
+.tools h2,.patient h1{margin:0;font-size:18px}
+.find{position:relative}.find svg{position:absolute;left:12px;color:#8295a6}.find input{padding-left:38px;width:230px}
+.scroll{border:0;border-radius:0}
+#results .scroll{max-height:none}
+td,th{padding:12px 18px;border-color:#eaf0f4}td{color:#314a62}
+thead th{background:#f5f8fb;color:#556b82;font-weight:500;font-size:13px}
+tbody tr:nth-child(even){background:white}
+tr[data-person]{cursor:pointer}tbody tr:hover{background:#f2faf9}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#007367;background:#e8f7f3;padding:3px 10px;border-radius:6px}
+.tag:before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%}
+.amber,.pending.link{background:#fff4e0;color:#985000}
+.link{padding:2px 4px;border:0;background:transparent;color:#00756f;font-weight:600}
+.link svg{width:14px;margin:0}.link:hover{text-decoration:underline}
+.pager{justify-content:flex-end;color:var(--muted);font-size:13px}
+.pager button{padding:5px 12px}
+.notice,.patient{justify-content:space-between;flex-wrap:wrap}
+.patient{justify-content:flex-start;margin:18px 0;padding:20px;background:#e1f3f1;border-radius:12px}
+h2{font-size:17px}h2 small{font-weight:400}
+.measure{padding:14px 0;border-top:1px solid var(--line)}
+.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.values button{background:#f5f8fb;text-align:left;padding:12px;font-size:12px;font-weight:400}
+.values span{display:block;color:#496077}.values strong{font-size:18px}
+.values .pending{background:#fff5e5}
+#drawer{margin:0 0 0 auto;width:min(480px,100vw);max-height:none;height:100%;border:0;border-radius:14px 0 0 14px;padding:30px;color:var(--ink)}
+#drawer button{float:none}#drawer .close{float:right}
+#drawer td{white-space:normal;padding:12px 6px}
+#drawer h1{margin:12px 0}#drawer h2{margin-top:24px}
+#drawer p,.notice{color:#526c81}
+.decision,.choice{display:block;background:#eff7f8;padding:14px;border-radius:9px;margin-bottom:10px}
+.decision b{font-size:20px}.decision p{margin:3px 0}.choice{cursor:pointer}
+#drawer #tip,#msg{color:#945515}
+#msg{margin:0 0 12px;background:#fff3dc;padding:12px;border-radius:8px}
+#msg:empty{display:none}
+#pair,#finish,.bar{flex-wrap:wrap;gap:20px}
+#mapPanel,#stats{margin-top:16px}
+footer{margin:0 0 0 205px}
+#sourceBody td,#sourceBody th{white-space:normal;overflow-wrap:anywhere}
+#review td:last-child{white-space:normal;min-width:210px}
+@media(max-width:1100px){.layout{grid-template-columns:166px minmax(0,1fr)}#side{padding:0 6px}.metric,.progress{padding:13px}.metrics{gap:8px}.metric div{gap:5px}.progress small,.metric small{font-size:11px}td,th{padding:10px}.progress progress{width:30%}}
+@media(max-width:920px){.metrics{grid-template-columns:1fr 1fr}.layout{display:block}#side{position:static;height:auto;flex-direction:row;overflow:auto;padding:8px}.brand,.security,#side>small{display:none}.side-item{white-space:nowrap;padding:8px}footer{margin:0}.tools{padding:10px;gap:6px}.find input{width:175px}header strong{font-size:20px}.progress progress{display:block;position:static;width:100%;margin-bottom:5px}.progress strong{margin:0;font-size:26px}#maps{display:block}}
+.crumb,.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.crumb{font-size:13px;color:#425d74;margin-bottom:14px}
+.crumb svg{width:12px;color:#788b9e}
+.crumb button,.tabs button{color:#006f6b;background:transparent;border:0;padding:6px 0;border-radius:0}
+.crumb button:hover{text-decoration:underline}
+.crumb .return{margin-left:auto;font-weight:600}
+.patient{background:#e1f3f1;padding:19px 24px;margin:0 0 14px}
+.patient i{background:#fff}.patient h1{font-size:22px}
+.tabs{border-bottom:1px solid #d5e1eb;margin-bottom:17px;gap:25px}
+.tabs button{border-bottom:3px solid transparent;color:#536c80;padding:11px 4px;font-size:15px}
+.tabs button[aria-pressed=true],.tabs button:hover{border-color:#008478;color:#00716a;font-weight:600}
+.local{padding:0;overflow:hidden}
+.local p{color:#617588;padding:0 20px;font-size:13px}
+.local .tools{justify-content:space-between}
+.local td,.local th,#results td,#results th{padding:13px 14px}
+.local th,#results th{white-space:normal;min-width:78px}
+.local th:nth-child(3),#results th:nth-child(3){min-width:115px}
+.local th:nth-child(2){min-width:110px}
+.local tbody td:first-child,.local thead th:first-child{position:sticky;left:0;background:#f4f9fa;z-index:1}
+.origin{background:#f5f8fb;overflow-wrap:anywhere;margin:8px 0;padding:12px;border-radius:8px}
+#drawer .origin button{margin-right:6px}
+#drawer td{overflow-wrap:anywhere}
+#drawer h2{border-top:1px solid #e3ebef;padding-top:14px}
+#drawer .decision{border-left:3px solid #07847a}
+#drawer .decision p{margin-bottom:0}
+#drawer .reading{color:#00736d;font-weight:600}
+#drawer .choice:has(:checked){outline:2px solid #07847a}
+#drawer .choice input{accent-color:#07847a}
+@media(max-width:760px){.tabs{gap:8px}.tabs button{font-size:13px}.crumb .return{margin:0}.patient .push{margin:0}}

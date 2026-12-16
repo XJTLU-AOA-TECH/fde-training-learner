@@ -1,0 +1,87 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>社区检查记录核对</title><link rel="stylesheet" href="simple.css"></head>
+<body>
+<header>
+  <button id="sideToggle" class="ghost" title="展开 / 收起目录">☰ 目录</button>
+  <b>社区检查记录核对</b><span>登记表与设备记录</span>
+</header>
+
+<section class="bar">
+  <button id="sample" class="primary">载入合成样本</button>
+  <span class="sep">或</span>
+  <label class="file">表 A（手抄登记表）<input id="upA" type="file" accept=".xlsx"></label>
+  <label class="file">表 B（设备/科研表）<input id="upB" type="file" accept=".xlsx"></label>
+  <label>取值规则 <select id="policy"><option value="device">设备优先，手抄补缺</option><option value="manual">差异逐项审核</option></select></label>
+  <button id="mergeBtn" disabled>合并这两张表</button>
+  <label class="search">查询记录 <input id="q" type="search" placeholder="居民编号 / 就诊号 / 采集号，如 S001 或 V2"></label>
+  <label class="search">核对指标 <select id="ind"></select></label>
+</section>
+<div id="msg" role="status"></div>
+
+<div class="layout">
+  <nav id="side">
+    <button class="side-item active" data-view="data">合并数据 <b id="cntData">0</b></button>
+    <button class="side-item" data-view="review">待审核 <b id="cntReview">0</b></button>
+    <button class="side-item" data-view="log">操作记录 <b id="cntLog">0</b></button>
+    <button class="side-item" data-view="export">导出</button>
+  </nav>
+
+  <main>
+    <section id="view-data" class="view">
+      <div id="stats"></div>
+      <details id="mapPanel" hidden><summary>字段对应与原始表头</summary><div id="columns"></div><div id="maps"></div></details>
+      <div class="panel">
+        <h2>合并后的数据 <small id="count"></small></h2>
+        <p class="hint">选择指标核对两侧读数。点击来源可查看该行全部字段；点击手抄或设备读数可修订，点击“—”可补录。修订后请在待审核中选择采用哪一条。</p>
+        <div class="scroll">
+          <table id="out"><thead><tr><th>居民</th><th>就诊</th><th>日期</th><th>年龄/性别</th><th>采集号</th><th id="thA">手抄读数</th><th id="thB">设备读数</th><th id="thM">合并值</th><th>状态</th><th>来源</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-review" class="view" hidden>
+      <div class="panel">
+        <h2>待审核数据 <small id="reviewCount"></small></h2>
+        <label>按原因筛选 <select id="reason"><option value="all">全部原因</option><option value="choose">待确认采用值</option><option value="dup">同号重复</option><option value="pending">归属或凭据不全</option><option value="conflict">两侧数值冲突</option><option value="format">读数格式异常</option><option value="empty">读数缺失</option><option value="excluded">已排除的汇总记录</option><option value="ignored">人工忽略</option></select></label>
+        <p class="hint">点击 手抄或设备读数可修订。改动后须选择具体来源，才会写入合并结果。也可采用一侧、标记已核、忽略此行，或给缺采集号的行补上采集号。</p>
+        <div class="scroll">
+          <table id="review"><thead><tr><th>情况</th><th>居民</th><th>就诊</th><th>日期</th><th>采集号</th><th>手抄</th><th>设备</th><th>来源</th><th>处理</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-log" class="view" hidden>
+      <div class="panel">
+        <h2>操作记录 <small id="logCount"></small></h2>
+        <p class="hint">页面上的每次修改和决定都记在这里；导出时自动带上这张表。</p>
+        <div class="scroll">
+          <table id="log"><thead><tr><th>时间</th><th>类型</th><th>居民 / 就诊</th><th>采集号</th><th>原值</th><th>新值</th><th>操作</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-export" class="view" hidden>
+      <div class="panel">
+        <h2>导出</h2>
+        <p>导出整个批次的「两表合并结果.xlsx」，不受搜索和筛选影响。文件包括</p>
+        <ul>
+          <li><b>合并结果</b>：首页每次采集一行，每个指标只显示最终值；可按居民筛选，点击行末查看明细。</li><li><b>核对明细</b>：手抄值、设备值、合并值及原始字段。</li>
+          <li><b>来源对账</b>：每条输入记录的来源位置及处理结果；合并数据附两表全部原字段。</li><li><b>操作记录</b>：什么时候、把哪个指标从多少改成了多少</li>
+          <li><b>待审核与排除</b>：还没处理完的行（不丢数据）</li>
+          <li><b>原表 A / 原表 B</b>：保留所选工作表的原始读数</li>
+        </ul>
+        <p>跨天审核时，保存进度文件。重新载入同一对原表后，可恢复本次决定。</p>
+        <button id="saveReview">保存审核进度</button> <label class="file">恢复审核进度<input id="loadReview" type="file" accept=".json"></label>
+        <div id="balance" aria-live="polite">载入两张表后显示对账摘要。</div><button id="export" class="primary">导出新表格 .xlsx</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="sourceDialog"><button onclick="this.parentElement.close()">关闭</button><h2>原始记录</h2><div id="sourceBody"></div></dialog>
+<footer>数据在当前浏览器处理。载入的示例均为合成数据。更换文件或关闭页面前，请导出本次结果。</footer>
+
+<script src="vendor/exceljs.min.js"></script>
+<script src="samples.js"></script>
+<script src="merge.js"></script>
+<script src="simple-app.js"></script>
+</body></html>
