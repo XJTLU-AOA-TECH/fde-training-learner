@@ -146,7 +146,46 @@ cd fde-training-learner
 - **第 3 组 · 学业压力陪伴**从第 1 课的心理陪伴方案里选了考试、论文和汇报前的压力场景，做成可离线运行的 Python 命令行原型。例如，学员说「明天要做汇报，我觉得自己肯定会讲砸」，原型先回应紧张和担心，再最多问一个开放式问题。换成客观的学科问题时，原型不启动陪伴流程。[场景规格](https://github.com/XJTLU-AOA-TECH/fde-training-learner/blob/a32595eebffb657f4cc7d2bf9170bb624a45ba86/projects/group-03/exam-anxiety-chatbot/specs/001-exam-anxiety-chatbot/spec.md)写明了这些边界，[运行与验证说明](https://github.com/XJTLU-AOA-TECH/fde-training-learner/blob/a32595eebffb657f4cc7d2bf9170bb624a45ba86/projects/group-03/exam-anxiety-chatbot/specs/001-exam-anxiety-chatbot/quickstart.md)提供 7 个可复验场景，仓库里的 87 项自动化测试已通过复验。
 - **第 4 组 · 社区检查双表合并**处理手抄登记表和设备检查表对不上的问题。两侧读数不一致时，[离线网页](projects/group-04/day2-merge/01-成品页面/两表合并.html)会同时保留两边原值，把这条记录送去人工核对，再把选择和修改记录随原表一起导出 Excel。[当前规格](projects/group-04/day2-merge/02-规格/规格-当前版.md)写明了同号重复、缺采集号等情况的处理规则。用内置合成样例复验时，页面显示 38 条合并记录、10 条待审核记录，并成功导出工作簿。[自测记录](projects/group-04/day2-merge/04-验收与记录/自测记录.md)保留了旧版的逐项结果和当前版的抽查范围。
 
-### Day 3 · 第 3 课（12/16）／ Day 4 · 第 4 课（12/23）
+### Day 3 · 产品设计：从能运行到他人能用（12/16）
+
+<table width="709">
+  <tr>
+    <td align="center" width="177" height="181" nowrap>
+      <br>
+      <sub>待提交</sub>
+      <br><br>
+    </td>
+    <td align="center" width="177" height="181" nowrap>
+      <br>
+      <sub>待提交</sub>
+      <br><br>
+    </td>
+    <td align="center" width="177" height="181" nowrap>
+      <br>
+      🧠<br>
+      <b>心语心流</b><br>
+      <sub>第 3 组<br>先听你说，再给一步</sub><br>
+      <a href="projects/group-03/exam-anxiety-chatbot/docs/layouts/home.md">看作品&nbsp;→</a>
+      <br><br>
+    </td>
+    <td align="center" width="177" height="181" nowrap>
+      <br>
+      🩺<br>
+      <b>社区检查工作台</b><br>
+      <sub>第 4 组<br>血管健康 AI 辅助科研</sub><br>
+      <a href="projects/group-04/day3-workbench/README.md">看作品&nbsp;→</a>
+      <br><br>
+    </td>
+  </tr>
+</table>
+
+**这一天各组做了什么**
+
+- **第 1 组、第 2 组**：第三课尚未提交。
+- **第 3 组 · 心语心流**（学业压力陪伴）第三课交了一整套产品设计文档：[需求说明](projects/group-03/exam-anxiety-chatbot/docs/proposal.md)写清首页心情打卡、场景列表、聊天页的范围（F1–F7），[技术设计](projects/group-03/exam-anxiety-chatbot/docs/design.md)定为 React + Vite + TypeScript、真实模型经轻量密钥代理、打卡只存浏览器本地，并配了[首页](projects/group-03/exam-anxiety-chatbot/docs/layouts/home.md)、[场景](projects/group-03/exam-anxiety-chatbot/docs/layouts/scenarios.md)、[聊天](projects/group-03/exam-anxiety-chatbot/docs/layouts/chat.md)三份版式和[安全策略](projects/group-03/exam-anxiety-chatbot/docs/SAFETY_POLICY.md)（危机信号优先处理，给出 12356 热线）。[CHANGELOG](projects/group-03/exam-anxiety-chatbot/CHANGELOG.md) 记录当天从脚手架到 mock 上游下 E2E 16/16 通过；真实模型服务开通、依赖升级、源码入库仍待处理。
+- **第 4 组 · 社区检查工作台**在第二课「双表合并」基础上做导航与反馈改进：此前从个人档案进总表会切换左侧栏目、进到单指标对照后难以原路返回；新版在居民详情保留四个标签，面包屑显示当前位置，返回按钮标明上一站，来源与人工选择放在右侧面板，保留原来的双表配对、逐项审核和导出流程。[单文件离线原型](projects/group-04/day3-workbench/index.html)已用 Edge 试走查档→原行、导航返回和补录选值；同伴独立试用、完整导出回归与跨批次档案仍待验证，规格与证据见[验收记录](projects/group-04/day3-workbench/specs/06-验收记录.md)。
+
+### Day 4 · 第 4 课（12/23）
 
 材料在每次开课前发布，各组的部署届时在这里展示。
 
