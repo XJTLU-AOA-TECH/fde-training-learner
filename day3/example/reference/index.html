@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="FDE Talk 第三周数字分身产品设计案例：查看依据、纠正信息与人工复核。">
+  <title>杜琳琳 · 数字分身工作台</title>
+  <link rel="icon" href="lecture-assets/fde-lab-logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="twin-core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#workspace">跳到分身档案</a>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="FDE Lab · XJTLU · 杜琳琳数字分身首页"><img class="brand-logo" src="lecture-assets/fde-lab-logo.png" alt="FDE Lab — Think. Build. Impact." width="120" height="70"><span class="brand-credits"><span>数字分身实验</span><small lang="en">XJTLU</small></span></a>
+  <div class="header-actions">
+    <span class="lesson-label">DAY 03 · 产品与交互</span>
+    <button id="view-toggle" class="button quiet" type="button" aria-pressed="false">对照原型</button>
+    <details id="tools" class="tools"><summary>课堂工具</summary><div class="tools-menu">
+      <button id="import-button" type="button">导入档案 JSON</button>
+      <button id="export-button" type="button">下载当前档案</button>
+      <button id="reset-button" type="button">恢复已确认材料</button>
+      <p>导入导出只在当前浏览器处理。</p>
+    </div></details>
+    <input id="import-file" type="file" accept=".json,application/json" hidden>
+  </div>
+</header>
+<main>
+  <p id="storage-notice" class="notice" role="status" hidden></p>
+  <section id="prototype" class="prototype" hidden aria-label="第二周原型对照">
+    <div class="section-heading"><div><p class="eyebrow">第二周已有的能力</p><h2>有数据，还需要好用的表达。</h2></div><span class="pill neutral">功能原型</span></div>
+    <p>这张表和产品视图读取同一份档案。试着找出需要确认的一句话，并指出它的依据。</p>
+    <div class="table-wrap"><table><thead><tr><th>档案描述</th><th>状态</th><th>来源编号</th></tr></thead><tbody id="prototype-body"></tbody></table></div>
+    <p class="hint">这是为课堂准备的功能原型对照，不是第二周已验收的实际项目。</p>
+  </section>
+  <section id="workspace" class="workspace" aria-label="数字分身产品视图">
+    <div class="main-column">
+      <section class="claims-section" aria-labelledby="page-title">
+        <div class="section-heading"><div><p class="eyebrow">杜琳琳 · 本人确认的记录</p><h1 id="page-title">学习与工作记录</h1></div><span id="revision" class="revision"></span></div>
+        <div id="filters" class="filter-row" role="group" aria-label="按档案状态筛选">
+          <button class="filter active" type="button" data-filter="all" aria-pressed="true">全部 <span id="count-all"></span></button>
+          <button class="filter" type="button" data-filter="pending" aria-pressed="false">待确认 <span id="count-pending"></span></button>
+          <button class="filter" type="button" data-filter="corrected" aria-pressed="false">已纠正 <span id="count-corrected"></span></button>
+        </div>
+        <div id="claims" class="claim-grid"></div>
+        <p id="empty-state" class="empty" hidden>这里暂时没有记录。可以切回“全部”查看档案。</p>
+      </section>
+      <section id="detail" class="detail-card" aria-labelledby="detail-title" hidden>
+        <div class="section-heading"><div><p class="eyebrow">把判断交还给人</p><h2 id="detail-title" tabindex="-1">原文与依据</h2></div><button id="close-detail" class="button quiet" type="button">收起</button></div>
+        <div class="selected-claim"><span id="detail-status" class="pill"></span><p id="detail-text"></p></div>
+        <div id="sources" class="sources"></div>
+        <p id="review-status" class="review-status"></p>
+        <div id="detail-actions" class="detail-actions"><button id="edit-button" class="button primary" type="button">这句需要纠正</button><button id="review-button" class="button" type="button" hidden>记录人工复核</button></div>
+        <form id="edit-form" class="edit-form" hidden>
+          <label for="correction-text">把描述改准确</label><textarea id="correction-text" rows="3" maxlength="800" required></textarea>
+          <label for="correction-reason">为什么这样改</label><textarea id="correction-reason" rows="2" maxlength="500" placeholder="请说明原文中哪一点需要更准确地表达；无需为演示制造错误。" required></textarea>
+          <p class="hint">修订会保留原文和理由；摘要准确时可直接复核。页面复核不等于材料公开放行或能力认证。</p>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <div class="form-actions"><button class="button primary" type="submit">保存纠正</button><button id="cancel-edit" class="button quiet" type="button">取消</button></div>
+        </form>
+      </section>
+      <section class="history-section" aria-labelledby="history-title"><div class="section-heading"><h2 id="history-title">改变，也留下来处</h2><span class="tiny-label">纠正与复核记录</span></div><div id="history"></div></section>
+    </div>
+    <div class="context-column">
+  <section class="intro" aria-labelledby="intro-title">
+    <div><p class="eyebrow">认识一个人，从看清依据开始</p><h2 id="intro-title">我的分身，从真实记录开始。</h2><p class="intro-copy">我用一条学习记录和一条工作记录，介绍正在学习和推进的事情。</p></div>
+    <p class="demo-note"><span class="pill neutral">初始材料经本人确认</span><span>记录有来处，判断可纠正。</span></p>
+  </section>
+    <aside class="companion-card" aria-label="杜琳琳的视觉头像与互动">
+      <div class="companion-top"><span class="pill neutral">我的工作分身</span><span id="saved-label" class="save-label">浏览器内保存</span></div>
+      <button id="pet-button" class="pet-stage" type="button" aria-label="和杜琳琳的数字分身打个招呼">
+        <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><img id="robot" src="avatar.svg" alt="原创青绿色机器人，作为杜琳琳的视觉头像" width="280" height="280"><span class="pet-ground"></span>
+      </button>
+      <div class="profile-heading"><div><h2 id="profile-name">杜琳琳</h2><p id="profile-role">产品设计课程讲师</p></div><span class="tiny-label">可核对的档案</span></div>
+      <p id="profile-about" class="about"></p>
+      <div id="speech" class="speech" role="status" aria-live="polite">你好，我是杜琳琳。这个机器人是我的视觉头像，点一张卡可以查看我提供的原始记录。</div>
+      <div class="quick-actions" aria-label="与分身互动">
+        <button class="button" type="button" data-topic="learning">最近学了什么</button>
+        <button class="button" type="button" data-topic="work">最近在忙什么</button>
+        <button class="button" type="button" data-topic="limits">哪些没有依据</button>
+      </div>
+      <p class="interaction-note">快捷互动为当前记录的预设规则回应，无实时模型对话；沿用 EASE AI-X 分身模块的思路，不使用其数据。</p>
+    </aside>
+    </div>
+  </section>
+  <footer><p><span lang="en">FDE Lab · XJTLU</span><br>FDE Talk · 第三周 / UI、交互与可信呈现</p><p>初始材料由本人确认；导入、编辑及操作历史须本人核对后再公开。2026-11-24 为材料整理/确认日期，不代表经历发生日期。机器人是视觉头像；公开发布与跨设备共享在第四周接续。</p></footer>
+</main>
+<dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">恢复本人已确认的课堂材料？</h2><p>将用本人已确认的两条记录替换这个浏览器里的档案与操作历史。需要保留当前修改时，先下载当前档案。</p><div class="form-actions"><button id="cancel-reset" class="button" type="button">取消</button><button id="confirm-reset" class="button primary" type="button">确认恢复</button></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

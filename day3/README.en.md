@@ -12,6 +12,8 @@
 | [Class slides](deck/index.html) | Follow the live lesson. Open the 17 bilingual HTML slides in a browser. Use the arrow keys to navigate and O for the outline. |
 | [Operation guide](operation-guide.md) | Improve your team's prototype during practice and ask someone else to try the whole task. |
 | [Task card](task-card.md) | Optional template. Keep one record per team or reuse your SPEC or iteration log. |
+| [Class record](class-record/README.md) | After class: edited notes of the lecture, plus the machine-generated transcript and AI minutes. |
+| [UI practice with the digital twin](example/README.md) | Optional if you have no working prototype yet: before/after copies, instructions and SPEC; browser-local only. |
 
 ## What will you do?
 
