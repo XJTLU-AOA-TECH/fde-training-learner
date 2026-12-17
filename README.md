@@ -34,7 +34,7 @@ cd fde-training-learner
 
 第 2 课从[课前准备包](day2/课前准备包.md)开始，课后可用[课堂记录](day2/class-record/README.md)复盘，按[操作单](day2/操作单.md)重跑[专注伙伴原型](day2/prototype/index.html)的验收用例。写自己的规格时，可以用[一页规格模板](day2/规格模板.md)或 [GitHub Spec Kit 规格模板](day2/spec-template.md)。
 
-第 3 课请先读[课前准备包](day3/课前准备包.md)，带上本组原型和一条真实任务。原型还没跑通的组，可以带现有页面、流程或报错来。课件、操作单和可选任务卡留到课堂使用。
+第 3 课请先读[课前准备包](day3/课前准备包.md)，带上本组原型和一条真实任务。原型还没跑通的组，可以带现有页面、流程或报错来。课件、操作单和可选任务卡留到课堂使用；课后可用[课堂记录](day3/class-record/README.md)复盘，没有现成原型时可跟练[数字分身 UI 练习](day3/example/README.md)。
 
 ## 怎么用课前准备包
 

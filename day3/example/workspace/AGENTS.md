@@ -1,0 +1,1 @@
+This workspace is an isolated UI-only classroom rehearsal. Read PROMPT.zh-CN.md and SPEC.zh-CN.md. baseline/ is immutable and work/ is the only editable app. Do not read parent or sibling projects or finished V2 solutions. Do not change records, persistence rules, dependencies, servers or databases. Do not commit or deploy. Record only checks actually executed.
