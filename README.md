@@ -102,6 +102,8 @@ cd fde-training-learner
 
 ### Day 2 · 用规格做出一个能验收的原型（12/9）
 
+四组均已提交本课材料。第 1 组交了功能规格和验收用例，原型与实测待补。第 2、3、4 组已交可运行原型。
+
 <table width="709">
   <tr>
     <td align="center" width="177" height="181" nowrap>
@@ -141,8 +143,8 @@ cd fde-training-learner
 
 **这一天各组做了什么**
 
-- **第 1 组 · 课程地图** 把模块负责人的一次课程审阅拆成[四份功能规格](projects/group-01/se-module-analysis-sdd/README.md)。上传课程说明后，负责人可以从分析结论回到原文，补交考核材料重新评估，再打开保存的记录。组内已写好[验收场景](projects/group-01/se-module-analysis-sdd/slices/01-upload-and-analyse.md)，原型实现和验收尚未完成。
-- **第 2 组 · 科研画像**（科技成果转化）第 2 课交了教师科研台账全景画像：按管委会决议**不评分、不评价、不排名**，只呈现事实概览、类型/年度/级别分布、全量明细对账、中性摘要与数据完整性提示，缺失显示「未登记」、与 0 严格区分。[规格 v0.4](projects/group-02/teacher-research-profile/教师科研画像-SDD规格.md)写明 R1–R10 硬约束（含 18 词禁用词扫描），原型纯前端、零依赖、双击即开，规则与界面分离。验收：正式用例 A–K 11/11、禁用词扫描 0 命中、独立一致性审计 28/28、DOM 仿真 6/6、学员浏览器手动复核通过，六轮修正历史完整留痕，见[交付与交接说明](projects/group-02/teacher-research-profile/交付与交接说明.md)。
+- **第 1 组 · 课程地图** 把模块负责人的课程审阅拆成[四份功能规格](projects/group-01/se-module-analysis-sdd/README.md)，覆盖上传课程说明、核对原文证据、补充材料后重新评估、重开历史记录。[验收示例](projects/group-01/se-module-analysis-sdd/slices/01-upload-and-analyse.md#worked-acceptance-example)用两版校园导视任务检验系统能否区分「要求学生做」和「有评分证据支持」。原型实现和实测验收待补。
+- **第 2 组 · 科研画像**（科技成果转化）用虚构台账做了可离线打开的教师科研画像，展示成果分布、可对账的明细和数据完整性提示。作品按[规格 v0.4](projects/group-02/teacher-research-profile/教师科研画像-SDD规格.md)呈现事实，缺失字段显示「未登记」，有记录且数值为零时显示 0。[交付与交接说明](projects/group-02/teacher-research-profile/交付与交接说明.md)列出原型运行方法及验收记录，包括正式用例 11/11、独立一致性审计 28/28、DOM 仿真 6/6 和学员浏览器手动复核。
 - **第 3 组 · 学业压力陪伴**从第 1 课的心理陪伴方案里选了考试、论文和汇报前的压力场景，做成可离线运行的 Python 命令行原型。例如，学员说「明天要做汇报，我觉得自己肯定会讲砸」，原型先回应紧张和担心，再最多问一个开放式问题。换成客观的学科问题时，原型不启动陪伴流程。[场景规格](https://github.com/XJTLU-AOA-TECH/fde-training-learner/blob/a32595eebffb657f4cc7d2bf9170bb624a45ba86/projects/group-03/exam-anxiety-chatbot/specs/001-exam-anxiety-chatbot/spec.md)写明了这些边界，[运行与验证说明](https://github.com/XJTLU-AOA-TECH/fde-training-learner/blob/a32595eebffb657f4cc7d2bf9170bb624a45ba86/projects/group-03/exam-anxiety-chatbot/specs/001-exam-anxiety-chatbot/quickstart.md)提供 7 个可复验场景，仓库里的 87 项自动化测试已通过复验。
 - **第 4 组 · 社区检查双表合并**处理手抄登记表和设备检查表对不上的问题。两侧读数不一致时，[离线网页](projects/group-04/day2-merge/01-成品页面/两表合并.html)会同时保留两边原值，把这条记录送去人工核对，再把选择和修改记录随原表一起导出 Excel。[当前规格](projects/group-04/day2-merge/02-规格/规格-当前版.md)写明了同号重复、缺采集号等情况的处理规则。用内置合成样例复验时，页面显示 38 条合并记录、10 条待审核记录，并成功导出工作簿。[自测记录](projects/group-04/day2-merge/04-验收与记录/自测记录.md)保留了旧版的逐项结果和当前版的抽查范围。
 
