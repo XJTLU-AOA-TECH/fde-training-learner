@@ -6,7 +6,7 @@ Before class, give your existing AI workbench the [pre-class package](pre-class-
 
 Monday 21 Dec: get Docker running, build the demo and identify your project's release requirements. Tuesday 22 Dec: report ready or the actual blocker in the course group, continuing the same project/AI conversation. Wednesday: use the [nine-slide deck](deck/index.html) and [operation sheet](operation-guide.md) to publish your actual application or an accurately labelled introduction, then generate the poster.
 
-Read [poster instructions](poster-guide.md) and the [existing template](poster/project-template.html) with your AI. Confirm real project text and the tested URL first, then generate the QR and printable PDF. A non-author tries the destination. Unfinished apps link to progress introductions; physical prints require a later scan.
+Use the [three prompts](poster-guide.md) and [blank xipu-press template](poster/project-template.html) to design a bilingual poster. If layout fails, use the [offline tool](poster/offline.html). Confirm real project text and the tested URL first, then generate the QR and printable PDF. A non-author tries the destination. Unfinished apps link to progress introductions; physical prints require a later scan.
 
 Download the HTML deck and open it in a browser; arrows navigate and O shows overview. GitHub's file page shows source. Text/template work offline; P4 video needs Internet, with P3 diagram as fallback.
 

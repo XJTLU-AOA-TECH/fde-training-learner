@@ -2,25 +2,39 @@
 
 [中文](海报填写说明.md) · [Template](poster/project-template.html)
 
-This is a direct adaptation of the existing xipu-press FDE Lab A2 poster. Keep its palette, typography and layout. Fill content rather than redesigning it; no new design tool or Skill installation is required. The unfilled template is not print-ready.
+Use the blank xipu-press template to design a bilingual poster. Try AI layout first and use the offline tool if needed.
 
 ## Demonstration access
 
 The coach supplies campus demonstration URLs and connection values in the course group; each team token is issued privately. Try both an application and a project introduction. Actual QR targets and physical printed scans are separate checks.
 
-## Copyable instruction
+## Three prompts for the same project conversation
 
-> Read day4/poster/project-template.html, my project, its existing SPEC and actual run records. Produce a completed editable HTML using the existing layout, logo and fixed QR area. Confirm project name, users/problem, workflow, actual progress/gaps, team/contributions, cleared screenshots and final URL. Ask about missing facts; invent nothing.
->
-> For an application deployed and actually tried by a non-author, label it as a usable application and use the verified service URL with “Scan to try the application”. For unfinished applications, label it “Project progress”, point to the deployed introduction and say “Scan to view the project introduction”; explicitly retain the application's unfinished status.
->
-> Generate a real black/white QR with at least four modules of quiet zone and no logo over it. An unverified URL allows only a visibly labelled draft/QR-pending preview, never a final print. No local file paths or placeholders. Retain campus-network instructions.
->
-> Fill all fields and keep editable HTML/logo; use relative or embedded images. Export one A2 page from a browser with backgrounds on, browser headers/footers off and original size. Check readability, clipping and QR clearance. Record actual file, URL, verifier and results. After physical printing, another person scans on a phone before batch printing.
+Give Codex, Claude Code or DeepSeek Harness this guide, the [blank template](poster/project-template.html) and the adjacent logo. Use the FDE Lab theme if xipu-press is installed. The template includes the styles, so installation is optional. Work in a copy.
+
+### 1. Prepare before class
+
+> Read the README, SPEC, run records and cleared images. In one sentence, identify who did what and when. Draft the problem, steps, verified outcome, limitations, next step, contributions, takeaway and version date. Pair Chinese and English throughout, matching facts, numbers and status. Ask only for missing facts. Select one redacted result screenshot and write a bilingual caption. Without a screenshot, describe input, action and output in three short bilingual phrases and identify unfinished steps. Keep this copy for my review and reuse.
+
+### 2. Let AI design the poster
+
+> Use the xipu-press FDE Lab theme and day4/poster/project-template.html. Create index.html in a new folder with fde-lab-logo.png and local images. Choose the focal point, column widths, card order and visual balance. Show the main task with a large screenshot or an inline SVG workflow diagram. Pair Chinese and English in titles, text, captions, diagram labels, credits, status and QR instructions. Keep the portrait A2 page, fonts, palette, top stripes and triangle, original logo and separate QR area. Keep text editable. Never invent results or interfaces. Preserve the original template.
+
+### 3. Verify and deliver
+
+> Use “扫码体验应用 / Try the app” only after a peer independently completes the core task. For unfinished apps, publish the project introduction as described below and use “扫码查看进展 / View progress”. Encode only the verified full URL in black and white with a four-module quiet zone. State network requirements. Leave an unverified destination as a labelled draft. Check both languages, placeholders, clipping and overlaps. Export editable HTML and one A2 PDF page. Decode the QR if possible. If export fails, give me the local HTML and printing steps. Report only checks actually performed.
+
+## Fallback within the ten-minute activity
+
+If the first draft fails or still overflows after one revision, open the [offline tool](poster/offline.html). Copy its prompt into the same AI session and add “Reuse our approved bilingual text and return poster.json with the exact fields and length limits.” Import that file or paste JSON. Shorten flagged fields or enter them manually. Add a PNG/JPEG screenshot or use the automatic bilingual diagram.
+
+Verify the URL before ticking the box. Save an editable copy. In Chrome or Edge print to PDF at A2 portrait, 100%, no margins, backgrounds on and headers/footers off. Check for one page and a complete footer. Keep the editor local. Publish only the project or its introduction. Have a peer check the destination on a second device and scan again after printing.
 
 ## Fields
 
-PROJECT_NAME / ONE_LINE_PURPOSE: short name and purpose. USER_AND_PROBLEM / WORKFLOW: users, real problem and input-to-result steps. ACTUAL_RESULT / LIMITATIONS_AND_NEXT_STEP: actual progress and gaps, not projected achievements. OPTIONAL_SCREENSHOT: cleared real image or remove the area. TEAM_AND_CONTRIBUTIONS: approved names and real roles. STATUS / QR_ACTION: usable app / try app, or progress / view introduction. VERIFIED_URL / QR_BLOCK: tested complete URL and matching real QR image; homepage HTTPS does not prove HTTPS on team ports. VERSION_DATE / RELEASE_STATUS / TAKEAWAY: version, actual status and a concise conclusion.
+Use two lines per text placeholder, Chinese then English. Show dates, URLs and QR codes once.
+
+PROJECT_NAME / ONE_LINE_PURPOSE: short name and purpose. USER_AND_PROBLEM / WORKFLOW: users, real problem and input-to-result steps. ACTUAL_RESULT / LIMITATIONS_AND_NEXT_STEP: actual progress and gaps, not projected achievements. OPTIONAL_SCREENSHOT: cleared screenshot or workflow diagram with bilingual caption. TEAM_AND_CONTRIBUTIONS: approved names and real roles. STATUS / QR_ACTION: usable app / try app, or progress / view introduction. VERIFIED_URL / QR_BLOCK: tested complete URL and matching real QR image; homepage HTTPS does not prove HTTPS on team ports. VERSION_DATE / RELEASE_STATUS / TAKEAWAY: version, actual status and a concise conclusion.
 
 ## Unfinished applications: host the same HTML as the introduction
 

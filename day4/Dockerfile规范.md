@@ -4,6 +4,8 @@
 
 > 发布 Skill 已把本规范 baked 进去，学员不用记；这是给 AI 和验收人的对照单。配套[五行脚手架](demo/Dockerfile.scaffold)。
 
+> 静态网页作品的现成 Dockerfile 见[课前准备包](课前准备包.md)「作品是静态网站时」一节。
+
 ## 1 镜像名（命名护栏）
 ```
 $FDE_REGISTRY/fde-<组>:v<N>
