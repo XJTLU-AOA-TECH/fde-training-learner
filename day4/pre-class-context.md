@@ -5,7 +5,7 @@
 23 December 2026, 14:00–16:00 · Chen Zhuang. Learner repository: https://github.com/XJTLU-AOA-TECH/fde-training-learner, day4/.
 
 
-## Concept map (definitions first; videos beside the term)
+## Concept map
 
 This lesson turns your earlier work into something others can open at a campus URL. The main line is: **build a Dockerfile into an image → push it to the registry → the server pulls it and runs a container → you get a URL.**
 
