@@ -5,43 +5,46 @@
 23 December 2026, 14:00–16:00 · Chen Zhuang. Learner repository: https://github.com/XJTLU-AOA-TECH/fde-training-learner, day4/.
 
 
-## Concept map (this lesson)
+## Concept map (definitions first; videos beside the term)
 
-This lesson turns your previous work into something others can open at a campus URL:
+This lesson turns your earlier work into something others can open at a campus URL. The main line is: **build a Dockerfile into an image → push it to the registry → the server pulls it and runs a container → you get a URL.**
 
-**build on your laptop → push to an image registry → the server pulls and runs a container → you get a URL.**
+### Packaging and publishing
 
-You do not need to memorise this. Skim it, then come back when a term appears.
+- **Docker**: a tool that packs a program together with its runtime environment into an image and runs images as containers. A project that runs on your laptop may fail on another machine with a different runtime or dependency; the image carries that environment along. ▶ Bilibili, "What is Docker" (3-min animation, Chinese): <https://www.bilibili.com/video/BV16AW96VEMS>; Huawei Cloud, "Docker in ten minutes" (Chinese): <https://bbs.huaweicloud.com/blogs/503736>.
+- **Image**: the packed "software box" — code, runtime and dependencies, read-only; it is a template, not a running program. ▶ Aliyun developer article, "Images, containers and registries in five minutes" (Chinese): <https://developer.aliyun.com/article/1702777>.
+- **Container**: one running instance of an image, with its own process, ports and files. One image can start several containers.
+- **Dockerfile**: the packing list — which base to start from (FROM), what to copy in (COPY), what to install (RUN), which port the service uses (EXPOSE), how to start it (CMD).
+- **build**: the step that turns the project into an image from the Dockerfile. In `docker build -t fde-<group>:vN .`, `.` means "use the current directory as material".
+- **Registry / tag**: a registry stores images; a tag is a version name such as v1, v2. Our naming is `$FDE_REGISTRY/fde-<group>:vN`; rebuild with a new version and only move forward.
+- **push / pull**: push sends your image to the registry; pull fetches it back. Here your laptop pushes; the server-side receiver pulls.
+- **receiver**: a small service installed by the coach. It receives a release request, checks the team token, pulls the image, starts the container and returns a URL. No SSH or root for learners.
+- **release**: not "the code is written", but "the image is running on the server and someone can open a URL". Success needs `ok:true` and a `url` from the script — then open the URL and finish the group's minimum task.
 
-| Concept | What it is | How it is used here |
-| --- | --- | --- |
-| **Image** | A read-only template holding code, runtime and dependencies. | Built from your Dockerfile; named `fde-<group>:vN`. |
-| **Container** | A running instance of an image, with its own process, ports and persistent data. | What actually runs on the server and what visitors reach. |
-| **Dockerfile** | The recipe for an image: `FROM`, `WORKDIR`, `COPY`, `RUN`, `EXPOSE`, `CMD`. | Have AI inspect your project's Dockerfile; do not change business features to suit it. |
-| **build** | `docker build -t name:tag .` builds an image from the Dockerfile and the current directory (build context). | `docker build --platform linux/amd64 -t ... .` |
-| **registry / tag** | A registry stores images; a tag is one version name (e.g. `v1`, `v2`). | Use `$FDE_REGISTRY/fde-<group>:vN`; rebuild with a new version. |
-| **push / pull** | Push uploads a local image to the registry; pull downloads it. | You push from your laptop; the server-side receiver pulls and starts it. |
-| **receiver** | A coach-installed service: checks the team token → `docker pull` → `docker run` → returns `{"ok":true,"url":...}`. | Called by `release.sh` in the release Skill; learners do not use SSH or root. |
-| **container port / public port** | The port your process listens on inside the container / the port published on the server. | Listen on `0.0.0.0:<container-port>` (8000 for demo/static); public ports are fixed: group1→8001 … group5→8005. |
-| **0.0.0.0** | Binds to all interfaces; `127.0.0.1` is loopback only. | Bind `0.0.0.0`, or the port mapping cannot reach your service. |
-| **linux/amd64** | The server architecture; Apple Silicon builds arm64 by default. | Add `--platform linux/amd64`, or the server may fail with `exec format error`. |
-| **volume / persistence** | A container's writable layer disappears with it; a volume stores data outside. | Use named volumes (e.g. `dbdata:/var/lib/...`); host path mounts are not allowed in this course. |
-| **env vars / tokens** | Runtime configuration given later; never baked into an image or committed. | `FDE_REGISTRY`, `FDE_RECEIVER`, `FDE_RELEASE_TOKEN`, group; supplied privately by coaches; keep in your terminal or a `.local.env`. |
-| **logs** | Records of what the process did: evidence of health or failure. | `docker logs` / logs returned by the receiver; read the real error before changing code. |
-| **update** | Move forward: edit → new tag → build / push / release again. | Publish again as `v2`; no rollback in this lesson. |
-| **compose / multi-service** | Describes multiple containers; service names act as internal DNS. | Single container is the default path; ask a coach first for multi-service. Only the web service gets public ports. |
+### After it runs
 
-### Two traps
+- **Ports and port mapping**: a service listens on a port inside the container (8000 for the demo; check your own project). The server exposes a separate public port, fixed by group: group1→8001 … group5→8005. The number in the URL is the public port, not the container port.
+- **0.0.0.0**: the service must listen on 0.0.0.0 (all network interfaces). Binding only 127.0.0.1 accepts local connections only and cannot be reached from outside.
+- **linux/amd64**: the server's CPU architecture; Apple Silicon Macs build arm64 by default. Build with `--platform linux/amd64` or the container may not start.
+- **volume**: files created inside a container disappear when the container is removed. Put data that must survive a restart (databases, uploads) in a named volume. Host path mounts are not allowed in this course.
+- **environment variables / tokens**: settings and keys supplied at run time. `FDE_REGISTRY`, `FDE_RECEIVER`, `FDE_RELEASE_TOKEN` and the group are given privately by the coach; keep them in your terminal or a `.local.env`, never in images or Git.
+- **logs**: what the process recorded. When a service cannot start or open, read `docker logs` and the receiver's error before guessing.
+- **update**: change → new tag → build → push → release again. Only forward; no rollback in this lesson.
+- **compose / multi-service**: if your app needs a database or cache, Compose describes multiple containers (service names act as internal DNS). The default path is one container; ask a coach before multi-service; only the web service gets a public port.
 
-- **HTTP 200 is not success.** The receiver must return `ok:true` and a `url`; then open the actual URL and complete your group's minimum task. `ok:false` or a missing `url` means failure.
-- **HTTPS and browser APIs.** APIs such as `crypto.subtle` work only in a secure context (`https://` or `localhost`). The 146 group ports are HTTP: a page may open while its JavaScript fails to read data — group 4 hit this in the 17 Dec live check. Mark it failed; do not treat HTTP 200 as success.
-- Group ports are reachable only on the campus network; visitors need only a browser, not Docker.
+### Two easy misreads
 
-### Optional reading
+- **HTTP 200 is not success**: the receiver must return `ok:true` and a `url`; then the page must actually open and the minimum task must work. `ok:false` or no `url` is failure even if the script exits normally.
+- **HTTP limits some browser features**: APIs such as `crypto.subtle` work only in a secure context (`https://` or `localhost`). The 146 group ports are HTTP: a page may open while JS cannot read its data (group 4 hit this on 17 Dec). Report it as failed.
 
-[Docker in 3 minutes (Bilibili, Chinese)](https://www.bilibili.com/video/BV16AW96VEMS) · [What is a container?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/) · [What is an image?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/) · [Dockerfile reference](https://docs.docker.com/reference/dockerfile/) · [Building best practices](https://docs.docker.com/build/building/best-practices/) · [Publishing ports](https://docs.docker.com/engine/network/port-publishing/) · [Volumes](https://docs.docker.com/engine/storage/volumes/) · [Compose](https://docs.docker.com/compose/) · [docker/awesome-compose](https://github.com/docker/awesome-compose) · [awesome-docker](https://github.com/veggiemonk/awesome-docker) · [Docker Learn](https://docs.docker.com/learn/)
+### Want more? (all optional)
 
-> Videos and GitHub repositories are optional. Before class, finish only the poster preflight and Docker/demo checks. Real deployment happens in class, when connection values and team tokens are supplied privately.
+- Bilibili, "What is Docker" (3 min): <https://www.bilibili.com/video/BV16AW96VEMS>
+- Bilibili, "40-minute Docker practice": <https://www.bilibili.com/video/BV1THKyzBER6>
+- Huawei Cloud, "Docker in ten minutes": <https://bbs.huaweicloud.com/blogs/503736>
+- GitHub, Docker — From Beginner to Practice (Chinese open book): <https://github.com/yeasy/docker_practice>
+
+> All optional. Before class, only the poster preflight and Docker/demo checks are needed. Real deployment happens in class after the coach gives connection values privately. No new design app or skill manager is needed.
 
 ## Poster preflight (about three minutes)
 
