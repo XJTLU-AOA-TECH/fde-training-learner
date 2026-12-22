@@ -2,9 +2,9 @@
 # 发布 Skill 助手（单容器）：build(--platform amd64)→push→调接收端（带 container_port）→回报 URL/日志。
 # 用法: bash release.sh <组> <令牌> <版本> [container_port=8000] [registry=FDE_REGISTRY] [receiver=FDE_RECEIVER]
 set -euo pipefail
-GROUP="${1:?组（group1 至 group5）}"; TOKEN="${FDE_RELEASE_TOKEN:-${2:-}}"; VER="${3:?版本}"
+GROUP="${1:?组（group1 至 group5，或 demo 讲师演示）}"; TOKEN="${FDE_RELEASE_TOKEN:-${2:-}}"; VER="${3:?版本}"
 CPORT="${4:-8000}"; REG="${5:-${FDE_REGISTRY:-}}"; RCV="${6:-${FDE_RECEIVER:-}}"
-[[ "$GROUP" =~ ^group[1-5]$ ]] || { echo "组号须为 group1 至 group5" >&2; exit 2; }
+[[ "$GROUP" =~ ^(group[1-5]|demo)$ ]] || { echo "组号须为 group1 至 group5，或 demo（讲师演示）" >&2; exit 2; }
 [[ -n "$TOKEN" ]] || { echo "请向教练领取本组令牌，用 FDE_RELEASE_TOKEN 或第二个参数提供" >&2; exit 2; }
 [[ "$VER" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$ ]] || { echo "版本 tag 无效" >&2; exit 2; }
 [[ "$CPORT" =~ ^[0-9]+$ ]] && (( CPORT >= 1 && CPORT <= 65535 )) || { echo "容器端口须为 1–65535" >&2; exit 2; }
