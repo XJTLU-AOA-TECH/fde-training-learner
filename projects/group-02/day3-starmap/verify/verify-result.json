@@ -1,0 +1,267 @@
+{
+  "file": "科创画像-星图-教学演示.html",
+  "testedAt": "2026-12-22T05:48:54.728Z",
+  "checks": [
+    {
+      "name": "桌面加载：标题与计数正确",
+      "pass": true,
+      "detail": "10 位示例教师 · 6 位有画像 · 4 位预留位 · 7 条关系"
+    },
+    {
+      "name": "星图节点：10 位教师（6 画像 + 4 预留位）、7 条关系",
+      "pass": true,
+      "detail": {
+        "clusters": 10,
+        "ghosts": 4,
+        "links": 7
+      }
+    },
+    {
+      "name": "桌面无横向滚动",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "地图视图无内部术语/品牌残留",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "拖动边界：大幅拖动后平移被夹在边界内、星团未丢失",
+      "pass": true,
+      "detail": {
+        "tx": 120,
+        "ty": 80,
+        "k": 1,
+        "visible": 10
+      }
+    },
+    {
+      "name": "悬停教师 01：邻接点亮状态出现",
+      "pass": true,
+      "detail": {
+        "hovered": 1
+      }
+    },
+    {
+      "name": "缩放至约 156% 后悬停教师 03",
+      "pass": true,
+      "detail": {
+        "label": "156%",
+        "k": 1.5625,
+        "hovered": 1
+      }
+    },
+    {
+      "name": "点教师 01：打开画像弹窗",
+      "pass": true,
+      "detail": "教师 01 · 教师画像 · 科创画像"
+    },
+    {
+      "name": "画像只保留「证据 01」，无未完成质量/版本 tab",
+      "pass": true,
+      "detail": [
+        "证据 01"
+      ]
+    },
+    {
+      "name": "画像页无内部术语残留、无横向滚动",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "返回星图：恢复地图视图与标题",
+      "pass": true,
+      "detail": {
+        "profileHidden": true,
+        "mapHidden": false,
+        "title": "科创画像 · 星图（教学简化演示）"
+      }
+    },
+    {
+      "name": "列表视图：10 位教师、7 条关系、单列可读",
+      "pass": true,
+      "detail": {
+        "head": "10 位示例教师",
+        "teachers": 10,
+        "relations": 7
+      }
+    },
+    {
+      "name": "点实线 01-03：打开合作交集与证据摘录",
+      "pass": true,
+      "detail": {
+        "h2": "教师 01 × 教师 03",
+        "hasEvidence": true
+      }
+    },
+    {
+      "name": "点预留位教师 07：只出占位说明，不打开画像",
+      "pass": true,
+      "detail": {
+        "profileHidden": true,
+        "text": "TEACHER / 示例教师×教师 07材料 · 预留位这是预留的示例教师位（本演示未展开画像）：只有星团占位，没有画像、供给、成熟度与证据。预留位该星团有虚线圈。悬停仍会亮起；点击不打开画像弹窗。不显示判断、能力供给或成熟度没有可点供给、",
+        "hasReserved": true
+      }
+    },
+    {
+      "name": "键盘：聚焦教师 02 按 Enter 可打开画像",
+      "pass": true,
+      "detail": {
+        "profileHidden": false,
+        "h1": "教师 02"
+      }
+    },
+    {
+      "name": "键盘：Esc 可关闭画像回到星图",
+      "pass": true,
+      "detail": {
+        "profileHidden": true,
+        "mapHidden": false
+      }
+    },
+    {
+      "name": "桌面：零外部网络请求",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "桌面：无控制台错误/警告",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "手机 390：默认列表视图、无横向滚动",
+      "pass": true,
+      "detail": {
+        "title": "科创画像 · 星图（教学简化演示）",
+        "hasHorizontalScroll": false,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "listOpen": true,
+        "internalTerms": false
+      }
+    },
+    {
+      "name": "手机 390：画像打开且无横向滚动",
+      "pass": true,
+      "detail": {
+        "profileHidden": false,
+        "h1": "教师 01",
+        "hasHorizontalScroll": false,
+        "scrollWidth": 390
+      }
+    },
+    {
+      "name": "手机 390：返回星图正常",
+      "pass": true,
+      "detail": {
+        "profileHidden": true,
+        "mapHidden": false
+      }
+    },
+    {
+      "name": "手机：零外部网络请求",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "手机：无控制台错误/警告",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "desktop": {
+    "init": {
+      "title": "科创画像 · 星图（教学简化演示）",
+      "clusters": 10,
+      "ghosts": 4,
+      "links": 7,
+      "counts": "10 位示例教师 · 6 位有画像 · 4 位预留位 · 7 条关系",
+      "sideKicker": "READING GUIDE / 读图",
+      "hasHorizontalScroll": false,
+      "internalTerms": false
+    },
+    "drag": {
+      "tx": 120,
+      "ty": 80,
+      "k": 1,
+      "visible": 10
+    },
+    "hover": {
+      "hovered": 1
+    },
+    "zoom": {
+      "label": "156%",
+      "k": 1.5625,
+      "hovered": 1
+    },
+    "profile": {
+      "hidden": false,
+      "title": "教师 01 · 教师画像 · 科创画像",
+      "h1": "教师 01",
+      "evTabs": [
+        "证据 01"
+      ],
+      "hasQualityTab": false,
+      "internalTerms": false,
+      "hasHorizontalScroll": false
+    },
+    "back": {
+      "profileHidden": true,
+      "mapHidden": false,
+      "title": "科创画像 · 星图（教学简化演示）"
+    },
+    "list": {
+      "head": "10 位示例教师",
+      "teachers": 10,
+      "relations": 7
+    },
+    "relation": {
+      "h2": "教师 01 × 教师 03",
+      "hasEvidence": true
+    },
+    "ghost": {
+      "profileHidden": true,
+      "text": "TEACHER / 示例教师×教师 07材料 · 预留位这是预留的示例教师位（本演示未展开画像）：只有星团占位，没有画像、供给、成熟度与证据。预留位该星团有虚线圈。悬停仍会亮起；点击不打开画像弹窗。不显示判断、能力供给或成熟度没有可点供给、",
+      "hasReserved": true
+    },
+    "keyboard": {
+      "open": {
+        "profileHidden": false,
+        "h1": "教师 02"
+      },
+      "close": {
+        "profileHidden": true,
+        "mapHidden": false
+      }
+    }
+  },
+  "mobile": {
+    "init": {
+      "title": "科创画像 · 星图（教学简化演示）",
+      "hasHorizontalScroll": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "listOpen": true,
+      "internalTerms": false
+    },
+    "profile": {
+      "profileHidden": false,
+      "h1": "教师 01",
+      "hasHorizontalScroll": false,
+      "scrollWidth": 390
+    },
+    "back": {
+      "profileHidden": true,
+      "mapHidden": false
+    }
+  },
+  "externalRequests": [],
+  "errors": [],
+  "summary": {
+    "total": 23,
+    "passed": 23,
+    "failed": 0
+  }
+}

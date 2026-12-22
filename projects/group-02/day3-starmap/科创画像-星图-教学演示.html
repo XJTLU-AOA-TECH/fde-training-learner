@@ -1,0 +1,1865 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>科创画像 · 星图（教学简化演示）</title>
+<style>
+/* ============================================================
+   科创画像 · 星图（教学简化演示版）
+   基于本组科创画像项目的星图 UI 基线（2026-12-22 快照）做教学简化与脱敏：
+   - 主线：看领域 → 点星团看画像 → 点实线看合作证据 → 返回 / 列表；
+   - 10 位示例教师（6 位有画像，4 位为预留位）、7 条关系；
+   - 人物、成果、关系均为虚构示例；已移除内部路线图编号、评审语汇与品牌标识；
+   - 单文件离线可用：拖动 / 滚轮 / 缩放、悬停邻接、键盘可达、窄屏适配。
+   ============================================================ */
+:root{
+  /* 色彩 token：深紫夜空 + 浅色档案纸面；金只作强调，不作等级或排序依据。 */
+  --stage:#0B051B;
+  --stage-2:#170B2D;
+  --stage-ink:#F7F1FC;
+  --stage-mute:#C4B9DC;
+  --stage-faint:#9C90B8;
+  --xj-blue:#010544;
+  --xj-purple:#CE57C1;
+  --xj-purple-bright:#F2B5EC;
+  --xj-purple-soft:#CFADCC;
+  --xj-purple-deep:#7C2D91;
+  --accent:#CE57C1;
+  --accent-bright:#F2B5EC;
+  --accent-soft:#CFADCC;
+  --accent-deep:#7C2D91;
+  --field-mat:#EDB647;   /* 领域星云配色：金 / 紫 / 雾紫 / 蓝 */
+  --field-mfg:#CE57C1;
+  --field-life:#CFADCC;
+  --field-eng:#3F5BE0;   /* 深蓝，用于低透明度星云光晕 */
+  --gold:#EDB647;
+  --gold-bright:#FFE3A4;
+  --gold-deep:#8B6428;
+  --c1:#EDB647; /* capability only: material — official star gold */
+  --c2:#009FC5; /* capability only: fact — official sea cyan */
+  --c3:#CFADCC; /* capability only: profile — official mist purple */
+  --c4:#1B79B6; /* capability only: evaluation — official lake blue */
+  --c5:#CE57C1; /* 能力标识色：紫 */
+  --paper:#F5F5FA;
+  --paper-surface:#FFFFFF;
+  --paper-deep:#ECEAF6;
+  --paper-ink:#010544;
+  --paper-muted:#33406E;
+  --paper-faint:#5B5B7A;
+  --paper-line:#D8D8EA;
+  --paper-line-strong:#9B97B7;
+  --paper-amber:#7D5E26;
+  --paper-amber-soft:#F1E6D0;
+  --paper-violet:#7C2D91;
+  --paper-link:#0066A8;
+
+  /* 字体 token */
+  --serif:"Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  --mono:"Cascadia Mono","Consolas","Menlo",monospace;
+
+  /* 间距 / 圆角 / 动效 token */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+  --r-control:3px; --r-card:18px; --r-pill:999px;
+  --dur-micro:160ms; --dur-panel:280ms; --dur-view:760ms;
+  --ease:cubic-bezier(.22,.8,.2,1);
+  --ease-out:cubic-bezier(.2,.9,.25,1);
+  --ease-gentle:cubic-bezier(.42,0,.22,1);
+  --focus:0 0 0 2px var(--stage),0 0 0 4px var(--accent-bright);
+}
+*{box-sizing:border-box;}
+html{background:var(--stage);}
+body{margin:0;min-height:100vh;background:var(--stage);color:var(--stage-ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+a{color:inherit;}
+button{font:inherit;}
+[hidden]{display:none!important;}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 14px;background:var(--accent);color:#1B0827;font-size:13px;text-decoration:none;border-radius:var(--r-control);}
+.skip:focus{top:12px;}
+:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px;}
+.stage-grain{position:absolute;inset:0;z-index:0;opacity:.06;pointer-events:none;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");}
+.starfield{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
+.starfield i{position:absolute;display:block;border-radius:50%;background:#F5E9FF;opacity:var(--o,.3);animation:star-twinkle var(--tw,6s) ease-in-out var(--td,0s) infinite alternate;}
+.starfield i.b{background:#C1B0EC;}
+.starfield i.lit{background:#F1ABE9;box-shadow:0 0 8px rgba(206,87,193,.62);}
+@keyframes star-twinkle{from{opacity:var(--o,.3)}to{opacity:calc(var(--o,.3) * 1.75)}}
+.map-view .starfield{transform:translate3d(calc(var(--px,0) * 5px),calc(var(--py,0) * 3px),0) scale(1.012);}
+
+/* ---------- shared stage topbar / brand ---------- */
+.topbar{position:relative;z-index:4;flex:none;height:66px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 36px;border-bottom:1px solid rgba(244,236,255,.11);}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:205px;}
+.brand-mark{width:27px;height:27px;flex:none;}
+.brand-copy b{display:block;font-size:13.5px;line-height:1.3;font-weight:600;letter-spacing:.02em;color:#F7F1FC;}
+.brand-copy small{display:block;margin-top:2px;font-size:9px;letter-spacing:.13em;color:#B4A6CD;}
+.top-mid{font-family:var(--mono);font-size:10px;letter-spacing:.13em;color:#B9AACF;text-align:center;}
+.top-meta{font-family:var(--mono);font-size:10px;letter-spacing:.09em;color:#B0A3C8;text-align:right;}
+.top-meta strong{font-weight:500;color:var(--accent-bright);}
+
+/* ---------- map view ---------- */
+.map-view{height:100dvh;min-height:680px;display:flex;flex-direction:column;overflow:hidden;position:relative;background:
+  radial-gradient(780px 580px at 36% 55%,rgba(128,40,150,.46),transparent 69%),
+  radial-gradient(980px 680px at 96% 90%,rgba(18,36,148,.55),transparent 72%),
+  radial-gradient(560px 400px at 0% 6%,rgba(1,5,68,.74),transparent 72%),
+  linear-gradient(152deg,#180A2E 0%,#0D0B34 52%,#06061B 100%);}
+.map-layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 360px;}
+.map-main{min-width:0;min-height:0;display:flex;flex-direction:column;position:relative;}
+.map-heading{flex:none;padding:19px 36px 0 38px;position:relative;z-index:3;}
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0;color:var(--accent);font-size:11px;letter-spacing:.14em;line-height:1.5;text-transform:uppercase;}
+.eyebrow i{display:inline-block;width:22px;height:1px;background:var(--accent);opacity:.8;}
+.map-heading h1{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.3;letter-spacing:.012em;margin:10px 0 0;color:#FAF4FF;}
+.map-heading h1 em{font-style:normal;color:var(--accent-bright);}
+.map-help{font-size:12.5px;line-height:1.7;color:#C4B9DC;margin:8px 0 0;}
+.map-help kbd{font-family:var(--mono);font-size:10.5px;color:#E8DDF5;border:1px solid rgba(255,255,255,.16);padding:1px 5px;border-radius:2px;}
+.map-stage{position:relative;flex:1;min-height:0;margin:4px 5px 0 12px;z-index:2;}
+#starMap{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;overflow:visible;}
+#starMap.is-panning{cursor:grabbing;}
+
+/* map visual vocabulary */
+.map-canvas{fill:transparent;}
+.map-domain-cloud{filter:url(#mapBlur);transition:opacity 160ms var(--ease);}
+.map-field-haze{filter:url(#mapBlur);pointer-events:none;}
+.map-meta{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:3px 18px;margin-top:8px;}
+.map-meta .map-help{margin:0;}
+.map-fields{display:flex;flex-wrap:wrap;align-items:center;gap:3px 13px;margin:0;font-size:11.5px;line-height:1.6;color:#C6B9DC;}
+.map-fields .mf-k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#A99BBF;margin-right:1px;}
+.map-fields .mf-i{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
+.map-fields .mf-dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none;}
+.mf-mat .mf-dot{background:var(--field-mat);box-shadow:0 0 8px rgba(237,182,71,.55);}
+.mf-mfg .mf-dot{background:var(--field-mfg);box-shadow:0 0 8px rgba(206,87,193,.6);}
+.mf-life .mf-dot{background:var(--field-life);box-shadow:0 0 8px rgba(207,173,204,.5);}
+.mf-eng .mf-dot{background:var(--field-eng);box-shadow:0 0 9px rgba(88,120,240,.7);}
+.map-counts{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;fill:#B9AACF;}
+.link-group{cursor:pointer;transition:opacity 160ms var(--ease);}
+.link-base{fill:none;stroke-linecap:round;pointer-events:none;}
+.link-strong{stroke:#EDB647;stroke-width:1.35;stroke-opacity:.56;transition:stroke 160ms var(--ease),stroke-width 160ms var(--ease),stroke-opacity 160ms var(--ease),filter 160ms var(--ease);}
+.link-soft{stroke:#CFADCC;stroke-width:1.15;stroke-opacity:.46;stroke-dasharray:3 7;transition:stroke 160ms var(--ease),stroke-width 160ms var(--ease),stroke-opacity 160ms var(--ease);}
+.link-flow{fill:none;stroke:#FFDDF8;stroke-width:2.6;stroke-linecap:round;stroke-opacity:.8;stroke-dasharray:.035 .965;animation:link-flow 6s linear infinite;pointer-events:none;transition:stroke-opacity 160ms var(--ease),stroke-width 160ms var(--ease);}
+.link-hit{fill:none;stroke:transparent;stroke-width:18;pointer-events:stroke;transition:stroke 160ms var(--ease),stroke-width 160ms var(--ease);}
+.link-group:hover .link-strong,.link-group:focus-visible .link-strong{stroke:#FFE2A0;stroke-width:2.2;stroke-opacity:1;filter:drop-shadow(0 0 6px rgba(206,87,193,.48));}
+.link-group:hover .link-soft,.link-group:focus-visible .link-soft{stroke:#F0D8ED;stroke-width:1.8;stroke-opacity:.9;}
+.link-group:hover .link-flow,.link-group:focus-visible .link-flow{stroke-opacity:1;}
+.link-group.is-selected .link-strong{stroke:#FFE7B0;stroke-width:2.5;stroke-opacity:1;filter:drop-shadow(0 0 6px rgba(206,87,193,.58));}
+.link-group.is-selected .link-soft{stroke:#FFE7B0;stroke-opacity:.9;stroke-width:1.8;}
+.link-group.is-selected .link-flow{stroke-width:3.1;stroke-opacity:1;}
+.link-group:focus,.link-group:focus-visible{outline:none;}
+.link-group:focus-visible .link-hit{stroke:rgba(242,181,236,.24);stroke-width:24;}
+@keyframes link-flow{to{stroke-dashoffset:-1;}}
+.cluster{cursor:pointer;transition:opacity 160ms var(--ease),filter 160ms var(--ease);}
+.cluster .halo{fill:url(#clusterHalo);transform-origin:center;animation:cluster-breathe 7s ease-in-out infinite;pointer-events:none;transition:opacity 160ms var(--ease);}
+.cluster .core{fill:#FFF2FD;stroke:#DE8AD8;stroke-width:1.2;pointer-events:none;transition:filter 160ms var(--ease),stroke 160ms var(--ease),stroke-width 160ms var(--ease);}
+.cluster .sat{fill:#F2DDF4;pointer-events:none;}
+.cluster .sat.b{fill:#C5B0EE;}
+.cluster .focus-ring{fill:none;stroke:#FFE7B0;stroke-width:1.25;stroke-dasharray:2 5;opacity:0;transition:opacity 860ms var(--ease-gentle);pointer-events:none;}
+.cluster .dual-ring{fill:none;stroke:#CFC0F0;stroke-width:1.2;stroke-dasharray:2 3;opacity:.7;pointer-events:none;}
+  .cluster .label{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.02em;fill:#F6EFFF;text-anchor:middle;pointer-events:auto;}
+  .cluster .sub-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;fill:#B7A9D0;text-anchor:middle;pointer-events:auto;}
+.cluster .cluster-hit{fill:transparent;pointer-events:all;}
+.cluster:focus-visible .focus-ring,.cluster.is-focus .focus-ring{opacity:1;transition-duration:160ms;}
+.cluster:focus,.cluster:focus-visible{outline:none;}
+.cluster:focus-visible .core{stroke:#FFFFFF;stroke-width:2.2;transition-duration:160ms;}
+.cluster.is-endpoint .focus-ring{opacity:.95;}
+.cluster:focus-visible .halo,.cluster.is-focus .halo,.cluster.is-endpoint .halo{animation-play-state:paused;}
+.has-selection .cluster:not(.is-endpoint){opacity:.38;}
+.has-selection .link-group:not(.is-selected){opacity:.28;}
+.has-selection .map-domain-cloud{opacity:.8;}
+.has-selection .link-group:not(.is-selected) .link-flow{animation-play-state:paused;}
+@keyframes cluster-breathe{0%,100%{opacity:.78}50%{opacity:1}}
+
+/* map controls */
+.map-controls{position:absolute;z-index:7;right:22px;bottom:14px;display:flex;align-items:center;border:1px solid rgba(242,181,236,.22);background:rgba(16,7,31,.92);box-shadow:0 14px 40px rgba(0,0,0,.25);}
+.map-controls button{height:42px;min-width:42px;border:0;background:transparent;color:#F6F0FF;cursor:pointer;display:grid;place-items:center;padding:0 10px;font-size:16px;line-height:1;}
+.map-controls button:hover{background:rgba(255,255,255,.08);}
+.map-controls button:focus-visible{outline:2px solid var(--accent-bright);outline-offset:-3px;}
+.map-controls button:disabled{opacity:.35;cursor:default;}
+.map-controls .zoom-label{font-family:var(--mono);font-size:11px;color:#D6C9E8;min-width:48px;text-align:center;}
+.map-controls .vert{width:1px;height:20px;background:rgba(255,255,255,.17);margin:0 3px;}
+.map-controls .word{font-family:var(--sans);font-size:11.5px;letter-spacing:.02em;min-width:49px;}
+.map-controls .icon{width:15px;height:15px;display:block;}
+.map-controls [aria-pressed="true"]{background:rgba(206,87,193,.24);color:var(--accent-bright);}
+.map-legend{position:absolute;z-index:6;left:26px;bottom:16px;max-width:660px;display:flex;flex-direction:column;gap:6px;pointer-events:none;}
+.map-legend-line{display:flex;align-items:center;flex-wrap:wrap;gap:6px 17px;color:#D0C4E2;font-size:10.5px;line-height:1.55;}
+.map-legend-line span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+.lg-solid{display:inline-block;width:22px;height:0;border-top:1.5px solid #EDB647;}
+.lg-dash{display:inline-block;width:22px;height:0;border-top:1.5px dashed #CFADCC;}
+.lg-cluster{display:inline-block;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#FFF2FD 0 18%,rgba(206,87,193,.48) 20% 48%,transparent 68%);border:1px solid rgba(206,87,193,.55);}
+.lg-cloud{display:inline-block;width:22px;height:12px;border-radius:50%;border:1px solid rgba(206,173,204,.24);background:radial-gradient(circle at 24% 55%,rgba(237,182,71,.7),transparent 44%),radial-gradient(circle at 46% 44%,rgba(206,87,193,.72),transparent 48%),radial-gradient(circle at 68% 55%,rgba(207,173,204,.72),transparent 48%),radial-gradient(circle at 84% 55%,rgba(88,120,240,.82),transparent 45%);}
+.lg-cross{display:inline-grid;place-items:center;width:12px;height:12px;font-style:normal;font-size:12px;line-height:1;color:#CFC0F0;font-family:var(--sans);}
+.lg-ghost{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px dashed #BCA9DA;opacity:.72;}
+.map-legend{max-width:760px;}
+.map-legend-note{font-size:10px;line-height:1.6;color:#B8AACF;}
+/* side panel — one column, three states: guide / relation / list */
+.side{min-width:0;overflow-y:auto;overscroll-behavior:contain;border-left:1px solid rgba(222,158,220,.22);background:radial-gradient(430px 360px at 100% 100%,rgba(22,38,140,.36),transparent 72%),linear-gradient(180deg,rgba(26,12,49,.97) 0%,rgba(11,5,25,.99) 100%);scrollbar-width:thin;scrollbar-color:#3B2457 transparent;}
+.side-content{min-height:100%;display:flex;flex-direction:column;padding:22px 22px 16px;}
+.side-eyebrow-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.side-kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;line-height:1.65;color:var(--accent-bright);margin:0;}
+.side-x{flex:none;width:34px;height:34px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#E5DBF4;font-size:18px;line-height:1;display:grid;place-items:center;cursor:pointer;border-radius:var(--r-control);}
+.side-x:hover{background:rgba(255,255,255,.06);color:#FFEBFB;}
+.side h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.35;letter-spacing:.01em;margin:12px 0 0;color:#FAF4FF;}
+.side h2 small{font-family:var(--mono);font-size:18px;color:#C0B2D7;font-weight:400;}
+.side-sub{font-size:11.5px;line-height:1.65;color:#BBAED3;margin:7px 0 0;}
+.side-lede{font-size:12.5px;line-height:1.78;color:#C5B8DB;margin:12px 0 0;}
+.guide-list{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.12);}
+.guide-item{display:flex;align-items:flex-start;gap:11px;padding:11px 0 11px;border-bottom:1px solid rgba(255,255,255,.09);}
+.guide-item .gn{font-family:var(--mono);font-size:9.5px;color:var(--accent-bright);padding-top:3px;width:22px;flex:none;}
+.guide-item b{display:block;font-size:12.5px;line-height:1.45;font-weight:600;color:#F5EDFF;}
+.guide-item p{font-size:11px;line-height:1.6;color:#BBAED3;margin:3px 0 0;}
+.guide-note{font-size:10.5px;line-height:1.65;color:#A99BBF;margin:14px 0 0;}
+.side-actions{margin-top:auto;padding-top:15px;}
+.side-primary,.side-secondary{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:43px;padding:0 14px;text-align:left;cursor:pointer;border-radius:var(--r-control);font-size:12.5px;line-height:1.4;text-decoration:none;}
+.side-primary{border:1px solid #9E49B2;background:var(--accent-deep);color:#FFF4FE;font-weight:600;}
+.side-primary:hover{background:#8C36A0;}
+.side-secondary{border:1px solid rgba(255,255,255,.16);background:transparent;color:#EBE1FA;}
+.side-secondary:hover{border-color:rgba(242,181,236,.56);color:#FFF1FD;}
+.side-teacher-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.side-teacher-links .side-secondary{justify-content:center;padding:0 8px;}
+.side-foot{display:flex;justify-content:space-between;gap:10px;padding-top:13px;margin-top:13px;border-top:1px solid rgba(255,255,255,.10);font-size:9.5px;line-height:1.55;color:#9C8FB6;font-family:var(--mono);letter-spacing:.03em;}
+
+/* relation evidence */
+.rel-counts{display:grid;grid-template-columns:1fr 1fr;margin:18px 0 0;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);}
+.rel-counts div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:11px 0 10px;}
+.rel-counts div+div{border-left:1px solid rgba(255,255,255,.10);padding-left:14px;}
+.rel-counts dt{margin:0;font-size:11.5px;line-height:1.5;color:#CDBFDE;font-weight:500;}
+.rel-counts dd{margin:0;font-family:var(--serif);font-size:30px;line-height:1;color:#FFE1A0;white-space:nowrap;}
+.rel-counts dd small{font-family:var(--sans);font-size:10.5px;color:#C7BADB;margin-left:2px;}
+.side-ev-list{display:flex;flex-direction:column;gap:6px;margin-top:12px;}
+.side-ev{border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.03);}
+.side-ev summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:8px;padding:9px 10px;font-size:11.5px;line-height:1.5;color:#EFE7FB;}
+.side-ev summary::-webkit-details-marker{display:none;}
+.side-ev summary:hover{background:rgba(255,255,255,.035);}
+.side-ev .ev-type{font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;color:var(--gold);flex:none;padding-top:2px;}
+.side-ev .ev-title{flex:1;}
+.side-ev .ev-chev{font-size:12px;color:#AE9FC7;transition:transform var(--dur-micro) var(--ease);}
+.side-ev[open] summary{color:#FFF1FE;}
+.side-ev[open] .ev-chev{transform:rotate(90deg);}
+.side-ev .ev-body{padding:0 10px 10px 31px;font-size:11px;line-height:1.7;color:#C5B8DB;}
+.side-ev .ev-body p{margin:0 0 4px;}
+.side-ev .ev-body small{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.03em;color:#9C8FB6;}
+.rel-note{font-size:11px;line-height:1.7;color:#B5A7CC;margin:12px 0 0;}
+.rel-note b{font-weight:500;color:#ECE4F8;}
+.side-evidence-note{font-size:10.5px;line-height:1.65;color:#AFA2C5;margin:9px 0 0;}
+
+/* accessible list view */
+.list-block{margin-top:15px;border-top:1px solid rgba(255,255,255,.12);}
+.sl-head{font-family:var(--mono);font-size:9px;letter-spacing:.11em;color:#A99BBF;padding:10px 0 5px;}
+.sl-row{width:100%;display:flex;align-items:center;gap:9px;text-align:left;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.07);padding:10px 3px;color:#F6EFFF;cursor:pointer;font:inherit;}
+.sl-row:hover{background:rgba(255,255,255,.04);}
+.sl-row .no{font-family:var(--mono);font-size:9px;color:var(--accent-bright);width:21px;flex:none;}
+.sl-row .nm{flex:1;font-family:var(--serif);font-size:17px;line-height:1.25;}
+.sl-row .dom{font-size:10.5px;color:#BBAED3;white-space:nowrap;}
+.sl-row .reltag{font-family:var(--mono);font-size:8.5px;letter-spacing:.04em;color:#F0C16E;width:42px;flex:none;}
+.sl-row .relpair{flex:1;font-size:12px;line-height:1.4;}
+.sl-row .relpair small{display:block;font-size:10px;color:#B1A3C8;}
+.list-counts{font-size:11px;line-height:1.65;color:#BFB2D5;margin:11px 0 0;}
+.sl-row.is-ghost .nm{color:#D2C5E8;}
+.sl-row.is-ghost .dom{color:#9A8DB6;}
+.ghost-card{margin-top:16px;border:1px dashed rgba(214,178,226,.42);background:rgba(255,255,255,.028);padding:14px 14px 12px;}
+.ghost-card b{display:block;font-family:var(--serif);font-size:21px;font-weight:600;color:#F7EEFF;}
+.ghost-card span{display:block;margin-top:5px;font-size:11.5px;line-height:1.65;color:#BBAED3;}
+.ghost-list{margin:13px 0 0;padding:0 0 0 16px;color:#C8BBDD;font-size:11.5px;line-height:1.75;}
+
+/* reduced-motion: no moving lights, no breathing, no view tween */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important;}
+  .link-flow{display:none;}
+  .cluster .halo{animation:none;}
+}
+
+/* ============================================================
+   PROFILE VIEW · 浅色画像弹窗
+   ============================================================ */
+.profile-view{min-height:100dvh;color:var(--paper-ink);background:radial-gradient(900px 560px at 27% 0%,rgba(255,255,255,.66),transparent 68%),radial-gradient(720px 480px at 100% 100%,rgba(206,87,193,.14),transparent 62%),var(--paper);}
+.p-grain{position:absolute;inset:0;z-index:0;opacity:.04;pointer-events:none;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");}
+.p-topbar{position:relative;z-index:2;height:56px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 28px;border-bottom:1px solid var(--paper-line);background:rgba(255,255,255,.78);}
+.p-brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:205px;}
+.p-brand .brand-copy b{color:var(--paper-ink);}
+.p-brand .brand-copy small{color:var(--paper-faint);}
+.p-brand .brand-mark path:first-child{stroke:rgba(1,5,68,.72);}
+.p-brand .brand-mark path:last-child{stroke:var(--paper-amber);}
+.p-crumbs{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--paper-faint);display:flex;align-items:center;gap:11px;white-space:nowrap;}
+.p-crumbs i{display:inline-block;width:16px;height:1px;background:var(--paper-line-strong);}
+.p-actions{display:flex;align-items:center;justify-content:flex-end;gap:14px;min-width:205px;}
+.p-ro{font-size:10px;letter-spacing:.08em;border:1px solid var(--paper-line-strong);padding:3px 8px;color:var(--paper-muted);white-space:nowrap;}
+.p-back{height:34px;padding:0 11px;border:1px solid var(--paper-line-strong);background:rgba(255,255,255,.90);color:var(--paper-ink);cursor:pointer;font-size:11.5px;font-weight:500;white-space:nowrap;border-radius:0;}
+.p-back:hover{border-color:var(--paper-violet);color:var(--paper-violet);}
+.p-grid{position:relative;z-index:1;display:grid;grid-template-columns:228px minmax(0,1fr) 356px;min-height:calc(100dvh - 56px);}
+.p-rail{display:flex;flex-direction:column;min-width:0;background:rgba(235,231,247,.72);border-right:1px solid var(--paper-line);padding:22px 12px 14px;}
+.p-rail-top{padding:0 8px 0 10px;}
+.p-kicker{font-family:var(--mono);font-size:9px;letter-spacing:.12em;line-height:1.6;color:var(--paper-faint);}
+.p-rail h2{font-family:var(--serif);font-size:27px;line-height:1.3;font-weight:600;margin:8px 0 0;color:var(--paper-ink);}
+.p-rail p{font-size:11px;line-height:1.65;color:var(--paper-muted);margin:7px 0 0;}
+.p-list{margin-top:13px;border-top:1px solid var(--paper-line);}
+.p-tbtn{width:100%;display:flex;align-items:center;gap:8px;text-align:left;border:0;border-bottom:1px solid rgba(124,114,158,.24);background:transparent;padding:10px 7px 10px 9px;cursor:pointer;color:var(--paper-ink);min-height:50px;font:inherit;}
+.p-tbtn:hover{background:rgba(255,255,255,.80);}
+.p-tbtn .num{font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:var(--paper-faint);width:18px;flex:none;}
+.p-tbtn .nm{display:block;font-family:var(--serif);font-size:16px;font-weight:600;line-height:1.25;}
+.p-tbtn .dom{display:block;font-size:10px;color:var(--paper-muted);margin-top:2px;}
+.p-tbtn[aria-current="true"]{background:var(--paper-surface);box-shadow:inset 3px 0 0 var(--paper-violet);}
+.p-tbtn[aria-current="true"] .num{color:var(--paper-violet);}
+.p-rail-foot{margin-top:auto;padding:13px 8px 0 10px;border-top:1px solid var(--paper-line);font-size:10px;line-height:1.7;color:var(--paper-faint);}
+.p-rail-foot b{font-weight:500;color:var(--paper-muted);}
+.p-doc{min-width:0;padding:21px 30px 14px 32px;display:flex;flex-direction:column;overflow:hidden;}
+.p-crumb{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--paper-faint);}
+.p-crumb i{width:14px;height:1px;background:var(--paper-line-strong);display:inline-block;}
+.p-title-row{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-top:7px;}
+.p-title-row h1{font-family:var(--serif);font-size:49px;line-height:1.1;font-weight:700;letter-spacing:.02em;margin:0;outline:none;}
+.p-kind{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--paper-muted);border:1px solid var(--paper-line);padding:5px 8px;margin-bottom:6px;white-space:nowrap;}
+.p-sub{font-size:12.5px;line-height:1.6;color:var(--paper-muted);margin:6px 0 0;}
+.p-judgement{margin-top:14px;background:var(--paper-surface);border-left:3px solid var(--paper-violet);padding:10px 17px 11px;}
+.p-jl{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:9px;letter-spacing:.11em;color:var(--paper-violet);}
+.p-jl span:last-child{font-family:var(--sans);font-size:10px;letter-spacing:0;color:var(--paper-faint);}
+.p-judgement p{font-family:var(--serif);font-size:23px;line-height:1.5;font-weight:600;color:var(--paper-ink);margin:5px 0 0;letter-spacing:.01em;}
+.p-cite{font-family:var(--mono);font-size:10px;color:var(--paper-amber);vertical-align:super;margin-left:3px;text-decoration:none;}
+.p-funds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--paper-line);border-bottom:1px solid var(--paper-line);margin-top:13px;}
+.p-fund{height:43px;display:flex;align-items:center;gap:7px;padding:0 10px;border-right:1px solid rgba(124,114,158,.34);}
+.p-fund:first-child{padding-left:0;}
+.p-fund:last-child{border-right:0;}
+.p-fund .fn{font-family:var(--mono);font-size:8.5px;color:var(--paper-faint);}
+.p-fund .ft{font-size:12px;line-height:1.2;color:var(--paper-muted);white-space:nowrap;}
+.p-fund.is-on{background:rgba(255,255,255,.90);box-shadow:inset 0 -2px 0 var(--paper-violet);}
+.p-fund:not(.is-on){opacity:.58;}
+.p-fund.is-on .fn{color:var(--paper-violet);}
+.p-fund.is-on .ft{color:var(--paper-ink);font-weight:600;}
+.p-sec{margin-top:13px;}
+.p-sec-title{display:flex;justify-content:space-between;align-items:baseline;gap:15px;}
+.p-sec-title h3{font-family:var(--serif);font-size:22px;line-height:1.2;font-weight:600;margin:0;}
+.p-en{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--paper-faint);}
+.p-claim{font-size:15.5px;line-height:1.78;margin:5px 0 0;max-width:650px;}
+.p-tag{font-family:var(--mono);font-size:8.5px;letter-spacing:.05em;color:var(--paper-muted);border:1px solid var(--paper-line);padding:2px 5px;margin-right:5px;}
+.p-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--paper-line);border-bottom:1px solid var(--paper-line);margin-top:9px;}
+.p-metric{padding:7px 13px 8px;border-right:1px solid var(--paper-line);position:relative;}
+.p-metric:first-child{padding-left:0;}
+.p-metric:last-child{border-right:0;}
+.p-mv{font-family:var(--serif);font-size:28px;line-height:1.15;font-weight:600;letter-spacing:.01em;}
+.p-mv small{font-family:var(--sans);font-size:10.5px;font-weight:400;color:var(--paper-muted);margin-left:3px;letter-spacing:0;}
+.p-ml{display:block;font-size:10.5px;line-height:1.5;color:var(--paper-muted);}
+.p-mnote{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.02em;color:var(--paper-faint);margin-top:1px;}
+.p-supply{display:flex;align-items:center;gap:14px;border:1px solid var(--paper-line);background:rgba(255,255,255,.80);margin-top:10px;padding:8px 14px 9px 13px;}
+.p-s-index{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:var(--paper-faint);writing-mode:vertical-rl;height:49px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--paper-line);padding-right:9px;flex:none;}
+.p-s-body{min-width:0;flex:1;}
+.p-sk{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--paper-amber);}
+.p-sname{display:block;font-family:var(--serif);font-size:18px;line-height:1.4;font-weight:600;margin-top:1px;}
+.p-smeta{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:10px;line-height:1.5;color:var(--paper-muted);margin-top:2px;}
+.p-smeta b{font-weight:500;color:var(--paper-amber);}
+.p-arrow{font-size:11px;color:var(--paper-amber);white-space:nowrap;}
+.p-foot{display:flex;justify-content:space-between;gap:15px;align-items:flex-end;margin-top:auto;padding-top:10px;font-size:10px;line-height:1.55;color:var(--paper-faint);}
+.p-evidence{display:flex;flex-direction:column;min-width:0;border-left:1px solid var(--paper-line);padding:20px 20px 14px;background:rgba(252,250,255,.78);}
+.p-ev-tabs{display:grid;grid-template-columns:auto;justify-content:start;border-bottom:1px solid var(--paper-line);}
+.p-ev-tabs span{padding:0 0 9px;font-size:11.5px;line-height:1.4;color:var(--paper-faint);}
+.p-ev-tabs .is-on{color:var(--paper-ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--paper-amber);}
+.p-ev-head{margin-top:14px;}
+.p-ev-k{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--paper-amber);}
+.p-ev-t{font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.3;margin-top:3px;}
+.p-ev-card{margin-top:12px;background:#F5F1FB;border-left:2px solid var(--paper-amber);padding:12px 14px 11px;}
+.p-ev-state{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--paper-amber);}
+.p-glyph{display:inline-block;width:8px;height:8px;background:var(--paper-amber);border-radius:1px;transform:rotate(45deg);}
+.p-quote{font-family:var(--serif);font-size:16.5px;line-height:1.8;font-weight:500;letter-spacing:.01em;margin:8px 0 0;color:#2A1A3D;}
+.p-ev-meta{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:10px 0 0;font-size:10px;line-height:1.5;color:var(--paper-muted);}
+.p-ev-meta dt{font-family:var(--mono);font-size:8px;letter-spacing:.06em;color:var(--paper-faint);padding-top:1px;}
+.p-ev-meta dd{margin:0;}
+.p-ev-meta code{font-family:var(--mono);font-size:9.5px;background:rgba(152,136,184,.18);padding:1px 4px;}
+.p-ev-link{display:inline-block;margin-top:9px;font-size:10.5px;color:var(--paper-faint);}
+.p-next{margin-top:12px;border-top:1px solid var(--paper-line);padding-top:11px;font-size:10.5px;line-height:1.7;color:var(--paper-faint);}
+.p-next b{font-weight:500;color:var(--paper-muted);}
+.p-ev-back{margin-top:auto;border-top:1px solid var(--paper-line);padding-top:11px;}
+.p-ev-back button{display:flex;justify-content:space-between;width:100%;align-items:center;border:0;background:transparent;padding:0;cursor:pointer;color:var(--paper-ink);font-size:12px;text-align:left;}
+.p-ev-back button:hover{color:var(--paper-amber);}
+.p-ev-back small{display:block;margin-top:3px;font-size:9.5px;line-height:1.55;color:var(--paper-faint);}
+
+/* responsive: map stays usable; list/profile stack for narrow screens */
+@media (max-width:980px){
+  body{overflow-y:auto;}
+  .map-view{height:auto;min-height:100dvh;overflow:visible;}
+  .topbar{height:56px;padding:0 16px;}
+  .topbar .top-mid{display:none;}
+  .brand{min-width:0;}
+  .brand-copy small{display:none;}
+  .top-meta{font-size:9px;}
+  .map-layout{display:flex;flex-direction:column;}
+  .map-main{flex:none;}
+  .map-heading{padding:16px 18px 0;}
+  .map-heading h1{font-size:30px;}
+  .map-help{font-size:11.5px;}
+  .map-stage{height:56dvh;min-height:410px;margin:0 0 0 0;}
+  .map-legend{left:16px;bottom:62px;max-width:calc(100% - 32px);}
+  .map-legend-line{gap:5px 11px;font-size:10px;}
+  .map-legend-note{font-size:9.5px;}
+  .map-foot-hint{display:none;}
+  .map-controls{right:12px;bottom:10px;}
+  .side{border-left:0;border-top:1px solid rgba(222,158,220,.22);overflow:visible;}
+  .side-content{min-height:0;padding:20px 18px 26px;}
+  .side h2{font-size:27px;}
+  .side-actions{margin-top:10px;}
+  .p-topbar{height:54px;padding:0 14px;}
+  .p-brand{min-width:0;}
+  .p-brand .brand-copy small{display:none;}
+  .p-crumbs{display:none;}
+  .p-actions{min-width:0;gap:8px;}
+  .p-ro{display:none;}
+  .p-grid{display:block;min-height:0;}
+  .p-rail{display:none;}
+  .p-doc{padding:18px 18px 10px;overflow:visible;}
+  .p-title-row h1{font-size:42px;}
+  .p-judgement p{font-size:20px;}
+  .p-fund{height:44px;padding:0 6px;gap:4px;}
+  .p-fund .ft{font-size:10.5px;}
+  .p-metrics{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .p-claim{font-size:14.5px;}
+  .p-foot{margin-top:12px;}
+  .p-evidence{border-left:0;border-top:1px solid var(--paper-line);padding:18px 18px 24px;overflow:visible;}
+  .p-ev-back{margin-top:15px;}
+}
+@media (max-width:520px){
+  .top-meta{display:none;}
+  .map-heading h1{font-size:28px;}
+  .map-stage{height:52dvh;min-height:370px;}
+  .map-legend-line span:nth-child(4),.map-legend-line span:nth-child(5){display:none;}
+  .map-controls button{height:40px;min-width:40px;}
+  .side-teacher-links{grid-template-columns:1fr;}
+  .p-fund .fn{display:none;}
+  .p-fund .ft{font-size:10.5px;}
+  .p-sub{font-size:12px;}
+  .p-evidence{padding-bottom:26px;}
+}
+/* 弹窗断点：600px 起用浮层；更窄的预览窗口改为整页切换，避免卡片被挤压。 */
+/* 暗幕独立淡入/淡出，镜头移动时先托住画面。 */
+.profile-backdrop{display:none;}
+.portal-glow{display:none;}
+@media (min-width:600px){
+  .profile-backdrop{display:block;position:fixed;inset:0;z-index:58;pointer-events:none;opacity:0;background:radial-gradient(1100px 760px at 50% 44%,rgba(20,9,37,.56),rgba(6,2,14,.84) 72%,rgba(6,2,14,.93));transition:opacity .46s var(--ease);}
+  .profile-backdrop.is-on{opacity:1;}
+  .portal-glow{display:block;position:fixed;z-index:59;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(closest-side,rgba(252,236,252,.95) 0%,rgba(206,87,193,.66) 24%,rgba(124,45,145,.28) 50%,rgba(124,45,145,0) 72%);mix-blend-mode:screen;}
+  .profile-view:not([hidden]){
+    position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:min(1320px,calc(100vw - 24px));height:min(762px,calc(100dvh - 16px));
+    min-height:0;border:1px solid rgba(210,199,233,.82);border-radius:20px;overflow:hidden;
+    box-shadow:0 36px 100px rgba(0,0,0,.5);
+  }
+  .profile-view:not([hidden]) .p-topbar{height:52px;padding:0 20px;}
+  .profile-view:not([hidden]) .p-brand{min-width:0;}
+  .profile-view:not([hidden]) .p-crumbs{display:flex;}
+  .profile-view:not([hidden]) .p-actions{min-width:0;gap:10px;}
+  .profile-view:not([hidden]) .p-grid{display:grid;grid-template-columns:200px minmax(0,1fr) 300px;min-height:0;height:calc(100% - 52px);}
+  .profile-view:not([hidden]) .p-rail{display:flex;overflow-y:auto;padding:18px 10px 12px;}
+  .profile-view:not([hidden]) .p-doc{display:flex;overflow-y:auto;padding:18px 22px 12px 24px;}
+  .profile-view:not([hidden]) .p-evidence{display:flex;border-left:1px solid var(--paper-line);border-top:0;overflow-y:auto;padding:18px 16px 12px;}
+  .profile-view:not([hidden]) .p-title-row h1{font-size:44px;}
+  .profile-view:not([hidden]) .p-judgement p{font-size:21px;}
+  .profile-view:not([hidden]) .p-claim{font-size:14.5px;line-height:1.68;}
+  .profile-view:not([hidden]) .p-foot{margin-top:auto;}
+  .profile-view:not([hidden]) .p-ev-back{margin-top:auto;}
+  .profile-view:not([hidden]) .p-rail-foot{margin-top:auto;}
+}
+@media (min-width:600px) and (max-width:899px){
+  .profile-view:not([hidden]) .p-topbar{height:52px;padding:0 16px;}
+  .profile-view:not([hidden]) .p-crumbs{display:none;}
+  .profile-view:not([hidden]) .p-grid{grid-template-columns:minmax(0,1fr) clamp(210px,31vw,280px);}
+  .profile-view:not([hidden]) .p-rail{display:none;}
+  .profile-view:not([hidden]) .p-doc{display:flex;overflow-y:auto;padding:16px 16px 12px;}
+  .profile-view:not([hidden]) .p-evidence{display:flex;border-left:1px solid var(--paper-line);border-top:0;overflow-y:auto;padding:16px 12px 12px;}
+  .profile-view:not([hidden]) .p-title-row h1{font-size:40px;}
+  .profile-view:not([hidden]) .p-judgement p{font-size:19px;}
+  .profile-view:not([hidden]) .p-claim{font-size:14.5px;line-height:1.68;}
+  .profile-view:not([hidden]) .p-foot{margin-top:auto;}
+  .profile-view:not([hidden]) .p-ev-back{margin-top:auto;}
+}
+@media (min-width:1200px){
+  .profile-view:not([hidden]){width:min(1320px,calc(100vw - 48px));height:min(762px,calc(100dvh - 24px));}
+  .profile-view:not([hidden]) .p-topbar{height:56px;padding:0 28px;}
+  .profile-view:not([hidden]) .p-grid{grid-template-columns:220px minmax(0,1fr) 336px;height:calc(100% - 56px);}
+  .profile-view:not([hidden]) .p-rail{padding:22px 12px 14px;}
+  .profile-view:not([hidden]) .p-doc{padding:21px 30px 14px 32px;overflow-y:auto;}
+  .profile-view:not([hidden]) .p-evidence{padding:20px 20px 14px;}
+  .profile-view:not([hidden]) .p-title-row h1{font-size:49px;}
+  .profile-view:not([hidden]) .p-judgement p{font-size:23px;}
+  .profile-view:not([hidden]) .p-claim{font-size:15.5px;line-height:1.78;}
+}
+@media (min-width:600px) and (max-height:740px){
+  .profile-view:not([hidden]) .p-title-row h1{font-size:40px;}
+  .profile-view:not([hidden]) .p-judgement{margin-top:10px;padding:8px 14px 9px;}
+  .profile-view:not([hidden]) .p-judgement p{font-size:19.5px;line-height:1.45;}
+  .profile-view:not([hidden]) .p-sec{margin-top:9px;}
+  .profile-view:not([hidden]) .p-claim{font-size:13.5px;line-height:1.62;}
+  .profile-view:not([hidden]) .p-metrics{margin-top:6px;}
+  .profile-view:not([hidden]) .p-metric{padding:5px 11px 6px;}
+  .profile-view:not([hidden]) .p-supply{margin-top:8px;padding:6px 12px;}
+  .profile-view:not([hidden]) .p-ev-head{margin-top:10px;}
+  .profile-view:not([hidden]) .p-ev-card{margin-top:9px;padding:10px 12px;}
+  .profile-view:not([hidden]) .p-ev-t{font-size:21px;}
+  .profile-view:not([hidden]) .p-quote{font-size:15px;line-height:1.7;}
+  .profile-view:not([hidden]) .p-doc,.profile-view:not([hidden]) .p-evidence{overflow-y:auto;}
+}
+/* ============================================================
+   动效与反馈：指针视差 / 悬停邻接 / 开场编排 / 点开与返回镜头
+   ============================================================ */
+.map-parallax,.map-foreground{position:absolute;inset:0 0 50px 0;transform-origin:50% 50%;}
+.map-parallax{z-index:2;will-change:transform;pointer-events:none;}
+.map-foreground{z-index:3;}
+#starMapBg{display:block;width:100%;height:100%;overflow:visible;}
+.dive-wash{position:absolute;inset:-4%;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(closest-side at 50% 50%,rgba(206,87,193,.38),rgba(124,45,145,.10) 42%,transparent 72%);mix-blend-mode:screen;}
+.map-stage.is-diving .dive-wash{animation:dive-wash .68s var(--ease-out) both;}
+@keyframes dive-wash{0%{opacity:0;transform:scale(.55)}40%{opacity:1}100%{opacity:0;transform:scale(1.2)}}
+.replay-btn{position:absolute;right:36px;top:48px;display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid rgba(255,255,255,.16);border-radius:var(--r-pill);color:#D9CBEA;font-size:11px;letter-spacing:.04em;padding:6px 11px;cursor:pointer;}
+.replay-btn:hover{border-color:rgba(242,181,236,.60);color:var(--accent-bright);}
+.replay-btn:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px;}
+
+/* 预留位：没有画像，只有星团占位。 */
+.cluster.is-ghost{opacity:.72;}
+.cluster .ghost-ring{fill:none;stroke:#BCA9DA;stroke-width:1;stroke-dasharray:1 4;opacity:.55;pointer-events:none;transition:opacity 160ms var(--ease),stroke 160ms var(--ease);}
+.cluster.is-ghost .halo{opacity:.35;animation:none;}
+.cluster.is-ghost .core{fill:#DCD1F2;stroke:#A292C7;opacity:.9;}
+.cluster.is-ghost .sat{fill:#C5B5E2;opacity:.5!important;}
+.cluster.is-ghost .label{font-size:10.5px;fill:#C3B5DC;}
+.cluster.is-ghost:focus-visible .ghost-ring{opacity:1;stroke:#FFE7B0;transition-duration:160ms;}
+.has-hover .cluster.is-ghost.is-hover .ghost-ring{opacity:1;stroke:#FFE7B0;}
+
+/* hover adjacency: the hovered cluster lights; direct neighbours light weaker */
+.cluster{transform-box:fill-box;transform-origin:center;}
+.has-hover .cluster:not(.is-hover):not(.is-neighbor){opacity:.17;}
+.has-hover .cluster.is-neighbor{opacity:.76;}
+.has-hover .cluster.is-neighbor .halo{opacity:.88;animation-play-state:paused;}
+.has-hover .cluster.is-neighbor .core{filter:drop-shadow(0 0 5px rgba(242,170,235,.48));}
+.has-hover .cluster.is-neighbor .focus-ring{opacity:.32;}
+.has-hover .cluster.is-hover{opacity:1;}
+.has-hover .cluster.is-hover .halo{opacity:1;animation-play-state:paused;}
+.has-hover .cluster.is-hover .core{filter:drop-shadow(0 0 9px rgba(242,170,235,.72));}
+.has-hover .cluster.is-hover .focus-ring{opacity:1;}
+.has-hover .link-group{opacity:.12;}
+.has-hover .link-group.is-hover-link{opacity:1;}
+.has-hover .link-group.is-hover-link .link-strong{stroke:#FFE7B0;stroke-width:2.1;stroke-opacity:1;filter:drop-shadow(0 0 7px rgba(206,87,193,.6));}
+.has-hover .link-group.is-hover-link .link-soft{stroke:#FFE7B0;stroke-opacity:.88;stroke-width:1.7;}
+.has-hover .link-group.is-hover-link .link-flow{stroke-opacity:1;}
+.has-hover .map-domain-cloud{opacity:.65;}
+
+/* initial 3.2s burst + replay */
+.map-view.is-entering .map-heading{animation:heading-intro .8s var(--ease-out) 1.9s both;}
+.map-view.is-entering .cluster{animation:cluster-intro .75s var(--ease-out) both;animation-delay:calc(.28s + var(--i) * .055s);}
+.map-view.is-entering .link-strong{stroke-dasharray:1;stroke-dashoffset:1;animation:link-intro 1.15s var(--ease-out) both;animation-delay:calc(.8s + var(--i) * .11s);}
+.map-view.is-entering .link-soft{opacity:0;animation:soft-intro .7s ease both;animation-delay:calc(1.4s + var(--i) * .07s);}
+.map-view.is-entering .link-flow{opacity:0;animation-play-state:paused;}
+.map-view.is-entering .map-counts{opacity:0;animation:domain-intro .7s ease 2.05s both;}
+.map-view.is-entering .map-legend,.map-view.is-entering .map-controls,.map-view.is-entering .replay-btn{opacity:0;animation:ui-intro .6s ease 2.35s both;}
+@keyframes cluster-intro{from{opacity:0;transform:translateY(8px) scale(.72)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes link-intro{to{stroke-dashoffset:0}}
+@keyframes soft-intro{from{opacity:0}to{opacity:.46}}
+@keyframes domain-intro{from{opacity:0}to{opacity:1}}
+@keyframes ui-intro{from{opacity:0}to{opacity:1}}
+@keyframes heading-intro{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+@media (max-width:980px){
+  .replay-btn{display:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  .starfield i{animation:none!important;opacity:var(--o,.3);}
+}
+.map-view{overflow-x:clip;}
+.dive-wash{inset:0;}
+.map-stage{overflow:hidden;}
+.map-view.is-diving .map-legend,.map-view.is-diving .map-controls{opacity:0!important;pointer-events:none;transition:none!important;}
+.map-stage .map-legend,.map-stage .map-controls{transition:opacity .2s ease;}
+/* 拖动后不出现整张星图的焦点框；底部预留位标签避开图例。
+   视差区域止于图例上方，窄屏加高舞台以保持星图尺寸。 */
+#starMap:focus,#starMap:focus-visible{outline:none;}
+.map-parallax,.map-foreground{inset:0 0 98px 0;}
+@media (max-width:980px){
+  .map-stage{height:auto;min-height:510px;}
+  .map-parallax,.map-foreground{inset:0 0 120px 0;}
+}
+@media (max-width:520px){
+  .map-stage{height:auto;min-height:470px;}
+}
+
+/* 可读性：窄屏下星图按 viewBox 缩小时文字会过小。
+   处理：窄屏让星图用满宽度（加高舞台）、放大 SVG 字号与线宽、提亮次级文字。 */
+.cluster .label{font-size:15px;}
+.cluster.is-ghost{opacity:.84;}
+.cluster.is-ghost .label{font-size:14px;fill:#C3B5DC;}
+.cluster .sub-label{font-size:12px;fill:#CDBFE0;}
+.map-counts{font-size:13px;letter-spacing:.06em;fill:#C8BBDD;}
+.cluster .core{stroke-width:1.6;}
+.cluster.is-ghost .core{stroke-width:1.5;}
+.cluster .ghost-ring{stroke-width:1.5;stroke-dasharray:2 4;opacity:.78;}
+.link-strong{stroke-width:1.7;}
+.link-soft{stroke-width:1.4;}
+.link-flow{stroke-width:3;}
+.brand-copy b{font-size:14.5px;}
+.brand-copy small{font-size:10.5px;color:#B8AACF;}
+.top-mid,.top-meta{font-size:11px;color:#B4A6CD;}
+.eyebrow{font-size:12px;}
+.map-help{font-size:13.5px;color:#D0C3E4;}
+.map-legend-line{font-size:11.5px;color:#D4C8E6;}
+.map-legend-note{font-size:11px;color:#C4B7DA;}
+.map-controls .zoom-label{font-size:12px;}
+.map-controls .word{font-size:13px;}
+.side-kicker{font-size:10.5px;}
+.side-sub{font-size:12.5px;}
+.side-lede{font-size:13.5px;color:#D2C5E5;}
+.guide-item .gn{font-size:10.5px;}
+.guide-item b{font-size:13.5px;}
+.guide-item p{font-size:12.5px;color:#C5B8DB;}
+.guide-note{font-size:12px;color:#B6A8CD;}
+.side-primary,.side-secondary{font-size:13.5px;}
+.side-foot{font-size:10.5px;color:#BBAED3;}
+.sl-head{font-size:10.5px;color:#B3A4CB;}
+.sl-row .no{font-size:10.5px;}
+.sl-row .dom{font-size:12px;color:#C4B7DA;}
+.sl-row .reltag{font-size:10px;width:46px;}
+.sl-row .relpair{font-size:13px;}
+.sl-row .relpair small{font-size:11px;}
+.list-counts{font-size:12.5px;color:#C8BBDD;}
+.sl-row.is-ghost .dom{color:#B1A3C8;}
+.ghost-card span{font-size:13px;color:#C6B9DB;}
+.ghost-list{font-size:13px;color:#D0C3E3;}
+.side-ev summary{font-size:13px;}
+.side-ev .ev-type{font-size:10px;}
+.side-ev .ev-body{font-size:12.5px;color:#D5C9E6;}
+.side-ev .ev-body small{font-size:10px;color:#B3A4CB;}
+.rel-counts dt{font-size:13px;}
+.rel-counts dd small{font-size:12px;}
+.rel-note{font-size:12.5px;color:#BFB2D5;}
+.side-evidence-note{font-size:12px;color:#B6A8CD;}
+@media (max-width:1199px){
+  .cluster .label{font-size:16px;}
+  .cluster.is-ghost .label{font-size:15px;}
+  .cluster .sub-label{font-size:13px;}
+  .map-counts{font-size:14px;}
+}
+@media (max-width:980px){
+  .map-stage{height:auto;min-height:640px;}
+  .cluster .label{font-size:17px;}
+  .cluster.is-ghost .label{font-size:16px;}
+  .cluster .sub-label{font-size:14px;}
+  .map-counts{font-size:15px;}
+  .map-fields{font-size:11px;gap:2px 10px;}
+}
+@media (max-width:700px){
+  .cluster .label{font-size:19px;}
+  .cluster.is-ghost .label{font-size:18px;}
+  .cluster .sub-label{font-size:15.5px;}
+  .map-counts{font-size:17px;}
+  .map-fields{font-size:10.5px;gap:2px 9px;}
+}
+@media (max-width:520px){
+  .map-stage{height:auto;min-height:560px;}
+  .cluster .label{font-size:26px;}
+  .cluster.is-ghost .label{font-size:22px;}
+  .cluster .sub-label{font-size:19px;}
+  .map-counts{font-size:20px;}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#mapMain">跳到星图</a>
+
+<!-- ============================================================
+     MAP VIEW
+     ============================================================ -->
+<section class="map-view" id="mapView" aria-label="科创画像星图（教学演示）">
+  <div class="starfield" data-seed="7" data-count="130" aria-hidden="true"></div>
+  <div class="stage-grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" data-action="reset-view" aria-label="科创画像 · 星图（教学演示）">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5 28 26H4L16 3.5Z" fill="none" stroke="#CE57C1" stroke-width="1.2"/><path d="M0 18h10.3L14.8 21 16 17.5 18.7 22.5 22 15.5 24 17.5H32" fill="none" stroke="#FFE3A4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-copy"><b>科创画像 · 星图</b><small>教学简化演示版</small></span>
+    </a>
+    <div class="top-mid">星图 · 领域星云＝领域范围 / 星团＝教师 / 光线＝合作关系</div>
+    <div class="top-meta">教学演示 · 演示数据均为虚构</div>
+  </header>
+
+  <div class="map-layout">
+    <main class="map-main" id="mapMain">
+      <div class="map-heading">
+        <p class="eyebrow"><i></i>科创画像 · 星图</p>
+        <h1>先看领域，再看<em>合作交集</em>。</h1>
+        <div class="map-meta">
+          <p class="map-help">拖动平移 · 滚轮或 <kbd>+</kbd> <kbd>−</kbd> 缩放 · 点星团看画像 · 点光线看关系证据</p>
+          <p class="map-fields" aria-label="领域星云：材料、智造、生命、能源">
+            <span class="mf-k">领域星云</span>
+            <span class="mf-i mf-mat"><i class="mf-dot"></i>材料</span>
+            <span class="mf-i mf-mfg"><i class="mf-dot"></i>智造</span>
+            <span class="mf-i mf-life"><i class="mf-dot"></i>生命</span>
+            <span class="mf-i mf-eng"><i class="mf-dot"></i>能源</span>
+          </p>
+        </div>
+        <button type="button" class="replay-btn" id="replayBtn" aria-label="重播星图点亮">↻ 重播点亮</button>
+      </div>
+
+      <div class="map-stage" id="mapStage">
+        <!-- 双层 2.5D：星云地形层做透视倾斜；星点、连线、文字保持 SVG 矢量平移，缩放后仍清晰 -->
+        <div class="map-parallax" id="mapParallax" aria-hidden="true">
+          <svg id="starMapBg" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid meet" focusable="false">
+            <defs>
+            <radialGradient id="fieldMat" gradientUnits="userSpaceOnUse" cx="242" cy="174" r="318">
+              <stop offset="0" stop-color="#EDB647" stop-opacity=".42"></stop>
+              <stop offset=".32" stop-color="#EDB647" stop-opacity=".295"></stop>
+              <stop offset=".58" stop-color="#EDB647" stop-opacity=".15"></stop>
+              <stop offset=".80" stop-color="#EDB647" stop-opacity=".045"></stop>
+              <stop offset="1" stop-color="#EDB647" stop-opacity="0"></stop>
+            </radialGradient>
+            <radialGradient id="fieldMfg" gradientUnits="userSpaceOnUse" cx="714" cy="164" r="318">
+              <stop offset="0" stop-color="#E06AD4" stop-opacity=".44"></stop>
+              <stop offset=".32" stop-color="#CE57C1" stop-opacity=".305"></stop>
+              <stop offset=".58" stop-color="#CE57C1" stop-opacity=".158"></stop>
+              <stop offset=".80" stop-color="#B44CB0" stop-opacity=".05"></stop>
+              <stop offset="1" stop-color="#B44CB0" stop-opacity="0"></stop>
+            </radialGradient>
+            <radialGradient id="fieldLife" gradientUnits="userSpaceOnUse" cx="266" cy="404" r="308">
+              <stop offset="0" stop-color="#DDB9DB" stop-opacity=".41"></stop>
+              <stop offset=".32" stop-color="#CFADCC" stop-opacity=".28"></stop>
+              <stop offset=".58" stop-color="#CFADCC" stop-opacity=".135"></stop>
+              <stop offset=".80" stop-color="#B886C2" stop-opacity=".042"></stop>
+              <stop offset="1" stop-color="#B886C2" stop-opacity="0"></stop>
+            </radialGradient>
+            <radialGradient id="fieldEng" gradientUnits="userSpaceOnUse" cx="714" cy="402" r="314">
+              <stop offset="0" stop-color="#5878F0" stop-opacity=".44"></stop>
+              <stop offset=".32" stop-color="#3F5BE0" stop-opacity=".305"></stop>
+              <stop offset=".58" stop-color="#3F5BE0" stop-opacity=".158"></stop>
+              <stop offset=".80" stop-color="#2C40B0" stop-opacity=".05"></stop>
+              <stop offset="1" stop-color="#2C40B0" stop-opacity="0"></stop>
+            </radialGradient>
+            <radialGradient id="fieldHaze" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#CE57C1" stop-opacity=".065"></stop>
+              <stop offset=".58" stop-color="#3F5BE0" stop-opacity=".035"></stop>
+              <stop offset="1" stop-color="#3F5BE0" stop-opacity="0"></stop>
+            </radialGradient>
+            <filter id="mapBlur" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="12"></feGaussianBlur></filter>
+            </defs>
+            <g id="bgViewport"><g id="mapDomains"></g></g>
+          </svg>
+        </div>
+        <div class="map-foreground" id="mapForeground">
+        <svg id="starMap" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid meet" role="group" aria-label="教学演示星图：10 位示例教师分布在材料、智造、生命、能源四片领域星云，其中 6 位有画像、4 位为预留位。可拖动平移、缩放，点星团查看画像或占位说明，点关系线查看关系证据。">
+          <defs>
+            <radialGradient id="clusterHalo">
+              <stop offset="0" stop-color="#F4B4EE" stop-opacity=".42"></stop>
+              <stop offset=".38" stop-color="#CE57C1" stop-opacity=".20"></stop>
+              <stop offset="1" stop-color="#CE57C1" stop-opacity="0"></stop>
+            </radialGradient>
+          </defs>
+          <g id="fgParallax">
+          <g id="mapViewport">
+            <text class="map-counts" id="mapCounts" x="970" y="20" text-anchor="end">10 位示例教师 · 6 位有画像 · 4 位预留位 · 7 条关系</text>
+            <g id="mapLinks"></g>
+            <g id="mapClusters"></g>
+          </g>
+          </g>
+        </svg>
+        </div>
+        <div class="dive-wash" id="diveWash" aria-hidden="true"></div>
+
+        <div class="map-legend" aria-label="星图图例">
+          <div class="map-legend-line">
+            <span><i class="lg-solid" aria-hidden="true"></i>实线＝有证据的合作交集</span>
+            <span><i class="lg-dash" aria-hidden="true"></i>虚线＝同主题弱关联</span>
+            <span><i class="lg-cluster" aria-hidden="true"></i>星团＝一位教师</span>
+            <span><i class="lg-cloud" aria-hidden="true"></i>领域星云＝领域范围</span>
+            <span><i class="lg-cross" aria-hidden="true">×</i>星下“×”＝跨领域</span>
+            <span><i class="lg-ghost" aria-hidden="true"></i>虚线圈＝预留位</span>
+          </div>
+          <div class="map-legend-note">10 位示例教师：6 位有画像，4 位为预留位。星团大小与亮度只作模糊规模提示，不是等级、分数或排名；精确数字进详情。</div>
+        </div>
+        <div class="map-controls" role="group" aria-label="星图操控栏">
+          <button type="button" id="zoomOut" aria-label="缩小星图">−</button>
+          <span class="zoom-label" id="zoomLabel" aria-live="polite">100%</span>
+          <button type="button" id="zoomIn" aria-label="放大星图">+</button>
+          <i class="vert" aria-hidden="true"></i>
+          <button type="button" class="word" id="fitView" aria-label="复位视图，适应全图">适应</button>
+          <button type="button" class="word" id="toggleList" data-action="toggle-list" aria-pressed="false" aria-label="切换列表视图">列表</button>
+        </div>
+      </div>
+    </main>
+
+    <aside class="side" id="sidePanel" aria-label="星图侧栏">
+      <div class="side-content" id="sideContent" tabindex="-1"></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROFILE VIEW · cool mist-white detail dialog
+     ============================================================ -->
+<section class="profile-view" id="profileView" hidden role="dialog" aria-modal="true" aria-label="教师画像详情弹窗">
+  <div class="p-grain" aria-hidden="true"></div>
+  <header class="p-topbar">
+    <a class="p-brand brand" href="#" data-action="back-map" aria-label="返回星图">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5 28 26H4L16 3.5Z" fill="none" stroke="rgba(1,5,68,.72)" stroke-width="1.2"/><path d="M0 18h10.3L14.8 21 16 17.5 18.7 22.5 22 15.5 24 17.5H32" fill="none" stroke="var(--paper-violet)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-copy"><b>科创画像 · 星图</b><small>示例画像 / 教学演示</small></span>
+    </a>
+    <div class="p-crumbs"><span>星图</span><i></i><span>画像概览</span><i></i><span id="pCrumbTeacher">教师 01</span></div>
+    <div class="p-actions">
+      <span class="p-ro">教学演示 · 虚构数据</span>
+      <button type="button" class="p-back" data-action="back-map">← 返回星图</button>
+    </div>
+  </header>
+
+  <div class="p-grid">
+    <aside class="p-rail" aria-label="示例画像目录">
+      <div class="p-rail-top">
+        <div class="p-kicker">示例画像 / 6 位教师</div>
+        <h2>示例画像</h2>
+        <p>点选教师；返回星图保留视角。</p>
+      </div>
+      <div class="p-list" id="profileList"></div>
+      <div class="p-rail-foot"><b>说明：</b>按编号排列，不分先后。本页人物与成果均为虚构示例，仅用于教学演示。</div>
+    </aside>
+    <main class="p-doc" id="profileMain" tabindex="-1" aria-live="polite"></main>
+    <aside class="p-evidence" id="profileEvidence" aria-label="画像证据"></aside>
+  </div>
+</section>
+<div class="profile-backdrop" id="profileBackdrop" aria-hidden="true"></div>
+<div class="portal-glow" id="portalGlow" aria-hidden="true"></div>
+
+<div class="sr-only" id="live" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ==========================================================
+     DATA · 虚构示例数据（教学演示；人物、成果、关系均为虚构）
+     ========================================================== */
+  var TEACHERS = [
+    {id:'01', name:'教师 01', domIds:['mat'], domLabel:'材料', x:205, y:158, r:11.5, dual:false,
+     judge:'适合作为材料中试与表征的合作方；批量一致性仍需验证。',
+     supply:'SP-01 高熵合金中试工艺包', maturity:'中试 · 样机', boundary:'缺批量一致性数据',
+     claim:'长期聚焦高熵合金中试工艺与表征，从配方筛选到样件验证都有连续工作。',
+     quote:'“在 850 ℃ 退火 2 h 条件下，中试样品未出现明显开裂；强度数据仍需在重复批次中验证。”',
+     papers:4, projects:2, patents:1},
+    {id:'02', name:'教师 02', domIds:['mat'], domLabel:'材料', x:350, y:92, r:8.5, dual:false,
+     judge:'强在材料计算与配方筛选；可承接早期设计任务。',
+     supply:'SP-02 高通量配方筛选', maturity:'实验室验证', boundary:'无量产线数据',
+     claim:'用计算筛选与配方设计，把候选材料从设想缩到可实验的短名单。',
+     quote:'“在 48 组候选配方中筛出 3 组稳定窗口；下一步需实验复现。”',
+     papers:3, projects:1, patents:0},
+    {id:'03', name:'教师 03', domIds:['mfg'], domLabel:'智造', x:610, y:153, r:11.5, dual:false,
+     judge:'在机器人控制与视觉检测上可提供成熟模块。',
+     supply:'SP-05 视觉检测控制模块', maturity:'小批量出货', boundary:'缺跨行业案例',
+     claim:'把机器人控制与视觉检测模块做成可集成的小批量产品。',
+     quote:'“视觉检测模块已在虚构示例的小批量场景中完成三轮联合测试。”',
+     papers:3, projects:2, patents:1},
+    {id:'04', name:'教师 04', domIds:['mfg','eng'], domLabel:'智造 × 能源', x:753, y:100, r:8.5, dual:true,
+     judge:'跨智造与能源，适合做储能产线自动化。',
+     supply:'SP-06 储能模组自动装配', maturity:'样机', boundary:'缺安全认证材料',
+     claim:'把储能模组装配与产线自动化连在一起，已有样机验证。',
+     quote:'“储能模组装配样机在实验线完成单站联调；安全认证材料仍待补齐。”',
+     papers:2, projects:2, patents:1},
+    {id:'05', name:'教师 05', domIds:['life'], domLabel:'生命', x:232, y:418, r:10.5, dual:false,
+     judge:'适合做体外诊断原型与临床前验证。',
+     supply:'SP-07 快速诊断原型', maturity:'临床前', boundary:'缺临床样本量',
+     claim:'围绕快速诊断原型，具备从设计到临床前验证的工作基础。',
+     quote:'“快速诊断原型在虚构示例的实验室批次中完成初步重复性测试。”',
+     papers:4, projects:1, patents:0},
+    {id:'06', name:'教师 06', domIds:['eng'], domLabel:'能源', x:633, y:420, r:9.8, dual:false,
+     judge:'适合做储能材料与电芯表征合作。',
+     supply:'SP-10 固态电解质表征', maturity:'中试', boundary:'缺循环寿命数据',
+     claim:'聚焦固态电解质表征与电芯测试，支撑储能材料的验证。',
+     quote:'“固态电解质样品在模拟测试中完成首轮循环表征；长循环数据仍待补。”',
+     papers:3, projects:2, patents:1}
+  ];
+
+  /* 4 位预留位：只有星团占位，没有画像、供给与证据；用于演示「有画像 / 预留位」的区别。 */
+  var PLACEHOLDERS = [
+    {id:'07', name:'教师 07', domIds:['mat'], domLabel:'材料', x:112, y:105, r:5.8},
+    {id:'08', name:'教师 08', domIds:['mfg'], domLabel:'智造', x:531, y:97, r:5.8},
+    {id:'09', name:'教师 09', domIds:['life'], domLabel:'生命', x:354, y:356, r:5.8},
+    {id:'10', name:'教师 10', domIds:['eng'], domLabel:'能源', x:799, y:335, r:5.8}
+  ];
+  TEACHERS.forEach(function(t){ t.hasProfile = true; });
+  PLACEHOLDERS.forEach(function(t){ t.hasProfile = false; });
+  var PEOPLE = TEACHERS.concat(PLACEHOLDERS);
+
+  /* 每片领域 = 一条完整云体：多个偏移椭圆并入同一条 path、只填一次，
+     共用一个云心径向渐变，避免云内出现发亮的接缝。 */
+  var DOMAINS = [
+    {id:'mat', name:'材料', fill:'fieldMat', gx:242, gy:174, gr:318, clouds:[[232,152,204,110],[382,198,108,64],[108,124,78,90],[154,240,76,48]]},
+    {id:'mfg', name:'智造', fill:'fieldMfg', gx:714, gy:164, gr:318, clouds:[[730,150,210,116],[558,102,94,66],[868,204,86,74],[640,264,78,44]]},
+    {id:'life', name:'生命', fill:'fieldLife', gx:266, gy:404, gr:308, clouds:[[262,405,210,112],[136,432,92,70],[416,402,84,60],[300,330,82,44]]},
+    {id:'eng', name:'能源', fill:'fieldEng', gx:714, gy:402, gr:314, clouds:[[706,404,226,114],[570,452,96,64],[860,394,86,72],[742,328,78,46]]}
+  ];
+
+  var LINKS = [
+    {id:'01-03', a:'01', b:'03', kind:'strong', curve:-26,
+     evidence:[
+       {type:'论文', title:'界面工程提升高熵合金中试样件致密度', excerpt:'在 850 ℃ 退火 2 h 条件下，中试样品未出现明显开裂；强度数据仍需在重复批次中验证。', source:'SYN-PAP-014 · 段落 3.2'},
+        {type:'论文', title:'多主元合金的退火窗口与力学性能', excerpt:'退火窗口的变化与样品致密度呈同向趋势；该结果仅基于虚构示例。', source:'SYN-PAP-022 · 段落 4.1'},
+       {type:'项目', title:'材料中试与失效分析联合项目', excerpt:'联合项目覆盖中试样件制备、表征与失效分析三个任务块。', source:'SYN-PRJ-008 · 项目摘要'}
+     ]},
+    {id:'01-02', a:'01', b:'02', kind:'strong', curve:12,
+     evidence:[{type:'项目', title:'高熵合金配方筛选联合课题', excerpt:'联合课题把计算筛选与实验验证放进同一任务链。', source:'SYN-PRJ-011 · 项目摘要'}]},
+    {id:'03-04', a:'03', b:'04', kind:'strong', curve:-11,
+     evidence:[{type:'论文', title:'面向柔性装配的视觉检测方法', excerpt:'视觉检测方法在虚构示例的柔性装配线上完成测试。', source:'SYN-PAP-031 · 段落 2.3'}]},
+    {id:'04-06', a:'04', b:'06', kind:'strong', curve:16,
+     evidence:[{type:'项目', title:'储能模组装配与电芯验证联合项目', excerpt:'联合项目把装配样机与电芯表征放到同一条验证链上。', source:'SYN-PRJ-021 · 项目摘要'}]},
+    {id:'01-05', a:'01', b:'05', kind:'strong', curve:-18,
+     evidence:[{type:'项目', title:'生物材料界面表征联合项目', excerpt:'联合项目聚焦界面表征与中试样件的交叉验证。', source:'SYN-PRJ-027 · 项目摘要'}]},
+    {id:'02-05', a:'02', b:'05', kind:'soft', curve:0, topic:'界面表征', evidence:[]},
+    {id:'03-06', a:'03', b:'06', kind:'soft', curve:18, topic:'智能检测与可靠性', evidence:[]}
+  ];
+
+  var byTeacher = {};
+  PEOPLE.forEach(function(t){ byTeacher[t.id] = t; });
+  var byLink = {};
+  LINKS.forEach(function(l){ byLink[l.id] = l; });
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var narrowDefaultList = window.innerWidth <= 760; // small screens: list first, map still behind
+
+  var state = {
+    view: 'map',
+    k: 1, tx: 0, ty: 0,
+    relationId: null,
+    listOpen: narrowDefaultList,
+    lastTeacherId: '01',
+    currentTeacherId: '01',
+    lastTriggerEl: null,
+    mapScrollY: 0,
+    transitioning: false,
+    preDialogView: null
+  };
+
+  var live = document.getElementById('live');
+  function announce(msg){ live.textContent = ''; window.setTimeout(function(){ live.textContent = msg; }, 20); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function $(sel, root){ return (root || document).querySelector(sel); }
+  function $all(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  /* ==========================================================
+     STAR FIELD — deterministic synthetic dust
+     ========================================================== */
+  function rng(seed){ var s = seed >>> 0; return function(){ s += 0x6D2B79F5; var t = s; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  $all('.starfield').forEach(function(el){
+    var r = rng(Number(el.getAttribute('data-seed')) || 7);
+    var n = Number(el.getAttribute('data-count')) || 100;
+    var html = '';
+    for (var i = 0; i < n; i++) {
+      var x = (r()*100).toFixed(2), y = (r()*100).toFixed(2);
+      var size = (r() < .82 ? (r()*.8 + 1.0) : (r()*1.2 + 1.6)).toFixed(2);
+      var op = (r()*.26 + .16).toFixed(2);
+      var tw = (4.2 + r()*4.8).toFixed(2), td = (-r()*8).toFixed(2);
+      var cls = (i % 11 === 0) ? 'lit' : ((i % 4 === 0) ? 'b' : '');
+      html += '<i class="' + cls + '" style="left:' + x + '%;top:' + y + '%;width:' + size + 'px;height:' + size + 'px;--o:' + op + ';--tw:' + tw + 's;--td:' + td + 's"></i>';
+    }
+    el.innerHTML = html;
+  });
+
+  /* ==========================================================
+     MAP RENDER
+     ========================================================== */
+  var svg = document.getElementById('starMap');
+  var vp = document.getElementById('mapViewport');
+  var bgViewport = document.getElementById('bgViewport');
+  var fgParallax = document.getElementById('fgParallax');
+  var mapStage = document.getElementById('mapStage');
+  var mapParallax = document.getElementById('mapParallax');
+  var zoomLabel = document.getElementById('zoomLabel');
+  var zoomInBtn = document.getElementById('zoomIn');
+  var zoomOutBtn = document.getElementById('zoomOut');
+  var toggleListBtn = document.getElementById('toggleList');
+  var sideContent = document.getElementById('sideContent');
+
+  function pathData(a, b, curve){
+    var dx = b.x - a.x, dy = b.y - a.y;
+    var len = Math.sqrt(dx*dx + dy*dy) || 1;
+    var cx = (a.x + b.x) / 2 - dy / len * curve;
+    var cy = (a.y + b.y) / 2 + dx / len * curve;
+    return {d:'M' + a.x + ' ' + a.y + ' Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + b.x + ' ' + b.y};
+  }
+
+  function evidenceCounts(link){
+    var c = {};
+    link.evidence.forEach(function(e){ c[e.type] = (c[e.type] || 0) + 1; });
+    return c;
+  }
+  function countsText(link){
+    var c = evidenceCounts(link);
+    var keys = Object.keys(c);
+    if (!keys.length) return '同主题弱关联';
+    return keys.map(function(k){ return (k === '论文' ? '共同论文 ' : '共同项目 ') + c[k] + (k === '论文' ? ' 篇' : ' 项'); }).join(' · ');
+  }
+
+  /* One subpath per lobe; all lobes live in a single <path> and are filled once (union). */
+  function ellipseSub(c){
+    var x0=(c[0]-c[2]).toFixed(1), x1=(c[0]+c[2]).toFixed(1), y=c[1], rx=c[2], ry=c[3];
+    return 'M' + x0 + ' ' + y + ' A' + rx + ' ' + ry + ' 0 1 0 ' + x1 + ' ' + y + ' A' + rx + ' ' + ry + ' 0 1 0 ' + x0 + ' ' + y + ' Z';
+  }
+
+  function buildDomains(){
+    var h = '';
+    /* 领域是地形而非四角标题：每片领域是一条连续云体（单 path、单渐变）。 */
+    h += '<ellipse class="map-field-haze" cx="500" cy="278" rx="470" ry="235" fill="url(#fieldHaze)"></ellipse>';
+    DOMAINS.forEach(function(d){
+      var dpath = d.clouds.map(ellipseSub).join(' ');
+      h += '<path class="map-domain-cloud" d="' + dpath + '" fill="url(#' + d.fill + ')" filter="url(#mapBlur)"></path>';
+    });
+    document.getElementById('mapDomains').innerHTML = h;
+  }
+
+  function buildLinks(){
+    var h = '';
+    LINKS.forEach(function(l, idx){
+      var a = byTeacher[l.a], b = byTeacher[l.b];
+      var p = pathData(a, b, l.curve || 0);
+      var isSoft = l.kind === 'soft';
+      var label = isSoft
+        ? ('教师 ' + l.a + ' 与教师 ' + l.b + ' 的同主题弱关联，' + l.topic + '，不算合作。按回车查看说明。')
+        : ('教师 ' + l.a + ' 与教师 ' + l.b + ' 的合作交集，' + countsText(l) + '。按回车查看关系证据。');
+      h += '<g class="link-group" style="--i:' + idx + '" data-action="open-relation" data-rel="' + l.id + '" tabindex="0" role="button" aria-label="' + esc(label) + '">';
+      h += '<path class="link-base ' + (isSoft ? 'link-soft' : 'link-strong') + '"' + (isSoft ? '' : ' pathLength="1"') + ' d="' + p.d + '"></path>';
+      if (!isSoft) {
+        h += '<path class="link-flow" pathLength="1" d="' + p.d + '" style="animation-duration:' + (5.5 + (idx % 4) * .7) + 's;animation-delay:-' + (idx * .8) + 's"></path>';
+      }
+      h += '<path class="link-hit" d="' + p.d + '"></path>';
+      h += '</g>';
+    });
+    document.getElementById('mapLinks').innerHTML = h;
+  }
+
+  function buildClusters(){
+    var h = '';
+    PEOPLE.forEach(function(t, idx){
+      var isGhost = !t.hasProfile;
+      var haloR = t.r * 4.3;
+      var label = isGhost
+        ? ('教师 ' + t.id + '，' + t.domLabel + '，预留位（本演示未展开画像）。按回车查看占位说明。')
+        : ('教师 ' + t.id + '，' + t.domLabel + '。' + t.judge + ' 按回车打开画像。');
+      h += '<g class="cluster' + (isGhost ? ' is-ghost' : '') + '" style="--i:' + idx + '" data-action="open-teacher" data-teacher="' + t.id + '" tabindex="0" role="button" aria-label="' + esc(label) + '">';
+      h += '<circle class="halo" cx="' + t.x + '" cy="' + t.y + '" r="' + haloR.toFixed(1) + '" style="animation-delay:-' + (idx * .9) + 's"></circle>';
+      if (isGhost) h += '<circle class="ghost-ring" cx="' + t.x + '" cy="' + t.y + '" r="' + (t.r + 13) + '"></circle>';
+      var satCount = isGhost ? 5 : 8;
+      for (var k = 0; k < satCount; k++) {
+        var ang = idx * .95 + k * 2.399;
+        var rad = t.r + 8 + (k % 4) * 5.2;
+        var px = t.x + Math.cos(ang) * rad;
+        var py = t.y + Math.sin(ang) * rad * .74;
+        h += '<circle class="sat ' + (k % 5 === 2 ? 'b' : '') + '" cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + (1.05 + (k % 3) * .42).toFixed(2) + '" opacity="' + (.42 + (k % 4) * .14).toFixed(2) + '"></circle>';
+      }
+      h += '<circle class="core" cx="' + t.x + '" cy="' + t.y + '" r="' + t.r + '"></circle>';
+      h += '<circle cx="' + t.x + '" cy="' + t.y + '" r="' + (t.r * .34).toFixed(1) + '" fill="#FFF7FE" opacity=".84" pointer-events="none"></circle>';
+      h += '<circle class="cluster-hit" cx="' + t.x + '" cy="' + t.y + '" r="' + (t.r + 26) + '"></circle>';
+      h += '<text class="label" x="' + t.x + '" y="' + (t.y + t.r + 24) + '">教师 ' + t.id + '</text>';
+      if (t.dual) h += '<text class="sub-label" x="' + t.x + '" y="' + (t.y + t.r + 44) + '">智造 × 能源</text>';
+      h += '</g>';
+    });
+    document.getElementById('mapClusters').innerHTML = h;
+  }
+
+  buildDomains();
+  buildLinks();
+  buildClusters();
+
+  /* 悬停邻接：悬停的星团与其直接相邻星团亮起，其余退后。 */
+  var NEIGHBORS = {};
+  LINKS.forEach(function(l){
+    (NEIGHBORS[l.a] = NEIGHBORS[l.a] || {})[l.b] = true;
+    (NEIGHBORS[l.b] = NEIGHBORS[l.b] || {})[l.a] = true;
+  });
+  var hoverId = null;
+  var hoverFromFocus = false;   /* true only while keyboard focus-visible drives the adjacency state */
+  var suppressFocusHover = false; /* set while restoring focus to a star after closing the profile */
+  function setHover(id){
+    if (!id) hoverFromFocus = false;
+    if (id && (state.relationId || state.transitioning)) return;
+    if (hoverId === id) return;
+    hoverId = id;
+    vp.classList.toggle('has-hover', !!id);
+    mapStage.classList.toggle('has-hover', !!id);
+    $all('.cluster').forEach(function(g){
+      var tid = g.getAttribute('data-teacher');
+      g.classList.toggle('is-hover', id === tid);
+      g.classList.toggle('is-neighbor', !!(id && NEIGHBORS[id] && NEIGHBORS[id][tid]));
+    });
+    $all('.link-group').forEach(function(g){
+      var l = byLink[g.getAttribute('data-rel')];
+      g.classList.toggle('is-hover-link', !!id && !!l && (l.a === id || l.b === id));
+    });
+  }
+  /* 悬停/聚焦微反馈：立即响应，约 160ms 收束；从 A 移到 B 时同一次指针移动内交棒。 */
+  $all('.cluster').forEach(function(g){
+    g.addEventListener('pointerenter', function(e){
+      if (e.pointerType === 'touch' || panStart) return;
+      hoverFromFocus = false;
+      setHover(g.getAttribute('data-teacher'));
+    });
+    g.addEventListener('pointerleave', function(e){
+      if (e.pointerType === 'touch') return;
+      var id = g.getAttribute('data-teacher');
+      var next = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('.cluster') : null;
+      if (next) {
+        /* pointer went straight from one star to another: hand over without clearing */
+        if (hoverId === id) { hoverFromFocus = false; setHover(next.getAttribute('data-teacher')); }
+      } else if (hoverId === id) {
+        setHover(null);
+      }
+    });
+  });
+  svg.addEventListener('focusin', function(e){
+    var g = e.target.closest ? e.target.closest('.cluster') : null;
+    /* pointer clicks and the programmatic focus restore after closing the dialog must not
+       light adjacency (or leave the map dimmed); only keyboard focus-visible does. */
+    if (g && g.matches && g.matches(':focus-visible') && !suppressFocusHover) {
+      hoverFromFocus = true;
+      setHover(g.getAttribute('data-teacher'));
+    }
+  });
+  svg.addEventListener('focusout', function(e){
+    if (!e.relatedTarget || !svg.contains(e.relatedTarget)) setHover(null);
+  });
+
+  /* Hover must never outlive its cause.
+     - any pointer movement outside the hovered star clears hover immediately (fallback if a
+       pointerleave is lost);
+     - a focus-triggered adjacency state yields to the pointer as soon as it moves;
+     - pointerdown elsewhere, leaving the window, or losing window focus clears it too. */
+  document.addEventListener('pointermove', function(e){
+    if (!hoverId || e.pointerType === 'touch') return;
+    var g = e.target && e.target.closest ? e.target.closest('.cluster') : null;
+    var over = !!g && g.getAttribute('data-teacher') === hoverId;
+    if (over) {
+      if (hoverFromFocus) hoverFromFocus = false;
+      return;
+    }
+    hoverFromFocus = false;
+    setHover(null);
+  }, {passive:true});
+  document.addEventListener('pointerdown', function(e){
+    if (!hoverId || e.pointerType === 'touch') return;
+    var g = e.target && e.target.closest ? e.target.closest('.cluster') : null;
+    if (!g || g.getAttribute('data-teacher') !== hoverId) setHover(null);
+  }, true);
+  window.addEventListener('blur', function(){ setHover(null); });
+  document.addEventListener('pointerout', function(e){
+    if (!e.relatedTarget && e.pointerType !== 'touch') setHover(null);
+  });
+
+  /* ==========================================================
+     VIEW TRANSFORM — pan, wheel, buttons, reset
+     ========================================================== */
+  function clampView(){
+    /* keep the map content (1000×520 viewBox) filling the stage; allow at most a narrow
+       120×80-unit breathing margin, so dragging cannot throw all stars off-screen. */
+    var padX = 120, padY = 80;
+    var minX = 1000 - padX - 1000 * state.k, maxX = padX;
+    var minY = 520 - padY - 520 * state.k, maxY = padY;
+    if (state.tx < minX) state.tx = minX;
+    if (state.tx > maxX) state.tx = maxX;
+    if (state.ty < minY) state.ty = minY;
+    if (state.ty > maxY) state.ty = maxY;
+  }
+  function applyView(){
+    var vt = 'translate(' + state.tx.toFixed(2) + ' ' + state.ty.toFixed(2) + ') scale(' + state.k.toFixed(3) + ')';
+    vp.setAttribute('transform', vt);
+    if (bgViewport) bgViewport.setAttribute('transform', vt);
+    if (zoomLabel) zoomLabel.textContent = Math.round(state.k * 100) + '%';
+    if (zoomInBtn) zoomInBtn.disabled = state.k >= 2.995;
+    if (zoomOutBtn) zoomOutBtn.disabled = state.k <= 1.005;
+    svg.setAttribute('data-zoom', state.k.toFixed(2));
+  }
+  function svgPointFromClient(clientX, clientY){
+    var pt = svg.createSVGPoint();
+    pt.x = clientX; pt.y = clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse());
+  }
+  function zoomAt(basePoint, factor){
+    var nk = Math.max(1, Math.min(3, state.k * factor));
+    var f = nk / state.k;
+    state.tx = basePoint.x - (basePoint.x - state.tx) * f;
+    state.ty = basePoint.y - (basePoint.y - state.ty) * f;
+    state.k = nk;
+    clampView(); applyView();
+  }
+  function zoomByButton(factor){
+    if (state.transitioning) return;
+    var rect = svg.getBoundingClientRect();
+    var pt = svgPointFromClient(rect.left + rect.width/2, rect.top + rect.height/2);
+    zoomAt(pt, factor);
+  }
+
+  /* view tween: used by the dive-in / rise-out camera move */
+  var viewRafId = 0;
+  function animateViewTo(target, ms, curve){
+    if (viewRafId) { window.cancelAnimationFrame(viewRafId); viewRafId = 0; }
+    return new Promise(function(resolve){
+      if (reduceMotion || !ms) {
+        state.k = target.k; state.tx = target.tx; state.ty = target.ty;
+        applyView(); resolve(); return;
+      }
+      var from = {k:state.k, tx:state.tx, ty:state.ty};
+      var t0 = performance.now();
+      function step(now){
+        var p = Math.min(1, (now - t0) / ms);
+        var e = curve === 'inout'
+          ? (p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2)
+          : 1 - Math.pow(1 - p, 3);
+        state.k = from.k + (target.k - from.k) * e;
+        state.tx = from.tx + (target.tx - from.tx) * e;
+        state.ty = from.ty + (target.ty - from.ty) * e;
+        applyView();
+        if (p < 1) viewRafId = window.requestAnimationFrame(step);
+        else { viewRafId = 0; resolve(); }
+      }
+      viewRafId = window.requestAnimationFrame(step);
+    });
+  }
+  function resetView(){
+    if (state.transitioning) return;
+    setHover(null);
+    state.k = 1; state.tx = 0; state.ty = 0;
+    applyView();
+    if (typeof setParallax === 'function') setParallax(0, 0);
+    /* also clear selection state */
+    setRelationClasses(null);
+    state.relationId = null;
+    if (state.listOpen) renderList(); else renderGuide();
+    announce('视图已复位，选中已清除。');
+  }
+
+  zoomInBtn.addEventListener('click', function(){ zoomByButton(1.25); });
+  zoomOutBtn.addEventListener('click', function(){ zoomByButton(.8); });
+  document.getElementById('fitView').addEventListener('click', function(){ resetView(); });
+
+  /* 2.5D 指针随动：所有缩放级别保留。
+     直接把 3D 变换加在放大后的星图上，会让文字被 GPU 低分辨率贴图重采样而模糊/抖动；
+     因此把景深拆成两层：
+       · 地形（星云 + 雾）＝ CSS 透视 / 旋转；
+       · 前景（星团、连线、文字、计数）＝ SVG 2D 平移，保持矢量清晰。 */
+  function setParallax(nx, ny){
+    mapView.style.setProperty('--px', nx.toFixed(3));
+    mapView.style.setProperty('--py', ny.toFixed(3));
+    mapParallax.style.transform = 'perspective(1100px) rotateX(' + (-ny * 3.2).toFixed(2) + 'deg) rotateY(' + (nx * 4.2).toFixed(2) + 'deg) translate3d(' + (-nx * 4).toFixed(1) + 'px,' + (-ny * 3).toFixed(1) + 'px,0)';
+    if (fgParallax) fgParallax.setAttribute('transform', 'translate(' + (-nx * 8).toFixed(2) + ' ' + (-ny * 6).toFixed(2) + ')');
+  }
+  if (!reduceMotion) {
+    mapStage.addEventListener('pointermove', function(e){
+      if (e.pointerType === 'touch' || state.view !== 'map' || state.transitioning) return;
+      var r = mapStage.getBoundingClientRect();
+      var nx = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1));
+      var ny = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1));
+      setParallax(nx, ny);
+    });
+    mapStage.addEventListener('pointerleave', function(){ setParallax(0,0); });
+  }
+
+  /* wheel zoom around pointer */
+  svg.addEventListener('wheel', function(e){
+    e.preventDefault();
+    if (state.transitioning) return;
+    var p = svgPointFromClient(e.clientX, e.clientY);
+    zoomAt(p, e.deltaY < 0 ? 1.14 : 1/1.14);
+  }, {passive:false});
+
+  /* pointer drag pan (one finger / mouse) */
+  var pointers = new Map();
+  var panStart = null;
+  var suppressClickUntil = 0;
+
+  svg.addEventListener('pointerdown', function(e){
+    if (state.transitioning) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.target.closest('.cluster, .link-group')) return; // links and stars keep their click semantic
+    pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    if (pointers.size === 1) {
+      panStart = {x:e.clientX, y:e.clientY, tx:state.tx, ty:state.ty, moved:0};
+      try { svg.setPointerCapture(e.pointerId); } catch(err){}
+      svg.classList.add('is-panning');
+    }
+  });
+  svg.addEventListener('pointermove', function(e){
+    if (!pointers.has(e.pointerId) || !panStart) return;
+    var dx = e.clientX - panStart.x, dy = e.clientY - panStart.y;
+    if (Math.abs(dx) + Math.abs(dy) > panStart.moved) panStart.moved = Math.abs(dx) + Math.abs(dy);
+    var ctm = svg.getScreenCTM();
+    if (!ctm) return;
+    state.tx = panStart.tx + dx / ctm.a;
+    state.ty = panStart.ty + dy / ctm.d;
+    clampView(); applyView();
+  });
+  function endPointer(e){
+    if (!pointers.has(e.pointerId)) return;
+    pointers.delete(e.pointerId);
+    if (pointers.size === 0) {
+      if (panStart && panStart.moved > 4) suppressClickUntil = performance.now() + 120;
+      panStart = null;
+      svg.classList.remove('is-panning');
+    }
+  }
+  svg.addEventListener('pointerup', endPointer);
+  svg.addEventListener('pointercancel', endPointer);
+
+  /* background click clears relation */
+  svg.addEventListener('click', function(e){
+    if (performance.now() < suppressClickUntil) { e.preventDefault(); e.stopPropagation(); return; }
+    if (e.target.closest('.cluster, .link-group')) return;
+    if (state.relationId) closeRelation();
+  }, true);
+
+  /* ==========================================================
+     SIDE PANEL RENDERERS
+     ========================================================== */
+  function renderGuide(){
+    sideContent.innerHTML =
+      '<div class="side-eyebrow-row"><p class="side-kicker">READING GUIDE / 读图</p></div>' +
+      '<h2>点星团，看画像；<br>点光线，看证据。</h2>' +
+      '<p class="side-lede">这是科创画像的星图演示。星团是教师，光线是关系，领域星云是领域范围。10 位示例教师里，6 位有画像，4 位为预留位；人物、成果与关系均为虚构示例。</p>' +
+      '<ol class="guide-list">' +
+        '<li class="guide-item"><span class="gn">01</span><div><b>悬停星团：即刻点亮关系</b><p>悬停即亮，约 0.16 秒完成过渡；有光线直连的教师同步亮起；其余退后。</p></div></li>' +
+        '<li class="guide-item"><span class="gn">02</span><div><b>点有画像的星团</b><p>星团先移到中心，再从小纸点展开成画像窗口；返回时画像收回星团。</p></div></li>' +
+        '<li class="guide-item"><span class="gn">03</span><div><b>点一条实线</b><p>查看合作交集：共同论文、共同项目与证据摘录。</p></div></li>' +
+        '<li class="guide-item"><span class="gn">04</span><div><b>拖动 / 滚轮</b><p>拖拽平移，滚轮或操控栏的 + − 拉近放大。</p></div></li>' +
+        '<li class="guide-item"><span class="gn">05</span><div><b>键盘可达</b><p>Tab 到星团或光线，Enter / 空格打开；Esc 关闭。</p></div></li>' +
+      '</ol>' +
+      '<p class="guide-note">带虚线圈的星团＝预留位（4 位），点开只有说明。虚线只是同主题弱关联，不算合作。</p>' +
+      '<div class="side-actions"><button type="button" class="side-secondary" data-action="toggle-list"><span>打开教师列表（10 位）</span><span aria-hidden="true">↓</span></button></div>' +
+      '<div class="side-foot"><span>科创画像 · 星图</span><span>教学演示</span></div>';
+  }
+
+  function renderList(){
+    var h = '<div class="side-eyebrow-row"><p class="side-kicker">LIST VIEW / 列表视图</p><button type="button" class="side-x" data-action="close-list" aria-label="关闭列表，回到读图">×</button></div>' +
+      '<h2>10 位示例教师</h2><p class="side-lede">6 位有画像；4 位为预留位。与星图同一份数据，支持键盘操作。点教师可看画像或占位说明，点关系打开同一张证据卡。</p>';
+    h += '<div class="list-block"><div class="sl-head">教师 · 10 位（编号，不分先后）</div>';
+    PEOPLE.forEach(function(t){
+      var ghost = t.hasProfile ? '' : ' is-ghost';
+      var dom = t.domLabel + (t.hasProfile ? '' : ' · 预留位');
+      h += '<button type="button" class="sl-row' + ghost + '" data-action="open-teacher" data-teacher="' + t.id + '"><span class="no">' + t.id + '</span><span class="nm">' + t.name + '</span><span class="dom">' + dom + '</span></button>';
+    });
+    h += '</div><div class="list-block"><div class="sl-head">关系 · 7 条</div>';
+    LINKS.forEach(function(l){
+      var isSoft = l.kind === 'soft';
+      var sub = isSoft ? ('同主题 · ' + l.topic + ' · 弱关联') : countsText(l);
+      h += '<button type="button" class="sl-row" data-action="open-relation" data-rel="' + l.id + '"><span class="reltag">' + (isSoft ? '虚线' : '实线') + '</span><span class="relpair">教师 ' + l.a + ' × 教师 ' + l.b + '<small>' + esc(sub) + '</small></span></button>';
+    });
+    h += '</div><p class="list-counts">星团大小、亮度与数量都不代表教师水平。领域是范围容器，不是更大的星团。</p>' +
+      '<div class="side-actions"><button type="button" class="side-secondary" data-action="close-list"><span>回到读图</span><span aria-hidden="true">↑</span></button></div>' +
+      '<div class="side-foot"><span>列表视图</span><span>教学演示</span></div>';
+    sideContent.innerHTML = h;
+    sideContent.scrollTop = 0;
+  }
+
+  function setRelationClasses(linkId){
+    $all('.link-group').forEach(function(g){
+      var on = g.getAttribute('data-rel') === linkId;
+      g.classList.toggle('is-selected', on);
+      g.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var endpoints = {};
+    if (linkId) {
+      var l = byLink[linkId];
+      endpoints[l.a] = true; endpoints[l.b] = true;
+    }
+    $all('.cluster').forEach(function(g){
+      var id = g.getAttribute('data-teacher');
+      g.classList.toggle('is-endpoint', !!endpoints[id]);
+      if (endpoints[id]) g.setAttribute('aria-pressed','true'); else g.removeAttribute('aria-pressed');
+    });
+    vp.classList.toggle('has-selection', !!linkId);
+  }
+
+  function renderRelation(link){
+    var isSoft = link.kind === 'soft';
+    if (isSoft) {
+      sideContent.innerHTML =
+        '<div class="side-eyebrow-row"><p class="side-kicker">WEAK LINK / 同主题弱关联</p><button type="button" class="side-x" data-action="close-relation" aria-label="关闭关系说明">×</button></div>' +
+        '<h2>教师 ' + link.a + ' <small>×</small> 教师 ' + link.b + '</h2>' +
+        '<p class="side-sub">' + esc(link.topic) + ' · <b>虚线＝弱关联</b></p>' +
+        '<p class="side-lede">这条虚线只表示同主题或同领域，<b>不算合作</b>，不能作为合作证据，也不代表推荐关系。</p>' +
+        '<p class="rel-note"><b>读图边界：</b>没有证据就不画合作实线。要证明合作，请看实线：共同论文或共同项目。</p>' +
+        '<div class="side-actions"><div class="side-teacher-links">' +
+          '<button type="button" class="side-secondary" data-action="open-teacher" data-teacher="' + link.a + '"><span>教师 ' + link.a + ' 画像</span><span aria-hidden="true">→</span></button>' +
+          '<button type="button" class="side-secondary" data-action="open-teacher" data-teacher="' + link.b + '"><span>教师 ' + link.b + ' 画像</span><span aria-hidden="true">→</span></button>' +
+        '</div></div>' +
+        '<div class="side-foot"><span>弱关联 · 不构成合作</span><span>教学演示</span></div>';
+      return;
+    }
+    var counts = evidenceCounts(link);
+    var cKeys = Object.keys(counts);
+    var h = '<div class="side-eyebrow-row"><p class="side-kicker">COLLABORATION / 合作交集</p><button type="button" class="side-x" data-action="close-relation" aria-label="关闭关系证据">×</button></div>' +
+      '<h2>教师 ' + link.a + ' <small>×</small> 教师 ' + link.b + '</h2>' +
+      '<p class="side-sub">' + byTeacher[link.a].domLabel + ' × ' + byTeacher[link.b].domLabel + ' · 有证据的硬关联</p>';
+    h += '<dl class="rel-counts">';
+    cKeys.forEach(function(k){
+      h += '<div><dt>' + (k === '论文' ? '共同论文' : '共同项目') + '</dt><dd>' + counts[k] + '<small>' + (k === '论文' ? '篇' : '项') + '</small></dd></div>';
+    });
+    h += '</dl>';
+    h += '<div class="side-ev-list">';
+    link.evidence.forEach(function(ev, i){
+      h += '<details class="side-ev"' + (i === 0 ? ' open' : '') + '>' +
+        '<summary><span class="ev-type">' + ev.type + ' ' + (i+1) + '</span><span class="ev-title">' + esc(ev.title) + '</span><span class="ev-chev" aria-hidden="true">›</span></summary>' +
+        '<div class="ev-body"><p>' + esc(ev.excerpt) + '</p><small>' + esc(ev.source) + ' · 虚构示例</small></div>' +
+        '</details>';
+    });
+    h += '</div>';
+    h += '<p class="rel-note"><b>交集有据才画线。</b>数量只描述交集规模，不是推荐度，也不是对教师的评价。</p>';
+    h += '<div class="side-actions"><button type="button" class="side-primary" data-action="open-teacher" data-teacher="' + link.a + '"><span>打开教师 ' + link.a + ' 的画像</span><span aria-hidden="true">→</span></button>' +
+      '<div class="side-teacher-links"><button type="button" class="side-secondary" data-action="open-teacher" data-teacher="' + link.b + '"><span>教师 ' + link.b + ' 的画像</span><span aria-hidden="true">→</span></button>' +
+      '<button type="button" class="side-secondary" data-action="close-relation"><span>关闭关系</span><span aria-hidden="true">×</span></button></div></div>' +
+      '<div class="side-foot"><span>证据均为虚构示例</span><span>' + link.evidence.length + ' 条证据</span></div>';
+    sideContent.innerHTML = h;
+  }
+
+  function showGhostPanel(id){
+    var t = byTeacher[id];
+    if (!t || t.hasProfile) return;
+    if (state.relationId) { state.relationId = null; setRelationClasses(null); }
+    setHover(null);
+    sideContent.innerHTML =
+      '<div class="side-eyebrow-row"><p class="side-kicker">TEACHER / 示例教师</p><button type="button" class="side-x" data-action="close-ghost" aria-label="关闭占位说明">×</button></div>' +
+      '<h2>' + t.name + '</h2><p class="side-sub">' + t.domLabel + ' · 预留位</p>' +
+      '<p class="side-lede">这是预留的示例教师位（本演示未展开画像）：只有星团占位，没有画像、供给、成熟度与证据。</p>' +
+      '<div class="ghost-card"><b>预留位</b><span>该星团有虚线圈。悬停仍会亮起；点击不打开画像弹窗。</span></div>' +
+      '<ul class="ghost-list"><li>不显示判断、能力供给或成熟度</li><li>没有可点供给、没有证据链</li><li>本演示不展示真实姓名、领域归属或画像</li></ul>' +
+      '<div class="side-actions"><div class="side-teacher-links">' +
+        '<button type="button" class="side-secondary" data-action="close-ghost"><span>回到读图</span><span aria-hidden="true">↑</span></button>' +
+        '<button type="button" class="side-secondary" data-action="show-list"><span>教师列表</span><span aria-hidden="true">↓</span></button>' +
+      '</div></div>' +
+      '<div class="side-foot"><span>预留示例位</span><span>教学演示</span></div>';
+    announce('教师 ' + id + ' 为预留示例位，本演示未展开画像。');
+  }
+
+  function closeGhost(){
+    if (state.listOpen) renderList(); else renderGuide();
+  }
+
+  function openRelation(id){
+    if (state.transitioning) return;
+    var link = byLink[id]; if (!link) return;
+    setHover(null);
+    state.relationId = id;
+    state.listOpen = false;
+    state.lastTriggerEl = $('.link-group[data-rel="' + id + '"]');
+    setRelationClasses(id);
+    renderRelation(link);
+    syncListButton();
+    announce('已打开教师 ' + link.a + ' 与教师 ' + link.b + ' 的' + (link.kind === 'soft' ? '同主题弱关联说明' : '合作交集，' + countsText(link)));
+  }
+  function closeRelation(){
+    if (!state.relationId) return;
+    var trigger = state.lastTriggerEl;
+    state.relationId = null;
+    setRelationClasses(null);
+    if (state.listOpen) renderList(); else renderGuide();
+    syncListButton();
+    if (trigger && document.body.contains(trigger)) trigger.focus({preventScroll:true});
+    announce('已关闭关系证据，回到读图。');
+  }
+  function toggleList(force){
+    state.listOpen = typeof force === 'boolean' ? force : !state.listOpen;
+    if (state.listOpen) {
+      setHover(null);
+      state.relationId = null; setRelationClasses(null);
+      renderList();
+      announce('已打开列表视图：10 位示例教师、7 条关系。');
+    } else {
+      renderGuide();
+    }
+    syncListButton();
+  }
+  function closeList(){ state.listOpen = false; renderGuide(); syncListButton(); }
+  function syncListButton(){ toggleListBtn.setAttribute('aria-pressed', state.listOpen ? 'true' : 'false'); }
+
+  /* ==========================================================
+     PROFILE VIEW
+     ========================================================== */
+  var profileView = document.getElementById('profileView');
+  var profileBackdrop = document.getElementById('profileBackdrop');
+  var portalGlow = document.getElementById('portalGlow');
+  var mapView = document.getElementById('mapView');
+  var profileMain = document.getElementById('profileMain');
+  var profileEvidence = document.getElementById('profileEvidence');
+  var profileList = document.getElementById('profileList');
+  var pCrumbTeacher = document.getElementById('pCrumbTeacher');
+
+  function renderProfileList(){
+    var h = '';
+    TEACHERS.forEach(function(t){
+      var current = t.id === state.currentTeacherId;
+      h += '<button type="button" class="p-tbtn" data-action="profile-teacher" data-teacher="' + t.id + '"' + (current ? ' aria-current="true"' : '') + '>' +
+        '<span class="num">' + t.id + '</span><span><span class="nm">' + t.name + '</span><span class="dom">' + t.domLabel + '</span></span></button>';
+    });
+    profileList.innerHTML = h;
+  }
+  function metricHTML(t){
+    var rows = [
+      {v:t.papers, u:'篇', l:'代表性论文', n:'虚构示例 · 近五年'},
+      {v:t.projects, u:'项', l:'在研项目', n:'虚构示例 · 在研'},
+      {v:t.patents, u:'项', l:'有效专利', n:'虚构示例 · 有效'}
+    ];
+    return rows.map(function(m){
+      return '<div class="p-metric"><span class="p-mv">' + m.v + '<small>' + m.u + '</small></span><span class="p-ml">' + m.l + '</span><span class="p-mnote">' + m.n + '</span></div>';
+    }).join('');
+  }
+  function renderProfile(id){
+    var t = byTeacher[id]; if (!t) return;
+    state.currentTeacherId = id;
+    state.lastTeacherId = id;
+    var sourceNo = {'01':'014','02':'024','03':'031','04':'038','05':'045','06':'052'}[t.id] || '000';
+    pCrumbTeacher.textContent = t.name;
+    renderProfileList();
+    profileMain.innerHTML =
+      '<div class="p-crumb"><span>星图</span><i></i><span>画像概览</span><i></i><span>' + t.name + '</span></div>' +
+      '<div class="p-title-row"><h1>' + t.name + '</h1><span class="p-kind">虚构示例 · ' + t.domLabel + '</span></div>' +
+      '<p class="p-sub">' + t.supply + ' · 当前最强供给</p>' +
+      '<div class="p-judgement"><div class="p-jl"><span>一句话判断 / JUDGEMENT</span><span>编号对应虚构示例</span></div>' +
+        '<p>' + esc(t.judge) + '<a class="p-cite" href="#profileMain" aria-label="证据 01">[1]</a><a class="p-cite" href="#profileMain" aria-label="证据 02">[2]</a></p></div>' +
+      '<div class="p-funds" aria-label="四大基本面：科研人员、团队成果、转化过程、底层支撑科研服务">' +
+        '<div class="p-fund is-on"><span class="fn">01</span><span class="ft">科研人员</span></div>' +
+        '<div class="p-fund"><span class="fn">02</span><span class="ft">团队成果</span></div>' +
+        '<div class="p-fund"><span class="fn">03</span><span class="ft">转化过程</span></div>' +
+        '<div class="p-fund"><span class="fn">04</span><span class="ft">底层支撑科研服务</span></div>' +
+      '</div>' +
+      '<section class="p-sec"><div class="p-sec-title"><h3>科研人员</h3><span class="p-en">RESEARCHER · 01 / 04</span></div>' +
+        '<p class="p-claim"><span class="p-tag">能力判断</span>' + esc(t.claim) + '<a class="p-cite" href="#profileMain" aria-label="证据 01">[1]</a></p>' +
+        '<div class="p-metrics">' + metricHTML(t) + '</div></section>' +
+      '<section class="p-supply" aria-label="当前最强供给"><span class="p-s-index">SUPPLY 01</span><span class="p-s-body">' +
+        '<span class="p-sk">当前最强供给 / STRONGEST SUPPLY</span><strong class="p-sname">' + t.supply + '</strong>' +
+        '<span class="p-smeta"><span><b>成熟度</b> ' + t.maturity + '</span><span><b>边界</b> ' + t.boundary + '</span></span></span>' +
+        '<span class="p-arrow" aria-hidden="true">↗</span></section>' +
+      '<div class="p-foot"><span>教学简化版：当前只展开「01 科研人员」；保留当前最强供给与一条证据摘录</span><span>教学演示 · 虚构数据</span></div>';
+
+    profileEvidence.innerHTML =
+      '<div class="p-ev-tabs" aria-label="证据"><span class="is-on">证据 01</span></div>' +
+      '<div class="p-ev-head"><div class="p-ev-k">EVIDENCE 01 / 原始证据支持</div><div class="p-ev-t">原文摘录</div></div>' +
+      '<div class="p-ev-card"><div class="p-ev-state"><span class="p-glyph" aria-hidden="true"></span>原始证据支持</div>' +
+        '<p class="p-quote">' + t.quote + '</p>' +
+        '<dl class="p-ev-meta"><dt>来源</dt><dd>虚构示例 · 论文摘要</dd><dt>条目</dt><dd><code>SYN-PAP-' + sourceNo + '</code> · 段落 3.2</dd><dt>material_id</dt><dd><code>SYN-' + sourceNo + '</code></dd></dl>' +
+        '<span class="p-ev-link">原文摘录为虚构示例（不接真实原文）</span></div>' +
+      '<div class="p-next"><b>说明：</b>这是教学简化演示版：保留画像概览、当前最强供给与一条证据摘录；完整原文、质量与版本信息不在本次演示范围。</div>' +
+      '<div class="p-ev-back"><button type="button" data-action="back-map"><span>← 返回星图 · 保留选中</span><span aria-hidden="true">↩</span></button><small>同一条光：星图里的关系 → 纸面上的证据线。</small></div>';
+
+    document.title = t.name + ' · 教师画像 · 科创画像';
+    announce('已打开 ' + t.name + ' 的示例画像。');
+  }
+
+  var overlayQuery = window.matchMedia ? window.matchMedia('(min-width: 600px)') : null;
+  var profileAnim = null;
+  var portalAnim = null;
+
+  function clearParallax(){
+    if (mapParallax) mapParallax.style.transform = '';
+    if (fgParallax) fgParallax.setAttribute('transform', '');
+    mapView.style.setProperty('--px','0');
+    mapView.style.setProperty('--py','0');
+  }
+
+  function revealProfileDialog(){
+    state.view = 'profile';
+    setRelationClasses(null); // do not dim while the dialog is open
+    var isOverlay = !!(overlayQuery && overlayQuery.matches);
+    if (isOverlay) {
+      mapView.setAttribute('inert','');
+      mapView.setAttribute('aria-hidden','true');
+      if (profileBackdrop) profileBackdrop.classList.add('is-on');
+    } else {
+      mapView.hidden = true;
+    }
+    profileView.hidden = false;
+    window.scrollTo(0, 0);
+    var h = $('#profileMain h1');
+    if (h) { h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
+
+    if (!reduceMotion && profileView.animate) {
+      try {
+        if (isOverlay) {
+          /* 画像窗口从教师星团当前屏幕位置长出：先是一枚小纸点，
+             再沿缓入缓出曲线展开成完整窗口。 */
+          var rect = profileView.getBoundingClientRect();
+          /* 镜头最终会把被点的星团送到地图中心；以这个落点为起点，
+             避免镜头收尾时星点还在滑，而卡片已经从旧位置先长出来。 */
+          var sr = svg.getBoundingClientRect();
+          var sx = sr.left + sr.width / 2, sy = sr.top + sr.height / 2;
+          var startW = 64;
+          var cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+          var offX = sx - cx, offY = sy - cy;
+          var s0 = Math.max(.032, Math.min(.095, startW / rect.width));
+          var HOLD = .12;
+          function cardFrame(t){
+            var u = Math.max(0, Math.min(1, (t - HOLD) / (1 - HOLD)));
+            var e = 0.5 - 0.5 * Math.cos(Math.PI * u);
+            var sc = s0 + (1 - s0) * e;
+            var tx = offX * (1 - e), ty = offY * (1 - e);
+            var rad = 20 + 979 * Math.pow(1 - e, 3);
+            var bcol = 'rgba(' + Math.round(255 + (210 - 255) * e) + ',' + Math.round(238 + (199 - 238) * e) + ',' + Math.round(253 + (233 - 253) * e) + ',' + (0.95 + (0.82 - 0.95) * e).toFixed(2) + ')';
+            return {
+              opacity: t === 0 ? 0 : 1,
+              transform: 'translate(-50%,-50%) translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')',
+              borderRadius: rad.toFixed(1) + 'px',
+              borderColor: bcol
+            };
+          }
+          var stops = [0,.04,.08,.12,.20,.30,.42,.54,.66,.77,.87,.94,1];
+          var cardFrames = stops.map(function(t){ var f = cardFrame(t); f.offset = t; return f; });
+          profileAnim = profileView.animate(cardFrames, {duration:900, easing:'linear'});
+
+          /* 一小片星光留在卡片下方，提示这是从星团里展开的；随卡片撑开而淡出 */
+          if (portalGlow && portalGlow.animate) {
+            portalGlow.style.left = sx + 'px';
+            portalGlow.style.top = sy + 'px';
+            portalAnim = portalGlow.animate([
+              {opacity:0, transform:'scale(.25)'},
+              {opacity:1, transform:'scale(.72)', offset:.28},
+              {opacity:.55, transform:'scale(1.18)', offset:.62},
+              {opacity:0, transform:'scale(1.55)'}
+            ], {duration:1080, easing:'cubic-bezier(.2,.75,.25,1)'});
+            portalAnim.onfinish = function(){ if (portalAnim === this) portalAnim = null; };
+          }
+        } else {
+          profileAnim = profileView.animate([
+            {opacity:0, transform:'translateY(10px)'},
+            {opacity:1, transform:'translateY(0)'}
+          ], {duration:300, easing:'cubic-bezier(.2,.9,.25,1)'});
+        }
+        if (profileAnim) profileAnim.onfinish = function(){ if (profileAnim === this) profileAnim = null; };
+      } catch (err) { profileAnim = null; }
+    }
+  }
+
+  function openProfile(id){
+    var t = byTeacher[id]; if (!t) return;
+    if (state.transitioning) return;
+    if (!t.hasProfile) { showGhostPanel(id); return; }
+    if (state.view === 'profile') return;
+    state.mapScrollY = window.scrollY || 0;
+    state.preDialogView = {k:state.k, tx:state.tx, ty:state.ty};
+    setHover(null);
+    setRelationClasses(null); // hide relation dim while the camera dives
+    clearParallax();
+    renderProfile(id);
+
+    if (reduceMotion) {
+      revealProfileDialog();
+      return;
+    }
+
+    state.transitioning = true;
+    var k2 = Math.min(3, Math.max(1.9, state.k * 1.35));
+    var target = {k:k2, tx:500 - k2 * t.x, ty:260 - k2 * t.y};
+    mapStage.classList.add('is-diving');
+    mapView.classList.add('is-diving');
+    /* 镜头 820ms 缓入缓出；约 700ms 时画像卡开始从星点位置长出，以 900ms 展开。 */
+    var revealed = false;
+    function revealOnce(){
+      if (revealed) return;
+      revealed = true;
+      revealProfileDialog();
+    }
+    function finishOpen(){
+      state.transitioning = false;
+      mapStage.classList.remove('is-diving');
+      mapView.classList.remove('is-diving');
+    }
+    var revealTimer = window.setTimeout(revealOnce, 700);
+    animateViewTo(target, 820, 'inout').then(function(){
+      if (!revealed) revealOnce();
+      window.clearTimeout(revealTimer);
+      mapStage.classList.remove('is-diving');
+      mapView.classList.remove('is-diving');
+      /* keep transition lock until the card finishes growing, so an early Back/Esc cannot
+         cancel mid-scale (which would visibly jump). */
+      var pa = profileAnim;
+      if (pa && pa.finished) pa.finished.then(finishOpen, finishOpen);
+      else finishOpen();
+    });
+  }
+
+  function backToMap(){
+    if (state.view !== 'profile' || state.transitioning) return;
+    if (profileAnim) { try { profileAnim.cancel(); } catch (err) {} profileAnim = null; }
+    if (portalAnim) { try { portalAnim.cancel(); } catch (err) {} portalAnim = null; }
+    if (profileBackdrop) profileBackdrop.classList.remove('is-on');
+    var back = state.preDialogView || {k:1, tx:0, ty:0};
+
+    function restoreMap(){
+      profileView.hidden = true;
+      state.view = 'map';
+      mapView.hidden = false;
+      mapView.removeAttribute('inert');
+      mapView.removeAttribute('aria-hidden');
+      document.title = '科创画像 · 星图（教学简化演示）';
+      window.scrollTo(0, state.mapScrollY || 0);
+      mapStage.classList.remove('is-diving');
+      mapView.classList.remove('is-diving');
+    }
+    var finish = function(){
+      state.transitioning = false;
+      profileAnim = null;
+      setRelationClasses(state.relationId); // restore endpoint focus / dim if a relation was open
+      setHover(null);
+      var target = $('.cluster[data-teacher="' + state.lastTeacherId + '"]');
+      if (target) {
+        /* Restoring focus for accessibility must not re-enter the adjacency/dim state. */
+        suppressFocusHover = true;
+        try { target.focus({preventScroll:true}); } finally { suppressFocusHover = false; }
+      }
+      announce('已返回星图，保留视角和选中。');
+    };
+
+    if (reduceMotion) {
+      state.k = back.k; state.tx = back.tx; state.ty = back.ty;
+      applyView();
+      restoreMap();
+      finish();
+      return;
+    }
+
+    state.transitioning = true;
+    var isOverlay = !!(overlayQuery && overlayQuery.matches);
+    var star = byTeacher[state.lastTeacherId];
+
+    /* narrow page mode (<600px, phone): fade the page out, then restore the map and pull the view back */
+    if (!isOverlay || !profileView.animate) {
+      var leave = function(){
+        restoreMap();
+        animateViewTo(back, 760, 'inout').then(finish);
+      };
+      var fade;
+      try {
+        if (profileView.animate) fade = profileView.animate([{opacity:1},{opacity:0}], {duration:260, easing:'ease-out'});
+      } catch (err) { fade = null; }
+      if (fade && fade.finished) fade.finished.then(leave, leave);
+      else window.setTimeout(leave, 0);
+      return;
+    }
+
+    /* overlay: reverse the entry — the full card contracts back into the teacher star while
+       the camera pulls back to the previous view, both on the same eased timeline. */
+    window.scrollTo(0, state.mapScrollY || 0);
+    mapStage.classList.add('is-diving');
+    mapView.classList.add('is-diving');
+    var rect = profileView.getBoundingClientRect();
+    var sx = rect.left + rect.width / 2, sy = rect.top + rect.height / 2;
+    var ex = sx, ey = sy;
+    var ctm = svg.getScreenCTM();
+    if (star && ctm) {
+      var pt = svg.createSVGPoint();
+      pt.x = back.tx + back.k * star.x;
+      pt.y = back.ty + back.k * star.y;
+      var q = pt.matrixTransform(ctm);
+      ex = q.x; ey = q.y;
+    }
+    var dx = ex - sx, dy = ey - sy;
+    var s0 = Math.max(.032, Math.min(.095, 64 / rect.width));
+    var stops = [0,.08,.16,.28,.42,.56,.70,.82,.92,1];
+    var frames = stops.map(function(t){
+      var e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      var sc = 1 - (1 - s0) * e;
+      var x = dx * e, y = dy * e;
+      var rad = 20 + 979 * Math.pow(e, 3);
+      var bcol = 'rgba(' + Math.round(210 + (255 - 210) * e) + ',' + Math.round(199 + (238 - 199) * e) + ',' + Math.round(233 + (253 - 233) * e) + ',' + (0.82 + (0.95 - 0.82) * e).toFixed(2) + ')';
+      var op = t >= .94 ? Math.max(0, (1 - t) / .06) : 1;
+      return {offset:t, opacity:op, transform:'translate(-50%,-50%) translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')', borderRadius:rad.toFixed(1) + 'px', borderColor:bcol};
+    });
+    var DUR = 860;
+    var cardDone;
+    try {
+      profileAnim = profileView.animate(frames, {duration:DUR, easing:'linear'});
+      cardDone = profileAnim && profileAnim.finished ? profileAnim.finished : new Promise(function(res){ window.setTimeout(res, DUR); });
+    } catch (err) {
+      profileAnim = null;
+      cardDone = new Promise(function(res){ window.setTimeout(res, DUR); });
+    }
+    if (portalGlow && portalGlow.animate) {
+      portalGlow.style.left = ex.toFixed(1) + 'px';
+      portalGlow.style.top = ey.toFixed(1) + 'px';
+      try {
+        portalAnim = portalGlow.animate([
+          {opacity:0, transform:'scale(.25)'},
+          {opacity:0, transform:'scale(.35)', offset:.38},
+          {opacity:.9, transform:'scale(.85)', offset:.72},
+          {opacity:0, transform:'scale(1.45)'}
+        ], {duration:1000, easing:'ease-out'});
+        portalAnim.onfinish = function(){ if (portalAnim === this) portalAnim = null; };
+      } catch (err) { portalAnim = null; }
+    }
+    var camDone = animateViewTo(back, DUR, 'inout');
+    Promise.all([cardDone, camDone]).then(function(){
+      restoreMap();
+      finish();
+    }, function(){
+      restoreMap();
+      finish();
+    });
+  }
+
+  /* ==========================================================
+     EVENT DELEGATION + KEYBOARD
+     ========================================================== */
+  document.addEventListener('click', function(e){
+    var el = e.target.closest ? e.target.closest('[data-action]') : null;
+    if (!el) return;
+    var action = el.getAttribute('data-action');
+    if (action === 'open-relation') { e.preventDefault(); openRelation(el.getAttribute('data-rel')); }
+    else if (action === 'open-teacher') { e.preventDefault(); openProfile(el.getAttribute('data-teacher')); }
+    else if (action === 'close-relation') { e.preventDefault(); closeRelation(); }
+    else if (action === 'close-ghost') { e.preventDefault(); closeGhost(); }
+    else if (action === 'show-list') { e.preventDefault(); setHover(null); state.listOpen = true; renderList(); syncListButton(); }
+    else if (action === 'toggle-list') { e.preventDefault(); toggleList(); }
+    else if (action === 'close-list') { e.preventDefault(); closeList(); }
+    else if (action === 'profile-teacher') { e.preventDefault(); renderProfile(el.getAttribute('data-teacher')); var h = $('#profileMain h1'); if (h) h.focus({preventScroll:true}); }
+    else if (action === 'back-map') { e.preventDefault(); backToMap(); }
+    else if (action === 'reset-view') { e.preventDefault(); resetView(); }
+  });
+
+  svg.addEventListener('keydown', function(e){
+    if (state.transitioning) return;
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    var el = e.target.closest ? e.target.closest('.cluster, .link-group') : null;
+    if (!el) return;
+    e.preventDefault();
+    if (el.classList.contains('cluster')) openProfile(el.getAttribute('data-teacher'));
+    else openRelation(el.getAttribute('data-rel'));
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Tab' && state.view === 'profile') {
+      var fs = $all('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', profileView).filter(function(el){
+        return !el.disabled && el.getClientRects().length > 0;
+      });
+      if (!fs.length) return;
+      var first = fs[0], last = fs[fs.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !profileView.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+    if (e.key === 'Escape') {
+      if (state.transitioning) return;
+      if (state.view === 'profile') { e.preventDefault(); backToMap(); }
+      else if (state.relationId) { e.preventDefault(); closeRelation(); }
+      else if (state.listOpen) { e.preventDefault(); closeList(); }
+    }
+  });
+
+  /* 开场编排：星尘 → 星团 → 连线 → 领域 → 标题/控件；可重播，且不锁用户操作。 */
+  var introTimer = 0;
+  function startIntro(){
+    if (reduceMotion) return;
+    window.clearTimeout(introTimer);
+    mapView.classList.remove('is-entering');
+    void mapView.offsetWidth;
+    mapView.classList.add('is-entering');
+    introTimer = window.setTimeout(function(){ mapView.classList.remove('is-entering'); }, 3600);
+  }
+  var replayBtn = document.getElementById('replayBtn');
+  if (replayBtn) replayBtn.addEventListener('click', function(){
+    if (reduceMotion) { announce('已开启降低动效，直接显示终帧。'); return; }
+    startIntro();
+    announce('重播：星图重新点亮。');
+  });
+
+  /* initial side + view */
+  syncListButton();
+  applyView();
+  if (state.listOpen) renderList(); else renderGuide();
+  startIntro();
+
+  /* expose a tiny debug/demo API for verification (not required for use) */
+  window.__StarMapDemo = {
+    openRelation: openRelation,
+    openProfile: openProfile,
+    backToMap: backToMap,
+    closeRelation: closeRelation,
+    toggleList: toggleList,
+    resetView: resetView,
+    state: state
+  };
+})();
+</script>
+</body>
+</html>
