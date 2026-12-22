@@ -1,6 +1,6 @@
 # Lesson 4 · Dockerfile and packaging rules
 
-[中文](Dockerfile规范.md) · [Scaffold](demo/Dockerfile.scaffold)
+[中文](Dockerfile规范.md) · [Scaffold](Dockerfile.scaffold)
 
 Images use $FDE_REGISTRY/fde-<group>:<new-tag>, with group1–group5, targeting linux/amd64. The real registry comes from the coach, not this public repository. Configure only the issued HTTP registry in the Docker tool before pushing.
 
