@@ -21,6 +21,7 @@ HTML 课件下载到本地，用浏览器打开、方向键翻页，O 看总览�
 ## 按需查阅
 
 - [实验指导与排错](实验指导.md) · [Dockerfile 规范](Dockerfile规范.md) · [demo](demo/)
+- [Day4 课堂记录](class-record/README.md)：整理版课堂记录、逐字稿与 AI 纪要
 - [发布 Skill](skill/release/SKILL.md)（可直接让 AI 读取，不必先安装技能管理器）
 - [连接配置示例](connection.env.example)：实际校园连接值由教练给，真实令牌不进 Git。Windows 让 AI 使用 Git Bash 或 WSL 运行发布脚本。
 
