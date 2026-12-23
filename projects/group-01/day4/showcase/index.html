@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>SE 课程审阅 · SE Module Review · FDE Lab</title>
+<style>
+  /* FDE Lab theme — xipu-press 第二主题范式。
+     色值取样自《AI领导力——当AI开始工作，你准备好了吗》v1.0（2026-10-27，22页）：
+     bg #F4F4F2 / ink #232323 / lime #D2F857 / lime-pale #F5FBD2 / olive #6D8400 /
+     bars #E4E4E2 #D8D8D6 #CCCCCC / card #EFEFED / white #FCFCFC。
+     平印纪律：无渐变、无阴影、圆角≤6px；lime 只作填充与线条，浅底强调字用 olive。 */
+  :root{
+    --bg:#F4F4F2; --ink:#232323; --ink-soft:#3A3A38; --gray-text:#6E6E6A; --eyebrow:#8A8A86;
+    --bar-1:#E4E4E2; --bar-2:#D8D8D6; --bar-3:#CCCCCC;
+    --card:#EFEFED; --card-white:#FCFCFC; --lime:#D2F857; --lime-pale:#F5FBD2; --olive:#6D8400;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  @page{size:420mm 594mm;margin:0;}
+  body{font-family:'PingFang SC','DIN Alternate','Arial',sans-serif;color:var(--ink-soft);background:#555;}
+  .poster{width:420mm;height:594mm;background:var(--bg);position:relative;overflow:hidden;padding:20mm 22mm;}
+  @media print{body{background:none;} .poster{margin:0;}}
+
+  /* 背景几何：斜向灰条，仅封面/分节/poster 顶部 */
+  .geo{position:absolute;inset:0;pointer-events:none;clip-path:inset(0 0 60% 0);}
+  .geo i{position:absolute;display:block;transform:rotate(-24deg);}
+  .geo .b1{width:340mm;height:30mm;background:var(--bar-1);top:40mm;right:-60mm;}
+  .geo .b2{width:340mm;height:22mm;background:var(--bar-2);top:78mm;right:-90mm;}
+  .geo .b3{width:340mm;height:30mm;background:var(--bar-3);top:110mm;right:-50mm;}
+  .geo .b4{width:340mm;height:12mm;background:var(--bar-1);top:146mm;right:-110mm;}
+  .tri{position:absolute;top:24mm;right:28mm;width:56mm;height:auto;}
+
+  .eyebrow-row{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;
+               font-family:'DIN Alternate','Arial',sans-serif;font-size:13pt;letter-spacing:.18em;
+               text-transform:uppercase;color:var(--eyebrow);}
+  .dash{display:inline-block;width:14mm;height:2.2mm;background:var(--lime);vertical-align:middle;margin-right:5mm;}
+  .eyebrow-row .r .dash{margin:0 0 0 5mm;}
+
+
+body{font-family:"PingFang SC","DIN Alternate",Arial,"Microsoft YaHei",sans-serif;color:#232323}
+.poster{margin:auto;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
+.geo,.tri{z-index:-1}.eyebrow-row{color:#383836;font-weight:bold}
+h1{font-size:72pt;line-height:1.1;letter-spacing:-.035em}h1 span{display:block;font-size:58pt}
+.lead{margin-top:6mm;border-left:3mm solid var(--lime);padding-left:5mm;font-weight:bold;font-size:25pt}
+p{font-size:21pt;line-height:1.4}small{display:block;font-size:.87em;line-height:1.32;margin-top:1.6mm;font-weight:400}
+section{background:#fcfcfc;padding:8mm}h2{font-size:26pt;line-height:1.22;margin-bottom:5mm}em{font-style:normal;font-size:14pt;letter-spacing:.08em;margin-left:3mm;color:#536600}
+.flow{background:#232323;color:white}.flow em,.flow b{color:#d2f857}
+.steps,.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:8mm}
+.steps article{border-top:1px solid #777;padding-top:5mm;position:relative}
+.steps b{font-size:18pt}.steps svg{display:block;height:31mm;width:100%;margin:2mm 0 5mm;color:#d2f857}
+.steps p{font-weight:bold}.steps small{color:#eee}
+.columns{grid-template-columns:1.85fr 1fr;gap:6mm}.left{display:grid;gap:5mm}
+aside{background:#f5fbd2;padding:8mm;display:flex;flex-direction:column;justify-content:center}
+aside p{font-size:18pt}.qr{margin:5mm auto;width:67mm;aspect-ratio:1;display:grid;place-content:center;text-align:center;border:1mm dashed #87974a;font-size:18pt;font-weight:bold}
+.note{font-size:18pt;padding:5mm 8mm;background:#d2f857}
+footer{display:flex;align-items:center;justify-content:space-between;gap:5mm}footer p{font-size:16pt}footer img{height:19mm}
+@media screen and (min-width:901px){body{background:#dededb}.poster{zoom:var(--scale,1)}}
+@media screen and (max-width:900px){
+.poster{width:100%;padding:22px;height:auto;overflow:visible;gap:18px}.geo,.tri{display:none}
+.eyebrow-row{font-size:10px;letter-spacing:.04em}.dash{width:16px;height:5px;margin-right:6px}
+h1{font-size:clamp(34px,8vw,54px)}h1 span{font-size:.78em;margin-top:8px}.lead{font-size:19px;padding-left:12px;border-width:6px}
+.columns,.steps{grid-template-columns:1fr;gap:15px}section,aside,.note{padding:18px}h2{font-size:22px;margin-bottom:12px}em{display:block;font-size:12px;margin:5px 0 0}
+p,aside p,.note{font-size:17px}.steps svg{height:80px;margin:8px 0}.steps article{padding-top:12px}.steps b{font-size:16px}.qr{width:150px;font-size:16px}
+footer{flex-wrap:wrap}footer p{font-size:14px}footer img{height:46px}}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body>
+<main class="poster">
+<div class="geo"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+<svg class="tri" viewBox="0 0 100 88" aria-hidden="true"><path d="M6 4 L94 44 L6 84 Z" fill="none" stroke="#D2F857" stroke-width="10"/></svg>
+<div class="eyebrow-row"><span><i class="dash"></i>FDE LAB · GROUP 01</span><span>2026-12-23</span></div>
+<header><h1>SE 课程审阅<span>SE Module Review</span></h1>
+<p class="lead">教师如何核对一条课程证据？<small>How can a teacher verify evidence in a module specification?</small></p></header>
+<section><h2>从一张错位的表格说起 <em>WHY THE SOURCE PAGE MATTERS</em></h2>
+<p>从 PDF 提取文字时，考核任务和评分要求可能错行。教师需要对照原页，确认哪条要求对应哪项任务。<small>Text extraction can separate an assessment task from its marking criteria. Teachers need the original page to check which criteria belong to each task.</small></p></section>
+<section class="flow"><h2>用虚构课程 DEMO101 走一遍 <em>TRY A FICTIONAL MODULE</em></h2>
+<div class="steps">
+<article><b>01</b><svg viewBox="0 0 230 110" fill="none" stroke="currentColor" stroke-width="3"><path d="M73 5h61l23 23v76H73zM134 5v24h23M86 45h56M86 58h56M86 71h36"/><path stroke="white" d="M20 55h40m-13-13 13 13-13 13"/></svg><p>选择课程说明书<small>Select a text-based PDF.</small></p></article>
+<article><b>02</b><svg viewBox="0 0 230 110" fill="none" stroke="currentColor" stroke-width="3"><path d="M38 12h117v84H38zM38 33h117M38 54h76M38 75h76M79 33v63"/><path stroke-width="9" d="M46 65h26m14 0h25"/><g stroke="white"><circle cx="148" cy="63" r="29"/><path d="m169 84 22 22m-56-43 9 9 18-20"/></g></svg><p>按页核对考核要求<small>Check the assessment text against the page.</small></p></article>
+<article><b>03</b><svg viewBox="0 0 230 110" fill="none" stroke="currentColor" stroke-width="3"><path d="M39 88V21h49l13 14h75v21M39 91l17-42h136l-17 46H39z"/><path stroke="white" d="m100 70 12 12 25-26"/></svg><p>保存后重新打开原件<small>Save and reopen the source in My reviews.</small></p></article>
+</div></section>
+<div class="columns"><div class="left">
+<section><h2>本地测试结果 <em>LOCAL TESTS</em></h2><p>测试账户能保存并重新打开 PDF。另一账户无法读取该记录。复评测试使用了模拟报告。<small>Tests confirmed that the owner could reopen the saved PDF and a second account could not access it. Reassessment tests used simulated reports.</small></p></section>
+<section><h2>还需验证什么？ <em>NEXT TEST</em></h2><p>真实 AI 分析尚未验证。下一步请同伴独立找到 DEMO101 的考核要求，并从保存的原件中核对。<small>Live AI analysis remains unverified. Next, a peer will independently locate the assessment requirements and check them in the saved PDF.</small></p></section>
+</div><aside><h2>项目进展展示<em>PROJECT PREVIEW</em></h2><p>本地原型 · 校园入口未验证<small>Local prototype. Campus access is unverified.</small></p><div class="qr">暂无二维码<small>No QR code yet</small></div><p>校园网内验证网址后开放扫码。<small>Scanning will be available after the campus URL is verified.</small></p></aside></div>
+<p class="note"><strong>审阅时保留原页，让每条证据都能回到出处。</strong><small>Keep the source page so teachers can check each claim in context.</small></p>
+<footer><p>第 1 组 · 课程审阅原型、虚构案例与自动化测试<small>Group 01 · Review prototype, fictional case and automated tests</small></p><img src="fde-lab-logo.png" alt="FDE Lab"></footer>
+</main><script>function fit(){document.documentElement.style.setProperty('--scale',Math.min(1,document.documentElement.clientWidth/1588))}fit();addEventListener('resize',fit)</script></body></html>

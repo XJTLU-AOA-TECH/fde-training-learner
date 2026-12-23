@@ -37,3 +37,19 @@ node server/local.mjs
 - 可选分析网关使用 SE_ANALYSIS_URL 和 SE_ANALYSIS_KEY。原生响应为 se-review-v1。设置 SE_CHAT_MODEL 可试用聊天接口转换，仍需通过报告及引文校验。仅在获批环境中使用，禁止提交密钥或真实资料。
 - 本机默认写入用户主目录的 .se-review-local。生产使用命名卷 review_data 挂载 /data，保留账号、PDF、提取文本及历史报告。代码可从 Git 恢复，数据须另行授权备份。随附 [PDF.js 许可](../site/vendor/LICENSE)。
 
+
+## 第 1 组项目介绍页与 A2 海报
+
+- [查看单页双语海报 PDF](Group01-A2.pdf) · [可编辑的介绍页 HTML](showcase/index.html)。下载整个 showcase 目录后双击 index.html 查看。GitHub 文件页显示源代码。
+- 当前版本用于项目进展展示。已在本地网页服务检查手机与桌面布局。PDF 为单页 A2 竖版，未做实物试扫。组内个人分工未确认，仅列小组共同成果。
+- 本次复测中，WSL 2 报虚拟化不可用，Docker 引擎停止，hello-world 与课程 demo 构建均超时。以下为在可用电脑上执行的介绍页构建步骤，尚未验证容器部署。
+
+从学员库根目录运行以下命令，访问 http://127.0.0.1:18080/ 。此镜像只包含介绍页与标志，不提供登录、上传或分析功能。
+
+~~~sh
+cd projects/group-01/day4/showcase
+docker build --platform linux/amd64 -t group01-preview:local .
+docker run --rm -p 127.0.0.1:18080:8000 group01-preview:local
+~~~
+
+按[课程操作单](../../../day4/操作单.md)使用第 1 组授权配置发布介绍页，容器端口为 8000。取得真实 URL 后，先在校园网另一台设备打开，再将二维码和完整网址加入 HTML，重新发布并导出 PDF。请未参与修改的同伴只看介绍页，说出一项已经验证的功能和一项仍待验证的功能。应用独立试用与纸质试扫另行记录。
