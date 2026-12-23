@@ -1,0 +1,12 @@
+{
+  "name": "se-module-review",
+  "version": "0.2.0",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server/local.mjs",
+    "test": "node tests/accounts.mjs && node tests/reviews.mjs && node tests/production.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "preflight": "node server/preflight.mjs"
+  }
+}

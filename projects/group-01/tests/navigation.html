@@ -1,0 +1,42 @@
+<iframe src="/"></iframe><script>
+document.querySelector('iframe').onload=function(){
+let w=this.contentWindow,d=w.document,results=[];
+try{
+for(const [path,expected] of Object.entries({'':'My reviews',upload:'Check PDF text',preview:'Provisional L4',evidence:'Evidence map',reassess:'Add evidence to ARC301','preview/A2/compare':'Open A1 report','preview/A1/report':'Provisional L3','preview/A1/map':'Internal simulation',saved:'My reviews'})){
+w.history.replaceState({},'', '#/'+path);w.SE.route();
+if(!d.querySelector('#view').innerText.includes(expected))throw Error(path);
+if(!d.querySelector('#workspace .is-active'))throw Error('sidebar');
+if(path==='reassess'){
+ const note=d.querySelector('#note');note.value='Test note';note.dispatchEvent(new w.Event('input'));
+ if(w.SE.supplements.A1.note || w.SE.supplements.A2.note!=='Test note')throw Error('draft');
+ d.querySelector('#clear').click();
+ if(d.querySelector('#note').value)throw Error('clear');
+}
+for(const f of d.querySelectorAll('details.finding')) f.open=true;
+if(d.querySelector('.evidence')){
+ for(const [key,count] of Object.entries({features:6,dimensions:4,key:4,all:10})){
+  d.querySelector('[data-filter='+key+']').click();
+  if([...d.querySelectorAll('.evidence-row')].filter(row=>row.offsetHeight).length!==count)throw Error(key);
+ }
+}
+for(const b of d.querySelectorAll('[data-source]')){
+ b.focus(); b.click(); const modal=d.querySelector('dialog');
+ if(!modal.open||!modal.querySelector('blockquote')||!modal.innerText.includes(b.dataset.source))throw Error('source');
+ if(b.dataset.version&&!modal.innerText.includes(b.dataset.version))throw Error('version');
+ if(b.dataset.page&&!modal.innerText.includes('p.'+b.dataset.page))throw Error('stage');
+ if(b.dataset.source==='Validation'&&(!modal.innerText.includes('p.4')||!modal.innerText.includes('p.2')))throw Error('pages');
+ modal.querySelector('button').click();if(d.activeElement!==b)throw Error('focus');
+}
+for(const jump of d.querySelectorAll('[data-jump]')){
+ jump.click();if(d.activeElement.id!=='part-'+jump.dataset.jump)throw Error('jump');
+}
+for(let width of [390,900,1280]){w.frameElement.width=width;
+ const rail=d.querySelector('#workspace');
+ if(width===390){d.querySelector('#menu').click();if(!rail.offsetWidth)throw Error('menu');d.querySelector('#menu').click()}
+ else if(!rail.offsetWidth)throw Error('rail');
+ if(d.documentElement.scrollWidth>w.innerWidth)throw Error('overflow '+path+width)} results.push(path||'home')
+}
+}catch(e){results.push(e.stack)}
+document.body.textContent=results.join(' ')
+}
+</script>

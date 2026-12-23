@@ -1,0 +1,12 @@
+{
+"PROJECT_NAME":"SE 课程审阅","PROJECT_NAME_EN":"SE Module Review",
+"STEP1":"课程说明书","STEP1_EN":"Module PDF","STEP2":"核对原文","STEP2_EN":"Check text","STEP3":"保存记录","STEP3_EN":"Save review",
+"ONE_LINE_PURPOSE":"教师在课程复审时核对说明书原文，保存可回查的证据。","ONE_LINE_PURPOSE_EN":"Teachers check the source text and save evidence for module review.",
+"USER_AND_PROBLEM":"PDF 表格提取后可能错位。教师需要回到原页，判断文字是否准确。","USER_AND_PROBLEM_EN":"Tables can shift during extraction. Teachers need the original page to check the text.",
+"WORKFLOW":"选择可复制文字的 PDF，按页核对，填写课程信息并保存。之后可从审阅列表重新打开。","WORKFLOW_EN":"Select a text PDF, check each page, add module details and save. Reopen it from My reviews.",
+"ACTUAL_RESULT":"本地测试通过了登录、保存、重新打开、删除和账户隔离检查。","ACTUAL_RESULT_EN":"Local tests passed for sign-in, saving, reopening, deletion and account isolation.",
+"LIMITATIONS_AND_NEXT_STEP":"尚未验证校园部署。下一步由同伴用虚构材料独立试用。","LIMITATIONS_AND_NEXT_STEP_EN":"Campus deployment is unverified. Next, a peer will try a fictional module.",
+"TEAM_AND_CONTRIBUTIONS":"第 1 组 · 课程审阅原型，个人分工待确认","TEAM_AND_CONTRIBUTIONS_EN":"Group 1 · Review prototype. Individual roles to confirm.",
+"TAKEAWAY":"保留原页，让教师能核对每条证据。","TAKEAWAY_EN":"Keep the source page so teachers can verify each claim.",
+"VERSION_DATE":"2026-12-23"
+}

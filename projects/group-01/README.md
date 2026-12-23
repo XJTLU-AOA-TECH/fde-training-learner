@@ -8,3 +8,9 @@ AI Curriculum Mapping Platform
 
 - [Module analysis SDD](se-module-analysis-sdd/README.md) covers the PDF upload, indicative SE level, evidence map, reassessment and private saved reviews.
 - [SE analysis skill](se-module-spec-analysis/SKILL.md) includes the Guide, criteria and feedback template.
+
+## Day 4 · SE Module Review 原型与交接
+
+[运行步骤、验收记录和部署要求](day4/README.md) · [虚构课程样例](day4/sample.pdf) · [双语海报文案](day4/poster.json)
+
+教师可核对课程说明书的逐页文字，保存 PDF，并重新打开原件。当前提交为本地原型，尚未验证校园发布及真实模型分析。

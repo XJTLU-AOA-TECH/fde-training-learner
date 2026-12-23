@@ -1,0 +1,22 @@
+{
+  "schema": "se-review-v1",
+  "language": "English",
+  "sourceNumbering": "Use the source n field and one-based PDF page. Quote a verbatim contiguous substring of the supplied page text.",
+  "citation": {"source":1,"page":2,"quote":"verbatim excerpt"},
+  "report": {
+    "level": "L1 | L2 | L3 | L4 | L5 | Undetermined",
+    "strength": "One documented strength",
+    "mainImprovement": "Main priority",
+    "rationale": "Evidence basis and adjacent level boundary",
+    "retain": "What to retain",
+    "evidenceBasis": "Intended curriculum design, evidenced enactment or demonstrated learning",
+    "citations": ["citation"],
+    "features": [{"name":"exactly one item per supplied feature name","status":"evidence status","evidence":"finding","citations":["citation"]}],
+    "dimensions": [{"name":"exactly one item per supplied dimension name","status":"evidence status","current":"current practice","enhancement":"possible improvement","citations":["citation"]}],
+    "priorities": [{"area":"gap","action":"recommended action","evidence":"expected student evidence","citations":["citation"]}],
+    "direction": {"headline":"appropriate development","rationale":"why","verification":"materials to verify"},
+    "change": {"before":"prior finding","reason":"why the level changed or stayed","citations":["citation including the latest source"]}
+  },
+  "constraints": "Respond directly with the report object or the conflict object. Use one to twenty citations per list. No more than two priorities. Include change only for reassessment. State where evidence is absent and cite sections checked. Never infer assessed learning from a task alone.",
+  "conflict": {"conflict":true,"question":"Which document applies?","citations":["citations from both conflicting sources"]}
+}

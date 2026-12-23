@@ -1,0 +1,12 @@
+FROM node:24-bookworm-slim
+WORKDIR /app
+ENV NODE_ENV=production PORT=18766 REVIEW_DATA=/data
+RUN mkdir /data && chown node:node /data
+COPY site ./site
+COPY server ./server
+COPY se-module-spec-analysis/SKILL.md ./se-module-spec-analysis/
+COPY se-module-spec-analysis/references/se-framework.md ./se-module-spec-analysis/references/
+COPY se-module-analysis-sdd/analysis-protocol.md ./se-module-analysis-sdd/
+USER node
+EXPOSE 18766
+CMD ["node", "server/local.mjs"]

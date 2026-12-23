@@ -1,0 +1,12 @@
+**
+!site/
+!site/**
+!preview.conf
+!server/
+!server/**
+!se-module-spec-analysis/
+!se-module-spec-analysis/SKILL.md
+!se-module-spec-analysis/references/
+!se-module-spec-analysis/references/se-framework.md
+!se-module-analysis-sdd/
+!se-module-analysis-sdd/analysis-protocol.md
