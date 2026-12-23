@@ -8,7 +8,7 @@
 /* ============================================================
    科创画像 · 星图（教学简化演示版）
    基于本组科创画像项目的星图 UI 基线（2026-12-22 快照）做教学简化与脱敏：
-   - 主线：看领域 → 点星团看画像 → 点实线看合作证据 → 返回 / 列表；
+- 主线：看科创画像 → 点星团看画像 → 点实线看科研合作依据 → 返回 / 列表；
    - 10 位示例教师（6 位有画像，4 位为预留位）、7 条关系；
    - 人物、成果、关系均为虚构示例；已移除内部路线图编号、评审语汇与品牌标识；
    - 单文件离线可用：拖动 / 滚轮 / 缩放、悬停邻接、键盘可达、窄屏适配。
@@ -727,7 +727,7 @@ button{font:inherit;}
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5 28 26H4L16 3.5Z" fill="none" stroke="#CE57C1" stroke-width="1.2"/><path d="M0 18h10.3L14.8 21 16 17.5 18.7 22.5 22 15.5 24 17.5H32" fill="none" stroke="#FFE3A4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span class="brand-copy"><b>科创画像 · 星图</b><small>教学简化演示版</small></span>
     </a>
-    <div class="top-mid">星图 · 领域星云＝领域范围 / 星团＝教师 / 光线＝合作关系</div>
+<div class="top-mid">星图 · 领域星云＝领域范围 / 星团＝教师 / 光线＝科研合作</div>
     <div class="top-meta">教学演示 · 演示数据均为虚构</div>
   </header>
 
@@ -746,9 +746,9 @@ button{font:inherit;}
     <main class="map-main" id="mapMain">
       <div class="map-heading">
         <p class="eyebrow"><i></i>科创画像 · 星图</p>
-        <h1>先看领域，再看<em>合作交集</em>。</h1>
+        <h1>科创画像，<em>赋能产学研合作</em>。</h1>
         <div class="map-meta">
-          <p class="map-help"><span class="help-desktop">拖动平移 · 滚轮或 <kbd>+</kbd> <kbd>−</kbd> 缩放 · 点星团看画像 · 点光线看关系证据</span><span class="help-mobile">单指拖动星图 · 右下 <kbd>+</kbd> <kbd>−</kbd> 缩放 · 点星团看画像；列表里可点关系看证据</span></p>
+          <p class="map-help"><span class="help-desktop">拖动平移 · 滚轮或 <kbd>+</kbd> <kbd>−</kbd> 缩放 · 点星团看科创画像 · 点光线看科研合作</span><span class="help-mobile">单指拖动星图 · 右下 <kbd>+</kbd> <kbd>−</kbd> 缩放 · 点星团看科创画像；列表里可看科研合作</span></p>
           <p class="map-fields" aria-label="领域星云：材料、智造、生命、能源">
             <span class="mf-k">领域星云</span>
             <span class="mf-i mf-mat"><i class="mf-dot"></i>材料</span>
@@ -825,7 +825,7 @@ button{font:inherit;}
 
         <div class="map-legend" aria-label="星图图例">
           <div class="map-legend-line">
-            <span><i class="lg-solid" aria-hidden="true"></i>实线＝有证据的合作交集</span>
+            <span><i class="lg-solid" aria-hidden="true"></i>实线＝有证据的科研合作</span>
             <span><i class="lg-dash" aria-hidden="true"></i>虚线＝同主题弱关联</span>
             <span><i class="lg-cluster" aria-hidden="true"></i>星团＝一位教师</span>
             <span><i class="lg-cloud" aria-hidden="true"></i>领域星云＝领域范围</span>
@@ -1079,7 +1079,7 @@ button{font:inherit;}
       var isSoft = l.kind === 'soft';
       var label = isSoft
         ? ('教师 ' + l.a + ' 与教师 ' + l.b + ' 的同主题弱关联，' + l.topic + '，不算合作。按回车查看说明。')
-        : ('教师 ' + l.a + ' 与教师 ' + l.b + ' 的合作交集，' + countsText(l) + '。按回车查看关系证据。');
+        : ('教师 ' + l.a + ' 与教师 ' + l.b + ' 的科研合作，' + countsText(l) + '。按回车查看合作依据。');
       h += '<g class="link-group" style="--i:' + idx + '" data-action="open-relation" data-rel="' + l.id + '" tabindex="0" role="button" aria-label="' + esc(label) + '">';
       h += '<path class="link-base ' + (isSoft ? 'link-soft' : 'link-strong') + '"' + (isSoft ? '' : ' pathLength="1"') + ' d="' + p.d + '"></path>';
       if (!isSoft) {
@@ -1375,13 +1375,13 @@ button{font:inherit;}
   function renderGuide(){
     sideContent.innerHTML =
       '<div class="side-eyebrow-row"><p class="side-kicker">READING GUIDE / 读图</p></div>' +
-      '<h2>点星团，看画像；<br>点光线，看证据。</h2>' +
-      '<p class="side-lede">这是科创画像的星图演示。星团是教师，光线是关系，领域星云是领域范围。10 位示例教师里，6 位有画像，4 位为预留位；人物、成果与关系均为虚构示例。</p>' +
-      '<p class="guide-mobile-note"><b>手机端：</b>用上方「教师列表 / 领域星图」切换；星图可单指拖动、用右下 + − 缩放；点星团看画像，点列表里的关系看证据。</p>' +
+      '<h2>点星团，看科创画像；<br>点光线，看合作依据。</h2>' +
+      '<p class="side-lede">这是科创画像的星图演示：先看懂一位老师，再谈产学研合作。星团是教师，光线是科研合作，领域星云是领域范围。10 位示例教师里，6 位有画像，4 位为预留位；人物、成果与关系均为虚构示例。</p>' +
+      '<p class="guide-mobile-note"><b>手机端：</b>用上方「教师列表 / 领域星图」切换；星图可单指拖动、用右下 + − 缩放；点星团看科创画像，点列表里的关系看科研合作。</p>' +
       '<ol class="guide-list">' +
         '<li class="guide-item"><span class="gn">01</span><div><b>悬停星团：即刻点亮关系</b><p>悬停即亮，约 0.16 秒完成过渡；有光线直连的教师同步亮起；其余退后。</p></div></li>' +
         '<li class="guide-item"><span class="gn">02</span><div><b>点有画像的星团</b><p>星团先移到中心，再从小纸点展开成画像窗口；返回时画像收回星团。</p></div></li>' +
-        '<li class="guide-item"><span class="gn">03</span><div><b>点一条实线</b><p>查看合作交集：共同论文、共同项目与证据摘录。</p></div></li>' +
+        '<li class="guide-item"><span class="gn">03</span><div><b>点一条实线</b><p>查看科研合作：共同论文、共同项目与证据摘录。</p></div></li>' +
         '<li class="guide-item"><span class="gn">04</span><div><b>拖动 / 滚轮</b><p>拖拽平移，滚轮或操控栏的 + − 拉近放大。</p></div></li>' +
         '<li class="guide-item"><span class="gn">05</span><div><b>键盘可达</b><p>Tab 到星团或光线，Enter / 空格打开；Esc 关闭。</p></div></li>' +
       '</ol>' +
@@ -1449,7 +1449,7 @@ button{font:inherit;}
     }
     var counts = evidenceCounts(link);
     var cKeys = Object.keys(counts);
-    var h = '<div class="side-eyebrow-row"><p class="side-kicker">COLLABORATION / 合作交集</p><button type="button" class="side-x" data-action="close-relation" aria-label="关闭关系证据">×</button></div>' +
+    var h = '<div class="side-eyebrow-row"><p class="side-kicker">COLLABORATION / 科研合作</p><button type="button" class="side-x" data-action="close-relation" aria-label="关闭合作依据">×</button></div>' +
       '<h2>教师 ' + link.a + ' <small>×</small> 教师 ' + link.b + '</h2>' +
       '<p class="side-sub">' + byTeacher[link.a].domLabel + ' × ' + byTeacher[link.b].domLabel + ' · 有证据的硬关联</p>';
     h += '<dl class="rel-counts">';
@@ -1510,7 +1510,7 @@ button{font:inherit;}
     renderRelation(link);
     syncListButton();
     mobilePanelPosition();
-    announce('已打开教师 ' + link.a + ' 与教师 ' + link.b + ' 的' + (link.kind === 'soft' ? '同主题弱关联说明' : '合作交集，' + countsText(link)));
+    announce('已打开教师 ' + link.a + ' 与教师 ' + link.b + ' 的' + (link.kind === 'soft' ? '同主题弱关联说明' : '科研合作，' + countsText(link)));
   }
   function closeRelation(){
     if (!state.relationId) return;
