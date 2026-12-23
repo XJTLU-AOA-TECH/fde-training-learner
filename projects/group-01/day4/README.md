@@ -28,7 +28,9 @@ node server/local.mjs
 | node tests/reviews.mjs | PDF 回读、复评重试、引文检查、冲突及重启恢复通过。分析响应来自模拟服务 |
 | node tests/production.mjs | 模拟身份代理、来源检查、所有权及快照恢复通过 |
 | 真实模型 | 接口连接超时，未确认鉴权或报告质量 |
-| 课堂部署 | Docker 引擎未连通，hello-world 和 demo 构建尚未通过。无已验证网址或二维码，跨设备任务及纸质试扫待完成 |
+| Docker 课前检查 | 第 1 组已确认至少一台电脑通过。hello-world 输出 Hello from Docker!，课程 demo 构建成功，两项退出码均为 0 |
+| 本地容器访问 | 课程 demo 和本组项目介绍页分别返回 HTTP 200，介绍页标题包含 SE Module Review |
+| 校园部署 | 尚无已验证的校园网址或二维码。跨设备任务及纸质试扫待完成 |
 
 ## 部署交接
 
@@ -42,7 +44,16 @@ node server/local.mjs
 
 - [查看单页双语海报 PDF](Group01-A2.pdf) · [可编辑的介绍页 HTML](showcase/index.html)。下载整个 showcase 目录后双击 index.html 查看。GitHub 文件页显示源代码。
 - 当前版本用于项目进展展示。已在本地网页服务检查手机与桌面布局。PDF 为单页 A2 竖版，未做实物试扫。组内个人分工未确认，仅列小组共同成果。
-- 本次复测中，WSL 2 报虚拟化不可用，Docker 引擎停止，hello-world 与课程 demo 构建均超时。以下为在可用电脑上执行的介绍页构建步骤，尚未验证容器部署。
+- 2026-12-23 复测：重启后 WSL 2 和 Docker Engine 29.10.2 正常运行。Docker Hub 直连超时，改从 AWS Public ECR 的 Docker 官方镜像库下载 hello-world:latest 和 python:3.12-slim，在本地添加对应标签后运行课程原命令。未改动课程 Dockerfile。
+- 介绍页镜像 group01-preview:local 已在本机构建并启动。测试只验证了静态介绍页，不涉及完整应用、真实 AI 分析或校园网发布。
+
+在学员库根目录执行以下命令可复测课程要求的两项检查。
+
+~~~sh
+docker run --rm hello-world
+cd day4/demo
+docker build --platform linux/amd64 -t fde-day4-preflight:local .
+~~~
 
 从学员库根目录运行以下命令，访问 http://127.0.0.1:18080/ 。此镜像只包含介绍页与标志，不提供登录、上传或分析功能。
 
