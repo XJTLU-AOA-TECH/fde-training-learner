@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>科创画像 · 星图 — FDE Lab Day4 Launch Poster</title>
+<style>
+  :root{
+    --lime:#D2F857; --ink:#F7F5EE; --muted:#A9A3C0; --dim:#837D9C;
+    --line:rgba(255,255,255,.16); --dark:#070612;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  @page{size:420mm 594mm;margin:0;}
+  html,body{background:#05050c;}
+  body{font-family:'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif;color:var(--ink);
+       -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .poster{
+    position:relative;width:420mm;height:594mm;overflow:hidden;padding:13mm 18mm 11mm;
+    display:flex;flex-direction:column;justify-content:space-between;
+    background:
+      radial-gradient(ellipse 190mm 160mm at 8% 42%, rgba(96,57,220,.42), transparent 66%),
+      radial-gradient(ellipse 150mm 120mm at 92% 18%, rgba(255,170,80,.14), transparent 66%),
+      radial-gradient(ellipse 170mm 140mm at 84% 80%, rgba(118,64,225,.34), transparent 66%),
+      linear-gradient(155deg,#070612 0%,#0C081C 48%,#070612 100%);
+  }
+  @media print{html,body{background:var(--dark);} .poster{margin:0;}}
+  .stars{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;opacity:.9;}
+  .topbar,.hero,.stats,.stage,.steps,.cta,.foot{position:relative;z-index:2;}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:2.2mm;}
+  .brand svg{width:7.2mm;height:7.2mm;flex:none;}
+  .brand b{font-size:13pt;font-weight:800;letter-spacing:.02em;}
+  .brand .sub{font-family:Georgia,'Times New Roman',serif;font-size:7.2pt;letter-spacing:.16em;color:var(--muted);margin-left:1mm;font-weight:400;text-transform:uppercase;}
+  .edition{font-family:'Bahnschrift','DIN Alternate',Arial,sans-serif;font-size:8.3pt;letter-spacing:.14em;color:#B9B4CF;text-align:right;text-transform:uppercase;}
+  .edition b{color:var(--lime);font-weight:700;margin-left:3.5mm;}
+
+  .hero{display:flex;align-items:flex-end;gap:5mm;}
+  .hero h1{font-size:100pt;line-height:1.02;font-weight:900;letter-spacing:-.015em;color:var(--ink);flex:none;}
+  .hero h1 .lime{color:var(--lime);}
+  .hero h1 .sub-line{display:block;font-size:62pt;line-height:1.15;font-weight:800;letter-spacing:-.005em;margin-top:1.2mm;color:var(--ink);}
+  .hero-side{flex:1;min-width:0;text-align:right;padding-bottom:2.5mm;}
+  .hero-side .en-title{font-family:'Bahnschrift','DIN Alternate',Arial,sans-serif;font-size:11.5pt;line-height:1.28;letter-spacing:.045em;font-weight:600;color:#E9E5F5;text-transform:uppercase;}
+  .hero-side .zh-sub{font-size:12.8pt;line-height:1.42;font-weight:600;color:#D9D3EA;margin-top:2mm;}
+  .hero-side .en-sub{font-family:Georgia,'Times New Roman',serif;font-size:8.2pt;line-height:1.3;color:#938DA9;margin-top:.8mm;}
+
+  .stats{display:flex;border-top:.3mm solid var(--line);border-bottom:.3mm solid var(--line);padding:2mm 0;}
+  .stat{flex:1;display:flex;align-items:center;gap:2.4mm;padding-left:4.5mm;border-left:.3mm solid rgba(255,255,255,.12);}
+  .stat:first-child{border-left:0;padding-left:0;}
+  .stat b{font-family:'Bahnschrift','DIN Alternate',Arial,sans-serif;font-size:25pt;line-height:1;font-weight:700;color:var(--lime);letter-spacing:-.01em;flex:none;}
+  .stat .lab{font-size:9.4pt;line-height:1.2;font-weight:700;color:#EEEAF7;}
+  .stat .lab small{display:block;font-family:Georgia,serif;font-size:7.2pt;font-weight:400;color:#9791AD;margin-top:.4mm;}
+
+  .stage{height:276mm;}
+  .window{position:absolute;left:0;top:0;width:100%;border-radius:4mm;overflow:hidden;border:.35mm solid rgba(255,255,255,.22);background:#110C26;
+          box-shadow:0 10mm 30mm rgba(0,0,0,.55), 0 0 28mm rgba(133,92,255,.36);}
+  .window-bar{height:8mm;display:flex;align-items:center;gap:3mm;padding:0 4mm;background:#17122e;border-bottom:.3mm solid rgba(255,255,255,.08);}
+  .dots{display:flex;gap:1.4mm;align-items:center;}
+  .dots i{display:block;width:2.1mm;height:2.1mm;border-radius:50%;}
+  .dots i:nth-child(1){background:#FF6B6B;} .dots i:nth-child(2){background:#FFD166;} .dots i:nth-child(3){background:#6EE7B7;}
+  .addr{font-family:Consolas,'Courier New',monospace;font-size:8.4pt;color:#B3ADCA;}
+  .winlive{margin-left:auto;color:var(--lime);font-family:'Bahnschrift',Arial,sans-serif;font-weight:700;font-size:7.8pt;letter-spacing:.12em;}
+  .window > img{display:block;width:100%;height:auto;}
+  .phone{position:absolute;right:0;top:13mm;width:63mm;border-radius:6mm;padding:1.6mm;background:linear-gradient(145deg,#3B2B6A,#15102B);border:.3mm solid rgba(255,255,255,.28);
+         box-shadow:0 7mm 20mm rgba(0,0,0,.55), 0 0 16mm rgba(210,248,87,.18);}
+  .phone img{display:block;width:100%;height:auto;border-radius:4.6mm;}
+  .phone-cap{position:absolute;right:0;top:149mm;width:63mm;text-align:center;font-size:9.2pt;line-height:1.3;color:var(--lime);font-weight:800;
+             background:rgba(7,6,18,.94);border:.3mm solid rgba(210,248,87,.42);border-radius:2.2mm;padding:1.8mm 2.4mm;}
+  .phone-cap small{display:block;font-family:Georgia,serif;font-weight:400;font-size:7.4pt;color:#A9A3C0;margin-top:.3mm;}
+  .steps{display:flex;gap:4.4mm;}
+  .step{flex:1;display:flex;gap:4mm;align-items:flex-start;background:rgba(255,255,255,.055);border:.3mm solid rgba(255,255,255,.16);border-radius:3mm;padding:3.6mm 4.3mm;min-height:23mm;}
+  .step .num{font-family:'Bahnschrift','DIN Alternate',Arial,sans-serif;font-size:30pt;line-height:.95;font-weight:700;color:var(--lime);letter-spacing:-.02em;flex:none;}
+  .step h3{font-size:16pt;line-height:1.15;font-weight:800;color:var(--ink);white-space:nowrap;}
+  .step h3 .arr{color:var(--lime);margin:0 .6mm;}
+  .step p{font-size:9.6pt;line-height:1.3;color:#D1CBE4;margin-top:.7mm;}
+  .step em{display:block;font-family:Georgia,serif;font-style:normal;font-size:7.6pt;line-height:1.25;color:#938DA9;margin-top:.4mm;}
+
+  .cta{display:flex;align-items:center;gap:6mm;background:var(--lime);color:#101208;border-radius:4mm;padding:4.6mm 6.4mm;}
+  .qrbox{flex:none;width:42mm;height:42mm;padding:1.8mm;background:#fff;border-radius:2mm;}
+  .qrbox img{display:block;width:100%;height:100%;object-fit:contain;}
+  .cta-main{flex:1;min-width:0;}
+  .live-pill{display:inline-block;background:#101208;color:var(--lime);font-family:'Bahnschrift',Arial,sans-serif;font-size:7.8pt;font-weight:700;letter-spacing:.1em;padding:1mm 2.6mm;border-radius:99mm;text-transform:uppercase;}
+  .cta h2{font-size:40pt;line-height:1.05;font-weight:900;letter-spacing:-.01em;margin:1.2mm 0 .6mm;}
+  .cta .url{font-family:Consolas,'Courier New',monospace;font-size:11.5pt;font-weight:700;color:#101208;}
+  .cta .micro{font-size:8.2pt;font-weight:600;color:#3C4400;margin-top:.5mm;}
+  .cta-side{flex:none;width:105mm;border-left:.4mm solid rgba(16,18,8,.28);padding-left:5mm;}
+  .team-cn{font-size:13pt;font-weight:800;line-height:1.28;}
+  .team-en{font-family:'Bahnschrift','DIN Alternate',Arial,sans-serif;font-size:7.2pt;letter-spacing:.08em;color:#3E4600;font-weight:600;text-transform:uppercase;margin-top:.6mm;}
+  .team-line{font-size:8.6pt;line-height:1.35;margin-top:1.8mm;color:#23270A;}
+  .team-line span{display:block;font-family:Georgia,serif;font-size:7.2pt;line-height:1.25;color:#4B520B;margin-top:.3mm;}
+
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:8mm;color:#918BA8;font-size:8pt;line-height:1.4;}
+  .foot .fine{max-width:310mm;}
+  .foot .fine span{display:block;font-family:Georgia,serif;font-size:7pt;color:#7E7897;margin-top:.3mm;}
+  .foot .logo{height:14mm;width:auto;padding:1.6mm 2.2mm;background:#F4F4F2;border-radius:1.5mm;flex:none;display:block;}
+</style>
+</head>
+<body>
+<main class="poster">
+  <img class="stars" src="stars.svg" alt="">
+  <div class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 L14.7 9.3 L24 12 L14.7 14.7 L12 24 L9.3 14.7 L0 12 L9.3 9.3 Z" fill="#D2F857"/></svg>
+      <b>科创画像 · 星图</b><span class="sub">Sci-Tech Profile · Starmap</span>
+    </div>
+    <div class="edition">FDE LAB · DAY 4 LAUNCH <b>v1 · 2026.12.23</b></div>
+  </div>
+
+  <header class="hero">
+    <h1>科研画像，<br><span class="lime">让产学研联合</span><span class="sub-line">有图可看，有据可依。</span></h1>
+    <div class="hero-side">
+      <div class="en-title">Research profiles for industry–academia collaboration — see the people, the work, and the evidence.</div>
+      <div class="zh-sub">科研处、技术转移经理、企业合作方：<br>先看懂一位老师，再谈合作。</div>
+      <div class="en-sub">For research offices, tech-transfer staff and industry partners — understand the researcher before you collaborate.</div>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>10</b><span class="lab">位示例教师<small>sample teachers</small></span></div>
+    <div class="stat"><b>6</b><span class="lab">份科研画像<small>research profiles</small></span></div>
+    <div class="stat"><b>7</b><span class="lab">条合作线<small>collaboration lines</small></span></div>
+    <div class="stat"><b>36/36</b><span class="lab">项自动检查通过<small>automated checks passed</small></span></div>
+  </div>
+
+  <section class="stage">
+    <div class="window">
+      <div class="window-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="addr">https://fde.xjtlu.edu.cn:8002</span>
+        <span class="winlive">● LIVE</span>
+      </div>
+      <img src="desktop-live.png" alt="线上打开的星图：10 位教师光点、7 条金色合作连线，右侧读图指南">
+    </div>
+    <div class="phone"><img src="mobile-list.jpg" alt="手机打开的教师列表：10 位示例教师，顶部可切领域星图"></div>
+    <div class="phone-cap">手机打开：先看名单<small>On a phone: list first</small></div>
+  </section>
+
+  <section class="steps">
+    <div class="step"><span class="num">01</span><div><h3>点光点<span class="arr">→</span>看画像</h3><p>这位老师做什么、做成过什么</p><em>Tap a dot — open a research profile.</em></div></div>
+    <div class="step"><span class="num">02</span><div><h3>点金线<span class="arr">→</span>看合作</h3><p>和谁一起发过论文、做过项目</p><em>Tap a gold line — see shared work.</em></div></div>
+    <div class="step"><span class="num">03</span><div><h3>手机打开<span class="arr">→</span>先看名单</h3><p>同一份网页，自动适配手机</p><em>On a phone — list first, map on demand.</em></div></div>
+  </section>
+
+  <section class="cta">
+    <div class="qrbox"><img src="qr.svg" alt="二维码：https://fde.xjtlu.edu.cn:8002/"></div>
+    <div class="cta-main">
+      <span class="live-pill">● LIVE · 可体验应用</span>
+      <h2>扫码，看一份科研画像。</h2>
+      <div class="url">https://fde.xjtlu.edu.cn:8002/</div>
+      <div class="micro">校园网内访问 · Campus network only · 手机扫码 · Scan with your phone</div>
+    </div>
+    <div class="cta-side">
+      <div class="team-cn">第 2 组 · 技术转移 AI 智能体</div>
+      <div class="team-en">Group 2 · Tech Transfer AI Agent</div>
+      <div class="team-line">一起定问题、做设计、写页面、跑验证。
+        <span>Framed, designed, built and tested together.</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="fine">光点大小只是示意，不是排名 · 教学简化演示 · 人物、成果、合作均为虚构 · 手机为 Chrome 移动仿真，真机微信待测
+      <span>Dot size is a hint, not a ranking · teaching demo · all people, outputs and links are fictional · phone tested in Chrome emulation, not real WeChat.</span>
+    </div>
+    <img class="logo" src="fde-lab-logo.png" alt="FDE Lab">
+  </footer>
+</main>
+</body>
+</html>
