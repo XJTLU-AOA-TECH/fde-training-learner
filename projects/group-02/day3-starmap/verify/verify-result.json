@@ -1,6 +1,6 @@
 {
   "file": "科创画像-星图-教学演示.html",
-  "testedAt": "2026-12-22T05:48:54.728Z",
+  "testedAt": "2026-12-23T06:46:28.664Z",
   "checks": [
     {
       "name": "桌面加载：标题与计数正确",
@@ -131,33 +131,148 @@
       "detail": []
     },
     {
-      "name": "手机 390：默认列表视图、无横向滚动",
+      "name": "手机：以微信内置浏览器 UA + 触摸仿真运行（仿真，非真机微信）",
       "pass": true,
       "detail": {
-        "title": "科创画像 · 星图（教学简化演示）",
-        "hasHorizontalScroll": false,
-        "scrollWidth": 390,
-        "innerWidth": 390,
-        "listOpen": true,
-        "internalTerms": false
+        "ua": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131",
+        "touch": true
       }
     },
     {
-      "name": "手机 390：画像打开且无横向滚动",
+      "name": "手机 390：默认「教师列表」首屏可见（星图收起）",
+      "pass": true,
+      "detail": {
+        "mList": true,
+        "sideTop": 178,
+        "head": "10 位示例教师",
+        "active": "教师列表"
+      }
+    },
+    {
+      "name": "手机 390：列表/星图切换条可见，触控目标 ≥44px",
+      "pass": true,
+      "detail": {
+        "switchH": 44,
+        "rowH": 48
+      }
+    },
+    {
+      "name": "手机 390：初始无横向滚动、无内部术语",
+      "pass": true,
+      "detail": {
+        "sw": 390
+      }
+    },
+    {
+      "name": "手机 390：点「领域星图」切入星图（手机提示与引导可见）",
+      "pass": true,
+      "detail": {
+        "active": "领域星图",
+        "help": true,
+        "note": true
+      }
+    },
+    {
+      "name": "手机 390：地图标签放大（正常 ≥18px、预留位 ≥14px 高）、计数 ≥10px、缩放按钮 ≥44px、无横向滚动",
+      "pass": true,
+      "detail": {
+        "labelH": 20,
+        "ghostLabelH": 17,
+        "countsH": 11,
+        "zoomInH": 44
+      }
+    },
+    {
+      "name": "手机 390：单指拖拽星图生效并被夹在边界内",
+      "pass": true,
+      "detail": {
+        "tx": -120,
+        "ty": -80,
+        "k": 1
+      }
+    },
+    {
+      "name": "手机 390：触摸点星团打开画像，返回/证据按钮 ≥44px、无横向滚动",
       "pass": true,
       "detail": {
         "profileHidden": false,
         "h1": "教师 01",
-        "hasHorizontalScroll": false,
-        "scrollWidth": 390
+        "pbackH": 44,
+        "evbackH": 44,
+        "hasHorizontalScroll": false
       }
     },
     {
-      "name": "手机 390：返回星图正常",
+      "name": "手机 390：触摸返回星图（仍在星图页）",
       "pass": true,
       "detail": {
         "profileHidden": true,
-        "mapHidden": false
+        "mapHidden": false,
+        "mapMainDisplay": "flex"
+      }
+    },
+    {
+      "name": "手机 390：列表里触摸关系 → 合作交集（保持列表上下文、不跳回星图）",
+      "pass": true,
+      "detail": {
+        "relationId": "01-03",
+        "mList": true,
+        "h2": "教师 01 × 教师 03"
+      }
+    },
+    {
+      "name": "手机 390：关闭关系回到教师列表",
+      "pass": true,
+      "detail": {
+        "relationId": null,
+        "listOpen": true,
+        "mList": true,
+        "rowCount": 10
+      }
+    },
+    {
+      "name": "手机 390：列表触摸预留位教师 07 → 只出占位说明、不打开画像",
+      "pass": true,
+      "detail": {
+        "profileHidden": true,
+        "text": "TEACHER / 示例教师×教师 07材料 · 预留位这是预留的示例教师位（本演示未展开画像）：只有星团占位，没有画像、供给、成熟度与证据。预留位该星团有虚线",
+        "hasReserved": true,
+        "mList": true
+      }
+    },
+    {
+      "name": "手机 390：关闭预留位说明回到列表",
+      "pass": true,
+      "detail": {
+        "mList": true,
+        "rowCount": 10
+      }
+    },
+    {
+      "name": "手机 320px：列表与星图均无横向滚动，切换正常、触控目标 ≥44px",
+      "pass": true,
+      "detail": {
+        "listSw": 320,
+        "mapSw": 320,
+        "labelH": 14
+      }
+    },
+    {
+      "name": "手机 360px：列表与星图均无横向滚动，切换正常、触控目标 ≥44px",
+      "pass": true,
+      "detail": {
+        "listSw": 360,
+        "mapSw": 360,
+        "labelH": 16
+      }
+    },
+    {
+      "name": "手机 430px：列表与星图均无横向滚动，切换正常、触控目标 ≥44px",
+      "pass": true,
+      "detail": {
+        "listSw": 430,
+        "mapSw": 430,
+        "labelH": 19
       }
     },
     {
@@ -238,30 +353,135 @@
     }
   },
   "mobile": {
+    "ua": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 MicroMessenger/8.0.50.2701(0x28003253) WeChat/arm64 Weixin NetType/WIFI Language/zh_CN ABI/arm64",
+    "touch": true,
     "init": {
       "title": "科创画像 · 星图（教学简化演示）",
+      "vw": 390,
+      "sw": 390,
+      "mList": true,
+      "mapMainDisplay": "none",
+      "listHead": "10 位示例教师",
+      "sideTop": 178,
+      "switchVisible": true,
+      "switchH": 44,
+      "rowH": 48,
+      "activeSwitch": "教师列表",
       "hasHorizontalScroll": false,
-      "scrollWidth": 390,
-      "innerWidth": 390,
-      "listOpen": true,
       "internalTerms": false
+    },
+    "map": {
+      "mList": false,
+      "listOpen": false,
+      "mapMainDisplay": "flex",
+      "guideMobileNote": true,
+      "helpMobileVisible": true,
+      "labelH": 20,
+      "ghostLabelH": 17,
+      "countsH": 11,
+      "zoomInH": 44,
+      "activeSwitch": "领域星图",
+      "hasHorizontalScroll": false
+    },
+    "drag": {
+      "tx": -120,
+      "ty": -80,
+      "k": 1
     },
     "profile": {
       "profileHidden": false,
       "h1": "教师 01",
-      "hasHorizontalScroll": false,
-      "scrollWidth": 390
+      "pbackH": 44,
+      "evbackH": 44,
+      "hasHorizontalScroll": false
     },
     "back": {
       "profileHidden": true,
-      "mapHidden": false
+      "mapHidden": false,
+      "mapMainDisplay": "flex"
+    },
+    "relation": {
+      "relationId": "01-03",
+      "listOpen": true,
+      "mList": true,
+      "mapMainDisplay": "none",
+      "h2": "教师 01 × 教师 03",
+      "text": "COLLABORATION / 合作交集×教师 01 × 教师 03材料 × 智造 · 有证据的硬关联共同论文2篇共同项目1项论文 1界面工程提升高熵合金中试样",
+      "scrollY": 0,
+      "activeSwitch": "教师列表"
+    },
+    "relationClosed": {
+      "relationId": null,
+      "listOpen": true,
+      "mList": true,
+      "rowCount": 10
+    },
+    "ghost": {
+      "profileHidden": true,
+      "text": "TEACHER / 示例教师×教师 07材料 · 预留位这是预留的示例教师位（本演示未展开画像）：只有星团占位，没有画像、供给、成熟度与证据。预留位该星团有虚线",
+      "hasReserved": true,
+      "mList": true
+    },
+    "width320": {
+      "list": {
+        "vw": 320,
+        "sw": 320,
+        "mList": true,
+        "switchH": 44,
+        "rowH": 48,
+        "overflow": false
+      },
+      "map": {
+        "vw": 320,
+        "sw": 320,
+        "mList": false,
+        "labelH": 14,
+        "switchH": 44,
+        "overflow": false
+      }
+    },
+    "width360": {
+      "list": {
+        "vw": 360,
+        "sw": 360,
+        "mList": true,
+        "switchH": 44,
+        "rowH": 48,
+        "overflow": false
+      },
+      "map": {
+        "vw": 360,
+        "sw": 360,
+        "mList": false,
+        "labelH": 16,
+        "switchH": 44,
+        "overflow": false
+      }
+    },
+    "width430": {
+      "list": {
+        "vw": 430,
+        "sw": 430,
+        "mList": true,
+        "switchH": 44,
+        "rowH": 48,
+        "overflow": false
+      },
+      "map": {
+        "vw": 430,
+        "sw": 430,
+        "mList": false,
+        "labelH": 19,
+        "switchH": 44,
+        "overflow": false
+      }
     }
   },
   "externalRequests": [],
   "errors": [],
   "summary": {
-    "total": 23,
-    "passed": 23,
+    "total": 36,
+    "passed": 36,
     "failed": 0
   }
 }

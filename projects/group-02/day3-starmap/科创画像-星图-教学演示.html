@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>科创画像 · 星图（教学简化演示）</title>
 <style>
 /* ============================================================
@@ -647,6 +647,69 @@ button{font:inherit;}
   .cluster .sub-label{font-size:19px;}
   .map-counts{font-size:20px;}
 }
+
+/* ============================================================
+   手机版 UI/UX 适配（≤760px 生效；桌面端不受影响）
+   同一份单文件：窄屏打开自动进入「教师列表」优先的手机版；
+   顶部可切「教师列表 / 领域星图」；触控目标 ≥44px；地图文字放大；
+   适配刘海安全区、惯性滚动与触控拖动。
+   ============================================================ */
+.mobile-viewswitch{display:none;}
+.help-mobile{display:none;}
+.guide-mobile-note{display:none;}
+@media (max-width:760px){
+  html{scroll-padding-top:56px;}
+  body{-webkit-tap-highlight-color:rgba(206,87,193,.16);}
+  .mobile-viewswitch{display:flex;position:sticky;top:0;z-index:20;height:52px;padding:6px max(12px,env(safe-area-inset-left));gap:6px;background:rgba(13,6,27,.95);border-bottom:1px solid rgba(222,158,220,.24);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);}
+  .mobile-viewswitch button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid transparent;border-radius:999px;background:transparent;color:#D2C5E5;font:inherit;font-size:13.5px;letter-spacing:.03em;cursor:pointer;padding:0 10px;}
+  .mobile-viewswitch button svg{width:16px;height:16px;flex:none;}
+  .mobile-viewswitch button[aria-pressed="true"]{background:rgba(206,87,193,.26);border-color:rgba(242,181,236,.55);color:#FFF1FD;font-weight:600;}
+  .mobile-viewswitch button:focus-visible{outline:2px solid var(--accent-bright);outline-offset:-2px;}
+  .help-desktop{display:none;}
+  .help-mobile{display:inline;}
+  .guide-mobile-note{display:block;margin:11px 0 2px;padding:9px 11px;border:1px solid rgba(242,181,236,.24);border-radius:8px;background:rgba(255,255,255,.05);font-size:12.5px;line-height:1.7;color:#D9CEEA;}
+  .guide-mobile-note b{font-weight:600;color:#FFF1FD;}
+  /* 手机版：列表优先。m-list 时隐藏星图主区，只显示列表/关系/预留位面板 */
+  .map-view.m-list .map-main{display:none;}
+  .map-view.m-list .side{border-top:0;}
+  .map-view.m-list .side-content{padding-top:14px;}
+  .map-view.m-list .side h2{font-size:28px;}
+  /* 触控目标 ≥44px */
+  .brand{min-height:44px;}
+  .map-controls{right:12px;bottom:12px;}
+  .map-controls button{height:44px;min-width:44px;}
+  .map-controls .word{min-width:54px;font-size:13px;}
+  .map-controls .zoom-label{min-width:48px;}
+  .side-x{width:44px;height:44px;font-size:20px;}
+  .sl-row{min-height:48px;padding:12px 4px;}
+  .sl-row .nm{font-size:14px;}
+  .sl-row .no{font-size:11px;}
+  .sl-row .relpair{font-size:13.5px;}
+  .sl-row .relpair small{font-size:11.5px;}
+  .side-primary,.side-secondary{min-height:48px;}
+  .p-back{height:44px;padding:0 13px;font-size:12.5px;}
+  .p-topbar{height:56px;}
+  .p-brand{min-height:44px;}
+  .p-ev-back button{min-height:44px;padding:8px 0;}
+  .p-ev-back small{margin-top:4px;}
+  .p-ev-tabs span{padding-top:8px;padding-bottom:10px;}
+  .p-fund{height:46px;}
+  /* 地图可读性：窄屏按比例放大 SVG 字号（原来 26px≈10px 渲染，偏小） */
+  .map-stage{height:auto;min-height:490px;}
+  .cluster .label{font-size:36px;font-weight:600;}
+  .cluster.is-ghost .label{font-size:30px;}
+  .cluster .sub-label{font-size:20px;}
+  .map-counts{font-size:26px;letter-spacing:.05em;}
+  .map-legend-line{font-size:11px;}
+  .map-legend-note{font-size:10.5px;line-height:1.65;}
+  /* 安全区（刘海 / 底部指示条） */
+  .topbar{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));}
+  .side-content{padding-bottom:calc(28px + env(safe-area-inset-bottom));}
+  .p-topbar{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));}
+  .p-evidence{padding-bottom:calc(26px + env(safe-area-inset-bottom));}
+  .map-legend{left:max(16px,env(safe-area-inset-left));}
+  .map-controls{right:max(12px,env(safe-area-inset-right));}
+}
 </style>
 </head>
 <body>
@@ -668,13 +731,24 @@ button{font:inherit;}
     <div class="top-meta">教学演示 · 演示数据均为虚构</div>
   </header>
 
+  <nav class="mobile-viewswitch" aria-label="手机视图切换">
+    <button type="button" data-action="mobile-view" data-mobile-view="list" aria-pressed="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span>教师列表</span>
+    </button>
+    <button type="button" data-action="mobile-view" data-mobile-view="map" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.6 6.1.6-4.6 4.1 1.4 6L12 16.4 6.6 19.3l1.4-6L3.4 9.2l6.1-.6L12 3z"/></svg>
+      <span>领域星图</span>
+    </button>
+  </nav>
+
   <div class="map-layout">
     <main class="map-main" id="mapMain">
       <div class="map-heading">
         <p class="eyebrow"><i></i>科创画像 · 星图</p>
         <h1>先看领域，再看<em>合作交集</em>。</h1>
         <div class="map-meta">
-          <p class="map-help">拖动平移 · 滚轮或 <kbd>+</kbd> <kbd>−</kbd> 缩放 · 点星团看画像 · 点光线看关系证据</p>
+          <p class="map-help"><span class="help-desktop">拖动平移 · 滚轮或 <kbd>+</kbd> <kbd>−</kbd> 缩放 · 点星团看画像 · 点光线看关系证据</span><span class="help-mobile">单指拖动星图 · 右下 <kbd>+</kbd> <kbd>−</kbd> 缩放 · 点星团看画像；列表里可点关系看证据</span></p>
           <p class="map-fields" aria-label="领域星云：材料、智造、生命、能源">
             <span class="mf-k">领域星云</span>
             <span class="mf-i mf-mat"><i class="mf-dot"></i>材料</span>
@@ -904,6 +978,8 @@ button{font:inherit;}
   LINKS.forEach(function(l){ byLink[l.id] = l; });
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var narrowDefaultList = window.innerWidth <= 760; // small screens: list first, map still behind
+  var mobileQuery = window.matchMedia ? window.matchMedia('(max-width: 760px)') : null;
+  function isMobileView(){ return mobileQuery ? mobileQuery.matches : window.innerWidth <= 760; }
 
   var state = {
     view: 'map',
@@ -1301,6 +1377,7 @@ button{font:inherit;}
       '<div class="side-eyebrow-row"><p class="side-kicker">READING GUIDE / 读图</p></div>' +
       '<h2>点星团，看画像；<br>点光线，看证据。</h2>' +
       '<p class="side-lede">这是科创画像的星图演示。星团是教师，光线是关系，领域星云是领域范围。10 位示例教师里，6 位有画像，4 位为预留位；人物、成果与关系均为虚构示例。</p>' +
+      '<p class="guide-mobile-note"><b>手机端：</b>用上方「教师列表 / 领域星图」切换；星图可单指拖动、用右下 + − 缩放；点星团看画像，点列表里的关系看证据。</p>' +
       '<ol class="guide-list">' +
         '<li class="guide-item"><span class="gn">01</span><div><b>悬停星团：即刻点亮关系</b><p>悬停即亮，约 0.16 秒完成过渡；有光线直连的教师同步亮起；其余退后。</p></div></li>' +
         '<li class="guide-item"><span class="gn">02</span><div><b>点有画像的星团</b><p>星团先移到中心，再从小纸点展开成画像窗口；返回时画像收回星团。</p></div></li>' +
@@ -1412,6 +1489,7 @@ button{font:inherit;}
         '<button type="button" class="side-secondary" data-action="show-list"><span>教师列表</span><span aria-hidden="true">↓</span></button>' +
       '</div></div>' +
       '<div class="side-foot"><span>预留示例位</span><span>教学演示</span></div>';
+    mobilePanelPosition();
     announce('教师 ' + id + ' 为预留示例位，本演示未展开画像。');
   }
 
@@ -1424,11 +1502,14 @@ button{font:inherit;}
     var link = byLink[id]; if (!link) return;
     setHover(null);
     state.relationId = id;
-    state.listOpen = false;
+    /* 手机端：列表里点关系保留列表上下文（星图隐藏），关闭后回列表；
+       星图里点关系则把下方证据面板滚入视野。桌面端行为不变。 */
+    state.listOpen = (isMobileView() && state.listOpen) ? true : false;
     state.lastTriggerEl = $('.link-group[data-rel="' + id + '"]');
     setRelationClasses(id);
     renderRelation(link);
     syncListButton();
+    mobilePanelPosition();
     announce('已打开教师 ' + link.a + ' 与教师 ' + link.b + ' 的' + (link.kind === 'soft' ? '同主题弱关联说明' : '合作交集，' + countsText(link)));
   }
   function closeRelation(){
@@ -1453,8 +1534,26 @@ button{font:inherit;}
     }
     syncListButton();
   }
-  function closeList(){ state.listOpen = false; renderGuide(); syncListButton(); }
-  function syncListButton(){ toggleListBtn.setAttribute('aria-pressed', state.listOpen ? 'true' : 'false'); }
+  function closeList(){ state.listOpen = false; renderGuide(); syncListButton(); if (isMobileView()) window.scrollTo(0, 0); }
+  function syncMobileView(){
+    var mv = document.getElementById('mapView');
+    if (mv) mv.classList.toggle('m-list', !!state.listOpen);
+    var btns = document.querySelectorAll('[data-action="mobile-view"]');
+    for (var i = 0; i < btns.length; i++) {
+      var want = btns[i].getAttribute('data-mobile-view');
+      var active = want === 'list' ? !!state.listOpen : !state.listOpen;
+      btns[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
+  }
+  function mobilePanelPosition(){
+    if (!isMobileView()) return;
+    if (state.listOpen) { window.scrollTo(0, 0); return; }
+    var side = document.getElementById('sidePanel');
+    if (!side) return;
+    var y = side.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - 56;
+    window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+  function syncListButton(){ toggleListBtn.setAttribute('aria-pressed', state.listOpen ? 'true' : 'false'); syncMobileView(); }
 
   /* ==========================================================
      PROFILE VIEW
@@ -1790,9 +1889,22 @@ button{font:inherit;}
     else if (action === 'open-teacher') { e.preventDefault(); openProfile(el.getAttribute('data-teacher')); }
     else if (action === 'close-relation') { e.preventDefault(); closeRelation(); }
     else if (action === 'close-ghost') { e.preventDefault(); closeGhost(); }
-    else if (action === 'show-list') { e.preventDefault(); setHover(null); state.listOpen = true; renderList(); syncListButton(); }
+    else if (action === 'show-list') { e.preventDefault(); setHover(null); state.listOpen = true; renderList(); syncListButton(); if (isMobileView()) window.scrollTo(0, 0); }
     else if (action === 'toggle-list') { e.preventDefault(); toggleList(); }
     else if (action === 'close-list') { e.preventDefault(); closeList(); }
+    else if (action === 'mobile-view') {
+      e.preventDefault();
+      var mv = el.getAttribute('data-mobile-view');
+      if (mv === 'list') {
+        toggleList(true);
+      } else {
+        if (state.relationId) { state.relationId = null; setRelationClasses(null); }
+        state.listOpen = false;
+        renderGuide();
+        syncListButton();
+      }
+      if (isMobileView()) window.scrollTo(0, 0);
+    }
     else if (action === 'profile-teacher') { e.preventDefault(); renderProfile(el.getAttribute('data-teacher')); var h = $('#profileMain h1'); if (h) h.focus({preventScroll:true}); }
     else if (action === 'back-map') { e.preventDefault(); backToMap(); }
     else if (action === 'reset-view') { e.preventDefault(); resetView(); }
